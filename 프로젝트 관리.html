@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <title>AIFILTER | AI 데이터 학습 지원 툴</title>
+
+    <meta name="description" content="AIFILTER AI 데이터 학습 지원 툴">
+    <meta name="author" content="AIFILTER">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!--material icon-->
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-outlined.woff2" as="font" type="font/woff2">
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-rounded.woff2" as="font" type="font/woff2">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/material-symbols.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-sy.css" />
+
+
+    <!-- 파비콘 -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+</head>
+
+<body>
+    <!--header-->
+    <header class="flex-shrink-0">
+        <div class="flex items-center gap-5 pl-6">
+            <div class="dropdown">
+                <button class="dropdown-btn btn btn-ghost icon-only" title="연동 사이트">
+                    <span class="material-symbols-rounded text-2xl">dataset_linked</span>
+                </button>
+                <ul class="dropdown-menu w-72">
+                    <li><a href="#" class="flex items-center gap-3"><img src="assets/images/AI데이터학습지원툴-아이콘.svg" width="22px"/> <span>AI 데이터 학습 지원 툴</span></a></li>
+                    <li><a href="#" class="flex items-center gap-3"><img src="assets/images/학습모델테스트페이지-아이콘.svg" width="22px"/> <span>학습 모델 테스트 페이지</span></a></li>
+                </ul>
+            </div> 
+            <div class="flex items-center gap-3">
+                <img src="assets/images/AF-logo.svg" width="146px" height="28px" alt="AF logo"/>
+                <span class="text-xl mt-1 font-bold text-neutral-700">AI 데이터 학습 지원 툴</span>
+            </div>
+        </div>
+        <div class="unb px-4 ml-auto">
+            <div class="dropdown">
+                <button class="dropdown-btn btn-ghost">
+                    <span class="text-3xl material-symbols-rounded text-neutral-600">account_circle</span>
+                    <span>길소연</span>
+                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a href="#" class="btn-open-modal" data-modal="editUserInfoModal">정보 변경</a></li>
+                    <li><a href="#">로그아웃</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    
+    <div class="wrap">
+        <!--lnb-->
+        <nav class="lnb">
+            <ul class="lnb-menu">
+                <li class="lnb-item active">
+                    <a href="프로젝트 관리.html">
+                        <span class="menu-icon icon1"></span>
+                        <span class="flex-1">프로젝트 관리</span>
+                    </a>
+                </li>
+                <li class="lnb-item expandable" data-toggle="expand">
+                    <a href="학습관리-학습엔진관리.html">
+                        <span class="menu-icon icon2"></span>
+                        <span class="flex-1">학습 관리</span>
+                    </a>
+                    <ul class="lnb-submenu">
+                        <li class="lnb-subitem"><a href="학습관리-학습엔진관리.html">학습 엔진 관리</a></li>
+                        <li class="lnb-subitem"><a href="학습관리-학습이력관리.html">학습 이력 관리</a></li>
+                        <li class="lnb-subitem"><a href="학습관리-학습템플릿관리.html">학습 템플릿 관리</a></li>
+                    </ul>
+                </li>
+                <li class="lnb-item expandable" data-toggle="expand">
+                    <a href="환경설정-라벨러관리.html">
+                        <span class="menu-icon icon3"></span>
+                        <span class="flex-1">환경 설정</span>
+                    </a>
+                    <ul class="lnb-submenu">
+                        <li class="lnb-subitem"><a href="환경설정-라벨러관리.html">라벨러 관리</a></li>
+                        <li class="lnb-subitem"><a href="환경설정-연동설정.html">SSO 연동 설정</a></li>
+                    </ul>
+                </li>
+                <li class="lnb-item">
+                    <a href="#">
+                        <span class="menu-icon icon4"></span>
+                        <span class="flex-1">감사 로그</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <!--contents-->
+        <div class="contents-area">
+            <div class="contents-title-area">
+                <h3 class="text-2xl font-bold">프로젝트 관리</h3>
+                <p class="flex-1 text-neutral-600">프로젝트 별 학습 데이터를 관리합니다.</p>
+                <nav class="breadcrumbs">
+                    <ol class="breadcrumbs-list">
+                        <li class="breadcrumbs-item">
+                            <a href="#" class="breadcrumbs-link"><span class="material-symbols-rounded text-lg">home</span></a>
+                        </li>
+                        <li class="breadcrumbs-item active">
+                            <span class="breadcrumbs-current">프로젝트 관리</span>
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="contents-body-area gap-4 p-5 flex-col">
+                <div class="flex items-center gap-2 w-full">
+                    <div class="form-select">
+                        <div class="selected" tabindex="0">
+                            <div class="selected-value">프로젝트 유형</div>
+                            <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                        </div>
+                        <ul class="options">
+                            <li class="option-title">프로젝트 유형</li>
+                            <li class="option" data-value="opt1">전체</li>
+                            <li class="option" data-value="opt2">템플릿</li>
+                            <li class="option" data-value="opt3">OCR</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="form-search-group">
+                        <div class="form-select">
+                            <div class="selected" tabindex="0">
+                                <div class="selected-value">전체</div>
+                                <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                            </div>
+                            <ul class="options">
+                                <li class="option" data-value="opt1">전체</li>
+                                <li class="option" data-value="opt2">프로젝트 명</li>
+                                <li class="option" data-value="opt3">프로젝트 설명</li>
+                            </ul>
+                        </div>
+                        <div class="form-search">
+                            <input type="text" class="form-input w-full" placeholder="검색어를 입력하세요.">
+                            <button type="button" class="search-btn" aria-label="검색">
+                                <span class="material-symbols-outlined text-lg">search</span>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-orange ml-auto btn-open-modal" data-modal="createProjectModal">
+                        <span class="material-symbols-outlined">add</span>
+                        새 프로젝트 만들기
+                    </button>
+                </div>
+                <!--생성된 프로젝트가 없을때-->
+                <!-- <div class="flex flex-col items-center justify-center flex-1 w-full">
+                    <p class="text-center text-neutral-500 my-20 text-xl">
+                        <span class="material-symbols-outlined block text-3xl mb-4">
+                            fact_check
+                        </span>
+                        생성된 프로젝트가 없습니다.<br>
+                        상단의 [새 프로젝트 만들기] 버튼을 클릭하여 새로운 프로젝트를 생성하세요.
+                    </p>
+                </div> -->
+                <div class="flex items-start flex-wrap gap-3 slim-scrollbar overflow-y-auto">
+                    <div class="card" onclick="location.href='프로젝트-이미지라벨링.html'">
+                        <div class="card-header">
+                            <h5 class="card-title text-ellipsis">프로젝트 명이 여기 출력됩니다 이렇게 길면</h5>
+                            <span class="badge badge-indigo">템플릿</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text text-ellipsis-2line">프로젝트 설명이 여기에 표시됩니다. 프로젝트에 대한 간략한 설명을 추가하세요. 설명은 두줄까지는 표기되고 두줄에서 쩜쩜쩜 </p>
+                            <div class="card-info">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-lg">image</span>
+                                    <span class="text-neutral-600">5개</span>
+                                    <div class="ml-auto">
+                                        <span class="text-orange-600 font-bold">3</span><span>/</span><span>5</span>
+                                    </div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-bar-fill" style="width: 65%;"></div>
+                                </div>
+                                <p class="text-sm mt-4">마지막 수정: 2024-06-01 14:23</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-xs btn-outline btn-gray icon-only"  onclick="event.stopPropagation(); openPopover(event, 'project-delete')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title text-ellipsis">프로젝트 명이 여기 출력됩니다 이렇게 길면</h5>
+                            <span class="badge badge-blue">OCR</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text text-ellipsis-2line">프로젝트 설명이 여기에 표시됩니다. 프로젝트에 대한 간략한 설명을 추가하세요. 설명은 두줄까지는 표기되고 두줄에서 쩜쩜쩜 </p>
+                            <div class="card-info">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-lg">image</span>
+                                    <span class="text-neutral-600">5개</span>
+                                    <div class="ml-auto">
+                                        <span class="text-orange-600 font-bold">3</span><span>/</span><span>5</span>
+                                    </div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-bar-fill" style="width: 65%;"></div>
+                                </div>
+                                <p class="text-sm mt-4">마지막 수정: 2024-06-01 14:23</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'project-delete')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title text-ellipsis">프로젝트 명이 여기 출력됩니다 이렇게 길면</h5>
+                            <span class="badge badge-blue">OCR</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text text-ellipsis-2line">프로젝트 설명이 여기에 표시됩니다. 프로젝트에 대한 간략한 설명을 추가하세요. 설명은 두줄까지는 표기되고 두줄에서 쩜쩜쩜 </p>
+                            <div class="card-info">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-lg">image</span>
+                                    <span class="text-neutral-600">5개</span>
+                                    <div class="ml-auto">
+                                        <span class="text-orange-600 font-bold">3</span><span>/</span><span>5</span>
+                                    </div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-bar-fill" style="width: 65%;"></div>
+                                </div>
+                                <p class="text-sm mt-4">마지막 수정: 2024-06-01 14:23</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'project-delete')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title text-ellipsis">프로젝트 명이 여기 출력됩니다 이렇게 길면</h5>
+                            <span class="badge badge-blue">OCR</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text text-ellipsis-2line">프로젝트 설명이 여기에 표시됩니다. 프로젝트에 대한 간략한 설명을 추가하세요. 설명은 두줄까지는 표기되고 두줄에서 쩜쩜쩜 </p>
+                            <div class="card-info">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-lg">image</span>
+                                    <span class="text-neutral-600">5개</span>
+                                    <div class="ml-auto">
+                                        <span class="text-orange-600 font-bold">3</span><span>/</span><span>5</span>
+                                    </div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-bar-fill" style="width: 65%;"></div>
+                                </div>
+                                <p class="text-sm mt-4">마지막 수정: 2024-06-01 14:23</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'project-delete')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title text-ellipsis">프로젝트 명이 여기 출력됩니다 이렇게 길면</h5>
+                            <span class="badge badge-blue">OCR</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text text-ellipsis-2line">프로젝트 설명이 여기에 표시됩니다. 프로젝트에 대한 간략한 설명을 추가하세요. 설명은 두줄까지는 표기되고 두줄에서 쩜쩜쩜 </p>
+                            <div class="card-info">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-lg">image</span>
+                                    <span class="text-neutral-600">5개</span>
+                                    <div class="ml-auto">
+                                        <span class="text-orange-600 font-bold">3</span><span>/</span><span>5</span>
+                                    </div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-bar-fill" style="width: 65%;"></div>
+                                </div>
+                                <p class="text-sm mt-4">마지막 수정: 2024-06-01 14:23</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'project-delete')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title text-ellipsis">프로젝트 명이 여기 출력됩니다 이렇게 길면</h5>
+                            <span class="badge badge-blue">OCR</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text text-ellipsis-2line">프로젝트 설명이 여기에 표시됩니다. 프로젝트에 대한 간략한 설명을 추가하세요. 설명은 두줄까지는 표기되고 두줄에서 쩜쩜쩜 </p>
+                            <div class="card-info">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-lg">image</span>
+                                    <span class="text-neutral-600">5개</span>
+                                    <div class="ml-auto">
+                                        <span class="text-orange-600 font-bold">3</span><span>/</span><span>5</span>
+                                    </div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-bar-fill" style="width: 65%;"></div>
+                                </div>
+                                <p class="text-sm mt-4">마지막 수정: 2024-06-01 14:23</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'project-delete')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title text-ellipsis">프로젝트 명이 여기 출력됩니다 이렇게 길면</h5>
+                            <span class="badge badge-blue">OCR</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text text-ellipsis-2line">프로젝트 설명이 여기에 표시됩니다. 프로젝트에 대한 간략한 설명을 추가하세요. 설명은 두줄까지는 표기되고 두줄에서 쩜쩜쩜 </p>
+                            <div class="card-info">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-lg">image</span>
+                                    <span class="text-neutral-600">5개</span>
+                                    <div class="ml-auto">
+                                        <span class="text-orange-600 font-bold">3</span><span>/</span><span>5</span>
+                                    </div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-bar-fill" style="width: 65%;"></div>
+                                </div>
+                                <p class="text-sm mt-4">마지막 수정: 2024-06-01 14:23</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'project-delete')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title text-ellipsis">프로젝트 명이 여기 출력됩니다 이렇게 길면</h5>
+                            <span class="badge badge-blue">OCR</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text text-ellipsis-2line">프로젝트 설명이 여기에 표시됩니다. 프로젝트에 대한 간략한 설명을 추가하세요. 설명은 두줄까지는 표기되고 두줄에서 쩜쩜쩜 </p>
+                            <div class="card-info">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-lg">image</span>
+                                    <span class="text-neutral-600">5개</span>
+                                    <div class="ml-auto">
+                                        <span class="text-orange-600 font-bold">3</span><span>/</span><span>5</span>
+                                    </div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-bar-fill" style="width: 65%;"></div>
+                                </div>
+                                <p class="text-sm mt-4">마지막 수정: 2024-06-01 14:23</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'project-delete')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title text-ellipsis">프로젝트 명이 여기 출력됩니다 이렇게 길면</h5>
+                            <span class="badge badge-blue">OCR</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text text-ellipsis-2line">프로젝트 설명이 여기에 표시됩니다. 프로젝트에 대한 간략한 설명을 추가하세요. 설명은 두줄까지는 표기되고 두줄에서 쩜쩜쩜 </p>
+                            <div class="card-info">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-lg">image</span>
+                                    <span class="text-neutral-600">5개</span>
+                                    <div class="ml-auto">
+                                        <span class="text-orange-600 font-bold">3</span><span>/</span><span>5</span>
+                                    </div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-bar-fill" style="width: 65%;"></div>
+                                </div>
+                                <p class="text-sm mt-4">마지막 수정: 2024-06-01 14:23</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'project-delete')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title text-ellipsis">프로젝트 명이 여기 출력됩니다 이렇게 길면</h5>
+                            <span class="badge badge-blue">OCR</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text text-ellipsis-2line">프로젝트 설명이 여기에 표시됩니다. 프로젝트에 대한 간략한 설명을 추가하세요. 설명은 두줄까지는 표기되고 두줄에서 쩜쩜쩜 </p>
+                            <div class="card-info">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-lg">image</span>
+                                    <span class="text-neutral-600">5개</span>
+                                    <div class="ml-auto">
+                                        <span class="text-orange-600 font-bold">3</span><span>/</span><span>5</span>
+                                    </div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-bar-fill" style="width: 65%;"></div>
+                                </div>
+                                <p class="text-sm mt-4">마지막 수정: 2024-06-01 14:23</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'project-delete')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title text-ellipsis">프로젝트 명이 여기 출력됩니다 이렇게 길면</h5>
+                            <span class="badge badge-blue">OCR</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text text-ellipsis-2line">프로젝트 설명이 여기에 표시됩니다. 프로젝트에 대한 간략한 설명을 추가하세요. 설명은 두줄까지는 표기되고 두줄에서 쩜쩜쩜 </p>
+                            <div class="card-info">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-lg">image</span>
+                                    <span class="text-neutral-600">5개</span>
+                                    <div class="ml-auto">
+                                        <span class="text-orange-600 font-bold">3</span><span>/</span><span>5</span>
+                                    </div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-bar-fill" style="width: 65%;"></div>
+                                </div>
+                                <p class="text-sm mt-4">마지막 수정: 2024-06-01 14:23</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'project-delete')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title text-ellipsis">프로젝트 명이 여기 출력됩니다 이렇게 길면</h5>
+                            <span class="badge badge-blue">OCR</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text text-ellipsis-2line">프로젝트 설명이 여기에 표시됩니다. 프로젝트에 대한 간략한 설명을 추가하세요. 설명은 두줄까지는 표기되고 두줄에서 쩜쩜쩜 </p>
+                            <div class="card-info">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-lg">image</span>
+                                    <span class="text-neutral-600">5개</span>
+                                    <div class="ml-auto">
+                                        <span class="text-orange-600 font-bold">3</span><span>/</span><span>5</span>
+                                    </div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-bar-fill" style="width: 65%;"></div>
+                                </div>
+                                <p class="text-sm mt-4">마지막 수정: 2024-06-01 14:23</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'project-delete')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title text-ellipsis">프로젝트 명이 여기 출력됩니다 이렇게 길면</h5>
+                            <span class="badge badge-blue">OCR</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text text-ellipsis-2line">프로젝트 설명이 여기에 표시됩니다. 프로젝트에 대한 간략한 설명을 추가하세요. 설명은 두줄까지는 표기되고 두줄에서 쩜쩜쩜 </p>
+                            <div class="card-info">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-lg">image</span>
+                                    <span class="text-neutral-600">5개</span>
+                                    <div class="ml-auto">
+                                        <span class="text-orange-600 font-bold">3</span><span>/</span><span>5</span>
+                                    </div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-bar-fill" style="width: 65%;"></div>
+                                </div>
+                                <p class="text-sm mt-4">마지막 수정: 2024-06-01 14:23</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'project-delete')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title text-ellipsis">프로젝트 명이 여기 출력됩니다 이렇게 길면</h5>
+                            <span class="badge badge-blue">OCR</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text text-ellipsis-2line">프로젝트 설명이 여기에 표시됩니다. 프로젝트에 대한 간략한 설명을 추가하세요. 설명은 두줄까지는 표기되고 두줄에서 쩜쩜쩜 </p>
+                            <div class="card-info">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-lg">image</span>
+                                    <span class="text-neutral-600">5개</span>
+                                    <div class="ml-auto">
+                                        <span class="text-orange-600 font-bold">3</span><span>/</span><span>5</span>
+                                    </div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-bar-fill" style="width: 65%;"></div>
+                                </div>
+                                <p class="text-sm mt-4">마지막 수정: 2024-06-01 14:23</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'project-delete')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title text-ellipsis">프로젝트 명이 여기 출력됩니다 이렇게 길면</h5>
+                            <span class="badge badge-blue">OCR</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text text-ellipsis-2line">프로젝트 설명이 여기에 표시됩니다. 프로젝트에 대한 간략한 설명을 추가하세요. 설명은 두줄까지는 표기되고 두줄에서 쩜쩜쩜 </p>
+                            <div class="card-info">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-lg">image</span>
+                                    <span class="text-neutral-600">5개</span>
+                                    <div class="ml-auto">
+                                        <span class="text-orange-600 font-bold">3</span><span>/</span><span>5</span>
+                                    </div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-bar-fill" style="width: 65%;"></div>
+                                </div>
+                                <p class="text-sm mt-4">마지막 수정: 2024-06-01 14:23</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'project-delete')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title text-ellipsis">프로젝트 명이 여기 출력됩니다 이렇게 길면</h5>
+                            <span class="badge badge-blue">OCR</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text text-ellipsis-2line">프로젝트 설명이 여기에 표시됩니다. 프로젝트에 대한 간략한 설명을 추가하세요. 설명은 두줄까지는 표기되고 두줄에서 쩜쩜쩜 </p>
+                            <div class="card-info">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-lg">image</span>
+                                    <span class="text-neutral-600">5개</span>
+                                    <div class="ml-auto">
+                                        <span class="text-orange-600 font-bold">3</span><span>/</span><span>5</span>
+                                    </div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-bar-fill" style="width: 65%;"></div>
+                                </div>
+                                <p class="text-sm mt-4">마지막 수정: 2024-06-01 14:23</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'project-delete')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title text-ellipsis">프로젝트 명이 여기 출력됩니다 이렇게 길면</h5>
+                            <span class="badge badge-blue">OCR</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text text-ellipsis-2line">프로젝트 설명이 여기에 표시됩니다. 프로젝트에 대한 간략한 설명을 추가하세요. 설명은 두줄까지는 표기되고 두줄에서 쩜쩜쩜 </p>
+                            <div class="card-info">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-lg">image</span>
+                                    <span class="text-neutral-600">5개</span>
+                                    <div class="ml-auto">
+                                        <span class="text-orange-600 font-bold">3</span><span>/</span><span>5</span>
+                                    </div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-bar-fill" style="width: 65%;"></div>
+                                </div>
+                                <p class="text-sm mt-4">마지막 수정: 2024-06-01 14:23</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'project-delete')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title text-ellipsis">프로젝트 명이 여기 출력됩니다 이렇게 길면</h5>
+                            <span class="badge badge-blue">OCR</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text text-ellipsis-2line">프로젝트 설명이 여기에 표시됩니다. 프로젝트에 대한 간략한 설명을 추가하세요. 설명은 두줄까지는 표기되고 두줄에서 쩜쩜쩜 </p>
+                            <div class="card-info">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-lg">image</span>
+                                    <span class="text-neutral-600">5개</span>
+                                    <div class="ml-auto">
+                                        <span class="text-orange-600 font-bold">3</span><span>/</span><span>5</span>
+                                    </div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-bar-fill" style="width: 65%;"></div>
+                                </div>
+                                <p class="text-sm mt-4">마지막 수정: 2024-06-01 14:23</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'project-delete')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title text-ellipsis">프로젝트 명이 여기 출력됩니다 이렇게 길면</h5>
+                            <span class="badge badge-blue">OCR</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text text-ellipsis-2line">프로젝트 설명이 여기에 표시됩니다. 프로젝트에 대한 간략한 설명을 추가하세요. 설명은 두줄까지는 표기되고 두줄에서 쩜쩜쩜 </p>
+                            <div class="card-info">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-lg">image</span>
+                                    <span class="text-neutral-600">5개</span>
+                                    <div class="ml-auto">
+                                        <span class="text-orange-600 font-bold">3</span><span>/</span><span>5</span>
+                                    </div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-bar-fill" style="width: 65%;"></div>
+                                </div>
+                                <p class="text-sm mt-4">마지막 수정: 2024-06-01 14:23</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'project-delete')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title text-ellipsis">프로젝트 명이 여기 출력됩니다 이렇게 길면</h5>
+                            <span class="badge badge-blue">OCR</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text text-ellipsis-2line">프로젝트 설명이 여기에 표시됩니다. 프로젝트에 대한 간략한 설명을 추가하세요. 설명은 두줄까지는 표기되고 두줄에서 쩜쩜쩜 </p>
+                            <div class="card-info">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-lg">image</span>
+                                    <span class="text-neutral-600">5개</span>
+                                    <div class="ml-auto">
+                                        <span class="text-orange-600 font-bold">3</span><span>/</span><span>5</span>
+                                    </div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-bar-fill" style="width: 65%;"></div>
+                                </div>
+                                <p class="text-sm mt-4">마지막 수정: 2024-06-01 14:23</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'project-delete')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title text-ellipsis">프로젝트 명이 여기 출력됩니다 이렇게 길면</h5>
+                            <span class="badge badge-indigo">템플릿</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text text-ellipsis-2line">프로젝트 설명이 여기에 표시됩니다. 프로젝트에 대한 간략한 설명을 추가하세요. 설명은 두줄까지는 표기되고 두줄에서 쩜쩜쩜 </p>
+                            <div class="card-info">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-lg">image</span>
+                                    <span class="text-neutral-600">5개</span>
+                                    <div class="ml-auto">
+                                        <span class="text-orange-600 font-bold">3</span><span>/</span><span>5</span>
+                                    </div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-bar-fill" style="width: 65%;"></div>
+                                </div>
+                                <p class="text-sm mt-4">마지막 수정: 2024-06-01 14:23</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'project-delete')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title text-ellipsis">프로젝트 명이 여기 출력됩니다 이렇게 길면</h5>
+                            <span class="badge badge-indigo">템플릿</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text text-ellipsis-2line">프로젝트 설명이 여기에 표시됩니다. 프로젝트에 대한 간략한 설명을 추가하세요. 설명은 두줄까지는 표기되고 두줄에서 쩜쩜쩜 </p>
+                            <div class="card-info">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-lg">image</span>
+                                    <span class="text-neutral-600">5개</span>
+                                    <div class="ml-auto">
+                                        <span class="text-orange-600 font-bold">3</span><span>/</span><span>5</span>
+                                    </div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-bar-fill" style="width: 65%;"></div>
+                                </div>
+                                <p class="text-sm mt-4">마지막 수정: 2024-06-01 14:23</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'project-delete')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title text-ellipsis">프로젝트 명이 여기 출력됩니다 이렇게 길면</h5>
+                            <span class="badge badge-indigo">템플릿</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="card-text text-ellipsis-2line">프로젝트 설명이 여기에 표시됩니다. 프로젝트에 대한 간략한 설명을 추가하세요. 설명은 두줄까지는 표기되고 두줄에서 쩜쩜쩜 </p>
+                            <div class="card-info">
+                                <div class="flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-lg">image</span>
+                                    <span class="text-neutral-600">5개</span>
+                                    <div class="ml-auto">
+                                        <span class="text-orange-600 font-bold">3</span><span>/</span><span>5</span>
+                                    </div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-bar-fill" style="width: 65%;"></div>
+                                </div>
+                                <p class="text-sm mt-4">마지막 수정: 2024-06-01 14:23</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'project-delete')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    
+
+    <!-- 정보 변경 모달 -->
+    <div class="modal" id="editUserInfoModal" hidden>
+        <div class="modal-overlay"></div>
+
+        <div class="modal-dialog">
+            <div class="modal-header">
+            <h2 class="modal-title">정보 변경</h2>
+            <button class="btn btn-ghost icon-only modal-close" aria-label="닫기">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-wrapper">
+                    <div class="form-group">
+                        <label class="form-label">아이디 (ID) <span class="text-red-500">*</span></label>
+                        <input type="text" class="form-input" value="afmanager" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">권한 <span class="text-red-500">*</span></label>
+                        <input type="text" class="form-input" value="슈퍼관리자" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">이름 <span class="text-red-500">*</span></label>
+                        <input type="text" class="form-input error" value="길소연">
+                        <span class="error-msg">이름을 입력해주세요.</span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">비밀번호 <span class="text-red-500">*</span></label>
+                        <input type="password" class="form-input success" placeholder="9자~16자 입력 (한글, 영문, 숫자 특수문자 조합)">
+                        <span class="success-msg">비밀번호가 정상입니다.</span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">비밀번호 재입력 <span class="text-red-500">*</span></label>
+                        <input type="password" class="form-input" placeholder="9자~16자 입력 (한글, 영문, 숫자 특수문자 조합)">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">연락처</label>
+                        <input type="text" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">이메일 <span class="text-red-500">*</span></label>
+                        <input type="email" class="form-input" placeholder="9자~16자 입력 (한글, 영문, 숫자 특수문자 조합)">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer gap-2">
+                <button class="btn btn-gray"><span class="material-symbols-outlined">close</span>취소</button>
+                <button class="btn btn-orange"><span class="material-symbols-outlined">check</span>확인</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 새 프로젝트 만들기 모달 -->
+    <div class="modal" id="createProjectModal" hidden>
+        <div class="modal-overlay"></div>
+
+        <div class="modal-dialog">
+            <div class="modal-header">
+            <h2 class="modal-title">새 프로젝트 만들기</h2>
+            <button class="btn btn-ghost icon-only modal-close" aria-label="닫기">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            </div>
+
+            <div class="modal-body">
+                <p class="bg-neutral-100 border border-neutral-200 py-1 px-2 rounded-md text-center">새로운 OCR 프로젝트를 시작해보세요.</p>
+                <div class="form-wrapper mt-4">
+                    <div class="form-group">
+                        <label class="form-label flex items-center gap-2">
+                            프로젝트 유형
+                        </label>
+                        <div class="flex items-center gap-10">
+                            <label class="custom-radio">
+                                <input type="radio" name="aiType" value="ocr" checked>
+                                <span class="radio-mark"></span>
+                                <span class="radio-label">OCR</span>
+                                <div class="tooltip-container">
+                                    <span
+                                        class="btn-xs btn-ghost icon-only"
+                                        data-tooltip="OCR: 이미지 내 텍스트의 <b>[위치 영역]</b>과 <br> <b>[실제 문자 내용]</b>을 학습하는 유형입니다."
+                                    >
+                                        <span class="material-symbols-outlined mt-2 cursor-pointer">info</span>
+                                    </span>
+                                </div>
+                            </label>
+                            <label class="custom-radio">
+                                <input type="radio" name="aiType" value="template">
+                                <span class="radio-mark"></span>
+                                <span class="radio-label">템플릿</span>
+                                <div class="tooltip-container">
+                                    <span
+                                        class="btn-xs btn-ghost icon-only"
+                                        data-tooltip="템플릿: 정형 문서나 지정 서식(예: 신청서, 계약서 등)의 구조를 학습하여 <br>데이터 위치와 의미를 자동 인식하는 유형입니다."
+                                    >
+                                        <span class="material-symbols-outlined mt-2 cursor-pointer">info</span>
+                                    </span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group ">
+                        <label class="form-label">프로젝트 명 <span class="text-red-500">*</span></label>
+                        <input type="text" class="form-input" placeholder="프로젝트 명을 입력하세요">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">템플릿 유형</label>
+                        <div class="max-h-40 overflow-y-auto slim-scrollbar">
+                            <div class="grid grid-cols-2 gap-2">
+                                <label class="custom-radio col-span-1">
+                                    <input type="radio" name="templetType" value="A" checked>
+                                    <span class="radio-mark"></span>
+                                    <span class="radio-label">주민등록증</span>
+                                </label>
+                                <label class="custom-radio col-span-1">
+                                    <input type="radio" name="templetType" value="B">
+                                    <span class="radio-mark"></span>
+                                    <span class="radio-label">운전면허증</span>
+                                </label>
+                                <label class="custom-radio col-span-1">
+                                    <input type="radio" name="templetType" value="C">
+                                    <span class="radio-mark"></span>
+                                    <span class="radio-label">여권</span>
+                                </label>
+                                <label class="custom-radio col-span-1">
+                                    <input type="radio" name="templetType" value="D">
+                                    <span class="radio-mark"></span>
+                                    <span class="radio-label">사업자등록증</span>
+                                </label>
+                                <label class="custom-radio col-span-1">
+                                    <input type="radio" name="templetType" value="E">
+                                    <span class="radio-mark"></span>
+                                    <span class="radio-label">신용카드</span>
+                                </label>
+                                <label class="custom-radio col-span-1">
+                                    <input type="radio" name="templetType" value="F">
+                                    <span class="radio-mark"></span>
+                                    <span class="radio-label">통장</span>
+                                </label>
+                                <label class="custom-radio col-span-1">
+                                    <input type="radio" name="templetType" value="G">
+                                    <span class="radio-mark"></span>
+                                    <span class="radio-label">보험증</span>
+                                </label>
+                                <label class="custom-radio col-span-1">
+                                    <input type="radio" name="templetType" value="H">
+                                    <span class="radio-mark"></span>
+                                    <span class="radio-label">외국인등록증</span>
+                                </label>
+                                <label class="custom-radio col-span-1">
+                                    <input type="radio" name="templetType" value="I">
+                                    <span class="radio-mark"></span>
+                                    <span class="radio-label">기타 등록된것</span>
+                                </label>
+                                <label class="custom-radio col-span-1">
+                                    <input type="radio" name="templetType" value="J">
+                                    <span class="radio-mark"></span>
+                                    <span class="radio-label">또뭐가있을까 얼마나 길까</span>
+                                </label>
+                                <label class="custom-radio col-span-1">
+                                    <input type="radio" name="templetType" value="K">
+                                    <span class="radio-mark"></span>
+                                    <span class="radio-label">기타 등록된것</span>
+                                </label>
+                                <label class="custom-radio col-span-1">
+                                    <input type="radio" name="templetType" value="L">
+                                    <span class="radio-mark"></span>
+                                    <span class="radio-label">또뭐가있을까 얼마나 길까</span>
+                                </label>
+                                <label class="custom-radio col-span-1">
+                                    <input type="radio" name="templetType" value="M">
+                                    <span class="radio-mark"></span>
+                                    <span class="radio-label">기타 등록된것</span>
+                                </label>
+                                <label class="custom-radio col-span-1">
+                                    <input type="radio" name="templetType" value="N">
+                                    <span class="radio-mark"></span>
+                                    <span class="radio-label">또뭐가있을까 얼마나 길까</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group ">
+                        <label class="form-label">설명</label>
+                        <textarea class="form-textarea" rows="2" placeholder="프로젝트에 대한 설명을 입력하세요"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer gap-2">
+                <button class="btn btn-gray"><span class="material-symbols-outlined">close</span>취소</button>
+                <button class="btn btn-orange"><span class="material-symbols-outlined">check</span>생성</button>
+            </div>
+        </div>
+    </div>
+
+    <!--프로젝트 삭제 팝오버-->
+    <div class="popover-overlay" id="project-delete">
+        <div class="popover-container w-80">
+            <div class="flex items-center text-lg font-bold px-5 pt-5 gap-2">
+                <span class="material-symbols-outlined text-xl">delete</span>
+                <span>프로젝트 삭제</span>
+            </div>
+            <div class="popover-content -mt-2">
+                <p class="text-sm">
+                    선택한 프로젝트를 삭제하시겠습니까?<br>
+                    삭제 시, <b class="text-red-600">프로젝트에 포함된 이미지와<br> 라벨링 정보가 모두 함께 삭제</b>됩니다.<br>
+                    이미 학습된 정보는 학습 모델 내 삭제됩니다.
+                </p>
+                
+                <div class="flex justify-end gap-2 mt-6">
+                    <button class="btn-cancel btn btn-sm btn-outline btn-gray" onclick="closePopover('project-delete')">
+                        <span class="material-symbols-outlined">close</span>
+                        취소
+                    </button>
+                    <button class="btn-confirm btn btn-sm btn-outline btn-orange">
+                        <span class="material-symbols-outlined">check</span>
+                        확인
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script src="assets/js/common.js"></script>
+<script src="assets/js/toast.js"></script>
+
+<script>
+    // 카드 삭제 버튼 클릭 시 카드 active
+    document.querySelectorAll('.card .card-actions button').forEach(button => {
+        button.addEventListener('click', (event) => {
+            // 모든 card의 active 제거
+            document.querySelectorAll('.card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // 클릭한 버튼의 부모 .card에 active 추가
+            const targetCard = event.target.closest('.card');
+            if (targetCard) {
+                targetCard.classList.add('active');
+            }
+        });
+    });
+    function closePopover(popoverId) {
+        const popoverOverlay = document.getElementById(popoverId);
+        popoverOverlay.classList.remove('active');
+        
+        // 모든 card의 active 제거
+        document.querySelectorAll('.card').forEach(card => {
+            card.classList.remove('active');
+        });
+    }
+
+    // ESC 키로 닫기
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.popover-overlay.active').forEach(popover => {
+                closePopover(popover.id);
+            });
+        }
+    });
+</script>
+
+</body>
+
+
+</html>

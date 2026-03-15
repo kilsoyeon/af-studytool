@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <title>AIFILTER | AI 데이터 학습 지원 툴</title>
+
+    <meta name="description" content="AIFILTER AI 데이터 학습 지원 툴">
+    <meta name="author" content="AIFILTER">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!--material icon-->
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-outlined.woff2" as="font" type="font/woff2">
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-rounded.woff2" as="font" type="font/woff2">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/material-symbols.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-sy.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-jy.css" />
+
+
+    <!-- 파비콘 -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+</head>
+
+<body>
+    <!--header-->
+    <header class="flex-shrink-0">
+        <div class="flex items-center gap-5 pl-6">
+            <div class="dropdown">
+                <button class="dropdown-btn btn btn-ghost icon-only" title="연동 사이트">
+                    <span class="material-symbols-rounded text-2xl">dataset_linked</span>
+                </button>
+                <ul class="dropdown-menu w-72">
+                    <li><a href="#" class="flex items-center gap-3"><img src="assets/images/AI데이터학습지원툴-아이콘.svg" width="22px"/> <span>AI 데이터 학습 지원 툴</span></a></li>
+                    <li><a href="#" class="flex items-center gap-3"><img src="assets/images/학습모델테스트페이지-아이콘.svg" width="22px"/> <span>학습 모델 테스트 페이지</span></a></li>
+                </ul>
+            </div> 
+            <div class="flex items-center gap-3">
+                <img src="assets/images/AF-logo.svg" width="146px" height="28px" alt="AF logo"/>
+                <span class="text-xl mt-1 font-bold text-neutral-700">AI 데이터 학습 지원 툴</span>
+            </div>
+        </div>
+        <div class="unb px-4 ml-auto">
+            <div class="dropdown">
+                <button class="dropdown-btn btn-ghost">
+                    <span class="text-3xl material-symbols-rounded text-neutral-600">account_circle</span>
+                    <span>길소연</span>
+                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a href="#" class="btn-open-modal" data-modal="editUserInfoModal">정보 변경</a></li>
+                    <li><a href="#">로그아웃</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    
+    <div class="wrap">
+        <!--lnb-->
+        <nav class="lnb">
+            <ul class="lnb-menu">
+                <li class="lnb-item">
+                    <a href="프로젝트 관리.html">
+                        <span class="menu-icon icon1"></span>
+                        <span class="flex-1">프로젝트 관리</span>
+                    </a>
+                </li>
+                <li class="lnb-item expandable expanded" data-toggle="expand">
+                    <a href="학습관리-학습엔진관리.html">
+                        <span class="menu-icon icon2"></span>
+                        <span class="flex-1">학습 관리</span>
+                    </a>
+                    <ul class="lnb-submenu">
+                        <li class="lnb-subitem"><a href="학습관리-학습엔진관리.html">학습 엔진 관리</a></li>
+                        <li class="lnb-subitem active"><a href="학습관리-학습이력관리.html">학습 이력 관리</a></li>
+                        <li class="lnb-subitem"><a href="학습관리-학습템플릿관리.html">학습 템플릿 관리</a></li>
+                    </ul>
+                </li>
+                <li class="lnb-item expandable" data-toggle="expand">
+                    <a href="환경설정-라벨러관리.html">
+                        <span class="menu-icon icon3"></span>
+                        <span class="flex-1">환경 설정</span>
+                    </a>
+                    <ul class="lnb-submenu">
+                        <li class="lnb-subitem"><a href="환경설정-라벨러관리.html">라벨러 관리</a></li>
+                        <li class="lnb-subitem"><a href="환경설정-연동설정.html">SSO 연동 설정</a></li>
+                    </ul>
+                </li>
+                <li class="lnb-item">
+                    <a href="#">
+                        <span class="menu-icon icon4"></span>
+                        <span class="flex-1">감사 로그</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <!--contents-->
+        <div class="contents-area">
+            <div class="contents-title-area">
+                <h3 class="text-2xl font-bold">학습 이력 관리</h3>
+                <p class="flex-1 text-neutral-600">학습 모델 엔진 별 이력을 관리합니다.</p>
+                <nav class="breadcrumbs">
+                    <ol class="breadcrumbs-list">
+                        <li class="breadcrumbs-item">
+                            <a href="#" class="breadcrumbs-link"><span class="material-symbols-rounded text-lg">home</span></a>
+                        </li>
+                        <li class="breadcrumbs-item">
+                            <span class="breadcrumbs-current">학습 관리</span>
+                        </li>
+                        <li class="breadcrumbs-item active">
+                            <span class="breadcrumbs-current">학습 이력 관리</span>
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="contents-body-area gap-0 flex flex-1">
+                <!--학습 엔진 목록-->
+                <div class="card-conatainer py-4 px-3 h-full flex flex-col max-h-full border-r gap-2 border-neutral-300 slim-scrollbar">
+                    <div class="form-group">
+                        <label class="form-label">학습 엔진 목록</label>
+                        <div class="form-select form-select--multiline">
+                            <div class="selected" tabindex="0">
+                                <div class="selected-value">
+                                    <span class="font-bold">OCR-DET</span>
+                                    <span class="text-sm text-neutral-500 block">OCR 탐지 학습 모델 - 텍스트 위치 탐지</span>
+                                </div>
+                                <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                            </div>
+                            <ul class="options">
+                                <li class="option" data-value="opt1">
+                                    <span class="text-neutral-800 font-bold">OCR-DET</span>
+                                    <span class="text-sm text-neutral-500 block">OCR 탐지 학습 모델 - 텍스트 위치 탐지</span>
+                                </li>
+                                <li class="option" data-value="opt2">
+                                    <span class="text-neutral-800 font-bold">OCR-REC</span>
+                                    <span class="text-sm text-neutral-500 block">OCR 인식 학습 모델 - 실제 텍스트 해석</span>
+                                </li>
+                                <li class="option" data-value="opt3">
+                                    <span class="text-neutral-800 font-bold">템플릿</span>
+                                    <span class="text-sm text-neutral-500 block">서식 템플릿 학습 모델</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="form-label">학습 버전 관리</label>
+                        <div class="card-list flex flex-col gap-2 w-full">
+
+                            <div class="data-card data-card--version applying">
+                                <div class="card-header">
+                                    <h5 class="card-title text-ellipsis">추가 학습 (4)이고 제목이 더더더더더더더더더더 더 많이 길어진다면</h5>
+                                    <div class=" flex items-center gap-2">
+                                        <p class="version-info">V.05</p>
+                                        <span class="badge badge-sm badge-orange flex items-center justify-center gap-1">
+                                        <span class="material-symbols-outlined font-bold">published_with_changes</span>
+                                        적용 중
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="card-info text-neutral-500 text-base mb-1">
+                                        <p class="flex items-center">
+                                            <span class="material-symbols-outlined font-bold w-6">update</span>
+                                            2025-07-28 08:27
+                                        </p>
+                                    </div>
+                                    <div class="progress-container mt-2">
+                                        <div class="progress-header flex items-center justify-between mb-1">
+                                            <div class="flex items-center gap-2">
+                                                <span class="gradient-icon material-symbols-outlined font-bold text-lg">arrows_input</span>
+                                                <span class="font-bold">정확도</span>
+                                            </div>
+                                            <span class="font-bold">78%</span>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="progress-bar-fill" style="width: 78%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-btns">
+                                    <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'version-delete')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                                </div>
+                            </div>
+
+                            <div class="data-card data-card--version active">
+                                <div class="card-header">
+                                    <h5 class="card-title text-ellipsis">추가 학습 (3)이고 제목이 깁니다</h5>
+                                    <div class=" flex items-center gap-2">
+                                        <p class="version-info">V.04</p>
+                                        <span class="badge badge-sm badge-green flex items-center">적용 가능</span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="card-info text-neutral-500 text-base mb-1">
+                                        <p class="flex items-center">
+                                            <span class="material-symbols-outlined font-bold w-6">update</span>
+                                            2025-07-26 06:55
+                                        </p>
+                                    </div>
+                                    <div class="progress-container mt-2">
+                                        <div class="progress-header flex items-center justify-between mb-1">
+                                            <div class="flex items-center gap-2">
+                                                <span class="gradient-icon material-symbols-outlined font-bold text-lg">arrows_input</span>
+                                                <span class="font-bold">정확도</span>
+                                            </div>
+                                            <span class="font-bold">99%</span>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="progress-bar-fill" style="width: 99%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-btns">
+                                    <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'version-delete2')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                                    <button class="btn btn-xs btn-outline btn-orange icon-only" data-tooltip="가장 최근에 적용한 학습 엔진으로 되돌릴 수 있습니다."
+                                     onclick="openPopover(event, 'version-apply')" title="적용"><span class="material-symbols-outlined">published_with_changes</span></button>
+                                </div>
+                            </div>
+                            <div class="data-card data-card--version">
+                                <div class="card-header">
+                                    <h5 class="card-title">추가 학습 (2)</h5>
+                                    <div class=" flex items-center gap-2">
+                                        <p class="version-info">V.03</p>
+                                        <span class="badge badge-sm badge-gray flex items-center">적용 불가</span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="card-info text-neutral-500 text-base mb-1">
+                                        <p class="flex items-center">
+                                            <span class="material-symbols-outlined font-bold w-6">update</span>
+                                            2025-07-24 08:55
+                                        </p>
+                                    </div>
+                                    <div class="progress-container mt-2">
+                                        <div class="progress-header flex items-center justify-between mb-1">
+                                            <div class="flex items-center gap-2">
+                                                <span class="material-symbols-outlined font-bold text-lg">arrows_input</span>
+                                                <span class="font-bold">정확도</span>
+                                            </div>
+                                            <span class="font-bold">88%</span>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="progress-bar-fill" style="width: 88%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-btns">
+                                    <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'version-delete2')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                                </div>
+                            </div>
+                            <div class="data-card data-card--version">
+                                <div class="card-header">
+                                    <h5 class="card-title">추가 학습 (1)</h5>
+                                    <div class=" flex items-center gap-2">
+                                        <p class="version-info">V.02</p>
+                                        <span class="badge badge-sm badge-gray flex items-center">적용 불가</span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="card-info text-neutral-500 text-base mb-1">
+                                        <p class="flex items-center">
+                                            <span class="material-symbols-outlined font-bold w-6">update</span>
+                                            2025-07-24 08:55
+                                        </p>
+                                    </div>
+                                    <div class="progress-container mt-2">
+                                        <div class="progress-header flex items-center justify-between mb-1">
+                                            <div class="flex items-center gap-2">
+                                                <span class="material-symbols-outlined font-bold text-lg">arrows_input</span>
+                                                <span class="font-bold">정확도</span>
+                                            </div>
+                                            <span class="font-bold">88%</span>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="progress-bar-fill" style="width: 88%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-btns">
+                                    <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'version-delete2')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                                </div>
+                            </div>
+                            <div class="data-card data-card--version">
+                                <div class="card-header">
+                                    <h5 class="card-title">기본 학습 정보</h5>
+                                    <div class=" flex items-center gap-2">
+                                        <p class="version-info">V.01</p>
+                                        <span class="badge badge-sm badge-gray flex items-center">적용 불가</span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div class="card-info text-neutral-500 text-base mb-1">
+                                        <p class="flex items-center">
+                                            <span class="material-symbols-outlined font-bold w-6">update</span>
+                                            2025-07-24 08:55
+                                        </p>
+                                    </div>
+                                    <div class="progress-container mt-2">
+                                        <div class="progress-header flex items-center justify-between mb-1">
+                                            <div class="flex items-center gap-2">
+                                                <span class="material-symbols-outlined font-bold text-lg">arrows_input</span>
+                                                <span class="font-bold">정확도</span>
+                                            </div>
+                                            <span class="font-bold">88%</span>
+                                        </div>
+                                        <div class="progress-bar">
+                                            <div class="progress-bar-fill" style="width: 88%;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-btns">
+                                    <button class="btn btn-xs btn-outline btn-gray icon-only" onclick="openPopover(event, 'version-delete2')" title="삭제"><span class="material-symbols-outlined">delete</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--데이터 목록-->
+                <div class="contents-list-area flex-1 flex flex-col max-h-full gap-2 p-4 ">
+                    <div class="version-title flex flex-col items-start gap-1 border-0 w-full mb-1">
+                        <h3 class="text-xl font-bold ">추가 학습 (3)이고 제목이 깁니다</h3>
+                        <span class="text-neutral-600 text-sm">흐린 이미지 내 텍스트 추출을 위해 1000건의 이미지를 학습</span>
+                    </div>
+
+                    <div class="contents-data-area index-tab flex flex-1 min-h-0 overflow-y-auto slim-scrollbar">
+                        <div class="index-nav">
+                            <h5 class="px-3 py-2 border-b border-neutral-200 text-sm text-neutral-600">프로젝트 목록</h5>
+                            <nav>
+                                <ul>
+                                    <li>
+                                        <a href="#" class="active" data-target="all">전체 프로젝트</a>
+                                    </li>
+                                    <li>
+                                        <a href="#" data-target="project-0">프로젝트 0</a>
+                                    </li>
+                                    <li>
+                                        <a href="#" data-target="project-1">프로젝트 1</a>
+                                    </li>
+                                    <li>
+                                        <a href="#" data-target="project-2">프로젝트 2</a>
+                                    </li>
+                                    <li>
+                                        <a href="#" data-target="project-3">프로젝트 3</a>
+                                    </li>
+                                    <li>
+                                        <a href="#" data-target="project-4">프로젝트 4</a>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+                        <section class="flex-1 flex flex-col">
+                            <div id="all" class="section-tab active flex flex-col">
+                                <div class="form-search-group mb-2">
+                                    <div class="form-select">
+                                        <div class="selected" tabindex="0">
+                                            <div class="selected-value">전체</div>
+                                            <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                        </div>
+                                        <ul class="options">
+                                            <li class="option" data-value="opt1">전체</li>
+                                            <li class="option" data-value="opt3">데이터 명</li>
+                                        </ul>
+                                    </div>
+                                    <div class="form-search">
+                                        <input type="text" class="form-input w-full" placeholder="검색어를 입력하세요.">
+                                        <button type="button" class="search-btn" aria-label="검색">
+                                            <span class="material-symbols-outlined text-lg">search</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="table-wrap">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>프로젝트 명</th>
+                                                <th>데이터 명</th>
+                                                <th>라벨링 수</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>프로젝트 0</td>
+                                                <td class="text-ellipsis">통장 사본.jpg</td>
+                                                <td><a href="#" class="underline font-bold btn-open-modal" data-modal="labellingDataModal">10</a></td>
+                                            </tr>
+                                            <tr>
+                                                <td>프로젝트 0</td>
+                                                <td class="text-ellipsis">통장 사본.jpg</td>
+                                                <td><a href="#" class="underline font-bold btn-open-modal" data-modal="labellingDataModal">10</a></td>
+                                            </tr>
+                                            <tr>
+                                                <td>프로젝트 1</td>
+                                                <td class="text-ellipsis">picture_grape.png</td>
+                                                <td><a href="#" class="underline font-bold btn-open-modal" data-modal="labellingDataModal">10</a></td>
+                                            </tr>
+                                            <tr>
+                                                <td>프로젝트 1</td>
+                                                <td class="text-ellipsis">picture_grape.png</td>
+                                                <td><a href="#" class="underline font-bold btn-open-modal" data-modal="labellingDataModal">10</a></td>
+                                            </tr>
+                                            <tr>
+                                                <td>프로젝트 2</td>
+                                                <td class="text-ellipsis">snapshot_kiwi.gifsnapshot_kiwi.gifsnapshot_kiwi.gifsnapshot_kiwi.gifsnapshot_kiwi.gifsnapshot_kiwi.gif</td>
+                                                <td><a href="#" class="underline font-bold btn-open-modal" data-modal="labellingDataModal">10</a></td>
+                                            </tr>
+                                            <tr>
+                                                <td>프로젝트 3</td>
+                                                <td class="text-ellipsis">photo_mango.jpg</td>
+                                                <td><a href="#" class="underline font-bold btn-open-modal" data-modal="labellingDataModal">10</a></td>
+                                            </tr>
+                                            <tr>
+                                                <td>프로젝트 4</td>
+                                                <td class="text-ellipsis">graphic_pineapple.jpg</td>
+                                                <td><a href="#" class="underline font-bold btn-open-modal" data-modal="labellingDataModal">10</a></td>
+                                            </tr>
+                                            <tr>
+                                                <td>프로젝트 4</td>
+                                                <td class="text-ellipsis">graphic_pineapple.jpg</td>
+                                                <td><a href="#" class="underline font-bold btn-open-modal" data-modal="labellingDataModal">10</a></td>
+                                            </tr>
+                                            <tr>
+                                                <td>프로젝트 4</td>
+                                                <td class="text-ellipsis">graphic_pineapple.jpg</td>
+                                                <td><a href="#" class="underline font-bold btn-open-modal" data-modal="labellingDataModal">10</a></td>
+                                            </tr>
+                                            <tr>
+                                                <td>프로젝트 4</td>
+                                                <td class="text-ellipsis">graphic_pineapple.jpg</td>
+                                                <td><a href="#" class="underline font-bold btn-open-modal" data-modal="labellingDataModal">10</a></td>
+                                            </tr>
+                                            <tr>
+                                                <td>프로젝트 4</td>
+                                                <td class="text-ellipsis">graphic_pineapple.jpg</td>
+                                                <td><a href="#" class="underline font-bold btn-open-modal" data-modal="labellingDataModal">10</a></td>
+                                            </tr>
+                                            <tr>
+                                                <td>프로젝트 4</td>
+                                                <td class="text-ellipsis">graphic_pineapple.jpg</td>
+                                                <td><a href="#" class="underline font-bold btn-open-modal" data-modal="labellingDataModal">10</a></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <div class="form-select">
+                                        <div class="selected selected-sm" tabindex="0">
+                                            <div class="selected-value">15</div>
+                                            <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                        </div>
+                                        <ul class="options">
+                                            <li class="option" data-value="opt1">15</li>
+                                            <li class="option" data-value="opt2">50</li>
+                                            <li class="option" data-value="opt3">100</li>
+                                        </ul>
+                                    </div>
+                                    <nav class="pagination">
+                                        <button class="btn btn-sm btn-ghost" aria-label="이전 페이지"><span class="material-symbols-outlined">chevron_left</span>이전</button>
+                                            <ul class="page-list">
+                                                <li><button class="btn btn-sm btn-ghost is-active">1</button></li>
+                                                <li><button class="btn btn-sm btn-ghost">2</button></li>
+                                                <li><button class="btn btn-sm btn-ghost">3</button></li>
+                                            </ul>
+                                        <button class="btn btn-sm btn-ghost" aria-label="다음 페이지">다음 <span class="material-symbols-outlined">chevron_right</span></button>
+                                    </nav>
+                                </div>    
+                            </div>
+                            <div id="project-0" class="section-tab hidden">
+                                <div class="form-search-group mb-2">
+                                    <div class="form-select">
+                                        <div class="selected" tabindex="0">
+                                            <div class="selected-value">전체</div>
+                                            <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                        </div>
+                                        <ul class="options">
+                                            <li class="option" data-value="opt1">전체</li>
+                                            <li class="option" data-value="opt3">데이터 명</li>
+                                        </ul>
+                                    </div>
+                                    <div class="form-search">
+                                        <input type="text" class="form-input w-full" placeholder="검색어를 입력하세요.">
+                                        <button type="button" class="search-btn" aria-label="검색">
+                                            <span class="material-symbols-outlined text-lg">search</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="table-wrap">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>데이터 명</th>
+                                                <th>라벨링 수</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="text-ellipsis">통장 사본.jpg</td>
+                                                <td><a href="#" class="underline font-bold btn-open-modal" data-modal="labellingDataModal">10</a></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-ellipsis">통장 사본.jpg</td>
+                                                <td><a href="#" class="underline font-bold btn-open-modal" data-modal="labellingDataModal">10</a></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <div class="form-select">
+                                        <div class="selected selected-sm" tabindex="0">
+                                            <div class="selected-value">15</div>
+                                            <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                        </div>
+                                        <ul class="options">
+                                            <li class="option" data-value="opt1">15</li>
+                                            <li class="option" data-value="opt2">50</li>
+                                            <li class="option" data-value="opt3">100</li>
+                                        </ul>
+                                    </div>
+                                    <nav class="pagination">
+                                        <button class="btn btn-sm btn-ghost" aria-label="이전 페이지"><span class="material-symbols-outlined">chevron_left</span>이전</button>
+                                            <ul class="page-list">
+                                                <li><button class="btn btn-sm btn-ghost is-active">1</button></li>
+                                                <li><button class="btn btn-sm btn-ghost">2</button></li>
+                                                <li><button class="btn btn-sm btn-ghost">3</button></li>
+                                            </ul>
+                                        <button class="btn btn-sm btn-ghost" aria-label="다음 페이지">다음 <span class="material-symbols-outlined">chevron_right</span></button>
+                                    </nav>
+                                </div>    
+                            </div>
+                            <div id="project-1" class="section-tab hidden">
+                                <div class="form-search-group mb-2">
+                                    <div class="form-select">
+                                        <div class="selected" tabindex="0">
+                                            <div class="selected-value">전체</div>
+                                            <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                        </div>
+                                        <ul class="options">
+                                            <li class="option" data-value="opt1">전체</li>
+                                            <li class="option" data-value="opt3">데이터 명</li>
+                                        </ul>
+                                    </div>
+                                    <div class="form-search">
+                                        <input type="text" class="form-input w-full" placeholder="검색어를 입력하세요.">
+                                        <button type="button" class="search-btn" aria-label="검색">
+                                            <span class="material-symbols-outlined text-lg">search</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="table-wrap">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>데이터 명</th>
+                                                <th>라벨링 수</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="text-ellipsis">picture_grape.png</td>
+                                                <td><a href="#" class="underline font-bold btn-open-modal" data-modal="labellingDataModal">10</a></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-ellipsis">picture_grape.png</td>
+                                                <td><a href="#" class="underline font-bold btn-open-modal" data-modal="labellingDataModal">10</a></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <div class="form-select">
+                                        <div class="selected selected-sm" tabindex="0">
+                                            <div class="selected-value">15</div>
+                                            <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                        </div>
+                                        <ul class="options">
+                                            <li class="option" data-value="opt1">15</li>
+                                            <li class="option" data-value="opt2">50</li>
+                                            <li class="option" data-value="opt3">100</li>
+                                        </ul>
+                                    </div>
+                                    <nav class="pagination">
+                                        <button class="btn btn-sm btn-ghost" aria-label="이전 페이지"><span class="material-symbols-outlined">chevron_left</span>이전</button>
+                                            <ul class="page-list">
+                                                <li><button class="btn btn-sm btn-ghost is-active">1</button></li>
+                                                <li><button class="btn btn-sm btn-ghost">2</button></li>
+                                                <li><button class="btn btn-sm btn-ghost">3</button></li>
+                                            </ul>
+                                        <button class="btn btn-sm btn-ghost" aria-label="다음 페이지">다음 <span class="material-symbols-outlined">chevron_right</span></button>
+                                    </nav>
+                                </div>    
+                            </div>
+                            <div id="project-2" class="section-tab hidden">
+                                <div class="form-search-group mb-2">
+                                    <div class="form-select">
+                                        <div class="selected" tabindex="0">
+                                            <div class="selected-value">전체</div>
+                                            <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                        </div>
+                                        <ul class="options">
+                                            <li class="option" data-value="opt1">전체</li>
+                                            <li class="option" data-value="opt3">데이터 명</li>
+                                        </ul>
+                                    </div>
+                                    <div class="form-search">
+                                        <input type="text" class="form-input w-full" placeholder="검색어를 입력하세요.">
+                                        <button type="button" class="search-btn" aria-label="검색">
+                                            <span class="material-symbols-outlined text-lg">search</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="table-wrap">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>데이터 명</th>
+                                                <th>라벨링 수</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="text-ellipsis">snapshot_kiwi.gif</td>
+                                                <td><a href="#" class="underline font-bold btn-open-modal" data-modal="labellingDataModal">10</a></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <div class="form-select">
+                                        <div class="selected selected-sm" tabindex="0">
+                                            <div class="selected-value">15</div>
+                                            <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                        </div>
+                                        <ul class="options">
+                                            <li class="option" data-value="opt1">15</li>
+                                            <li class="option" data-value="opt2">50</li>
+                                            <li class="option" data-value="opt3">100</li>
+                                        </ul>
+                                    </div>
+                                    <nav class="pagination">
+                                        <button class="btn btn-sm btn-ghost" aria-label="이전 페이지"><span class="material-symbols-outlined">chevron_left</span>이전</button>
+                                            <ul class="page-list">
+                                                <li><button class="btn btn-sm btn-ghost is-active">1</button></li>
+                                                <li><button class="btn btn-sm btn-ghost">2</button></li>
+                                                <li><button class="btn btn-sm btn-ghost">3</button></li>
+                                            </ul>
+                                        <button class="btn btn-sm btn-ghost" aria-label="다음 페이지">다음 <span class="material-symbols-outlined">chevron_right</span></button>
+                                    </nav>
+                                </div>    
+                            </div>
+                            <div id="project-3" class="section-tab hidden">
+                                <div class="form-search-group mb-2">
+                                    <div class="form-select">
+                                        <div class="selected" tabindex="0">
+                                            <div class="selected-value">전체</div>
+                                            <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                        </div>
+                                        <ul class="options">
+                                            <li class="option" data-value="opt1">전체</li>
+                                            <li class="option" data-value="opt3">데이터 명</li>
+                                        </ul>
+                                    </div>
+                                    <div class="form-search">
+                                        <input type="text" class="form-input w-full" placeholder="검색어를 입력하세요.">
+                                        <button type="button" class="search-btn" aria-label="검색">
+                                            <span class="material-symbols-outlined text-lg">search</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="table-wrap">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>데이터 명</th>
+                                                <th>라벨링 수</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="text-ellipsis">photo_mango.jpg</td>
+                                                <td><a href="#" class="underline font-bold btn-open-modal" data-modal="labellingDataModal">10</a></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <div class="form-select">
+                                        <div class="selected selected-sm" tabindex="0">
+                                            <div class="selected-value">15</div>
+                                            <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                        </div>
+                                        <ul class="options">
+                                            <li class="option" data-value="opt1">15</li>
+                                            <li class="option" data-value="opt2">50</li>
+                                            <li class="option" data-value="opt3">100</li>
+                                        </ul>
+                                    </div>
+                                    <nav class="pagination">
+                                        <button class="btn btn-sm btn-ghost" aria-label="이전 페이지"><span class="material-symbols-outlined">chevron_left</span>이전</button>
+                                            <ul class="page-list">
+                                                <li><button class="btn btn-sm btn-ghost is-active">1</button></li>
+                                                <li><button class="btn btn-sm btn-ghost">2</button></li>
+                                                <li><button class="btn btn-sm btn-ghost">3</button></li>
+                                            </ul>
+                                        <button class="btn btn-sm btn-ghost" aria-label="다음 페이지">다음 <span class="material-symbols-outlined">chevron_right</span></button>
+                                    </nav>
+                                </div>    
+                            </div>
+                            <div id="project-4" class="section-tab hidden">
+                                <div class="form-search-group mb-2">
+                                    <div class="form-select">
+                                        <div class="selected" tabindex="0">
+                                            <div class="selected-value">전체</div>
+                                            <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                        </div>
+                                        <ul class="options">
+                                            <li class="option" data-value="opt1">전체</li>
+                                            <li class="option" data-value="opt3">데이터 명</li>
+                                        </ul>
+                                    </div>
+                                    <div class="form-search">
+                                        <input type="text" class="form-input w-full" placeholder="검색어를 입력하세요.">
+                                        <button type="button" class="search-btn" aria-label="검색">
+                                            <span class="material-symbols-outlined text-lg">search</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="table-wrap">
+                                    <table class="table">
+                                        <thead>
+                                            <tr>
+                                                <th>데이터 명</th>
+                                                <th>라벨링 수</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="text-ellipsis">graphic_pineapple.jpg</td>
+                                                <td><a href="#" class="underline font-bold btn-open-modal" data-modal="labellingDataModal">10</a></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-ellipsis">graphic_pineapple.jpg</td>
+                                                <td><a href="#" class="underline font-bold btn-open-modal" data-modal="labellingDataModal">10</a></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-ellipsis">graphic_pineapple.jpg</td>
+                                                <td><a href="#" class="underline font-bold btn-open-modal" data-modal="labellingDataModal">10</a></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="text-ellipsis">graphic_pineapple.jpg</td>
+                                                <td><a href="#" class="underline font-bold btn-open-modal" data-modal="labellingDataModal">10</a></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="flex items-center gap-2 mt-2">
+                                    <div class="form-select">
+                                        <div class="selected selected-sm" tabindex="0">
+                                            <div class="selected-value">15</div>
+                                            <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                        </div>
+                                        <ul class="options">
+                                            <li class="option" data-value="opt1">15</li>
+                                            <li class="option" data-value="opt2">50</li>
+                                            <li class="option" data-value="opt3">100</li>
+                                        </ul>
+                                    </div>
+                                    <nav class="pagination">
+                                        <button class="btn btn-sm btn-ghost" aria-label="이전 페이지"><span class="material-symbols-outlined">chevron_left</span>이전</button>
+                                            <ul class="page-list">
+                                                <li><button class="btn btn-sm btn-ghost is-active">1</button></li>
+                                                <li><button class="btn btn-sm btn-ghost">2</button></li>
+                                                <li><button class="btn btn-sm btn-ghost">3</button></li>
+                                            </ul>
+                                        <button class="btn btn-sm btn-ghost" aria-label="다음 페이지">다음 <span class="material-symbols-outlined">chevron_right</span></button>
+                                    </nav>
+                                </div>    
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--버전 삭제 팝오버-->
+    <div class="popover-overlay" id="version-delete">
+        <div class="popover-container w-80">
+            <div class="flex items-center text-lg font-bold px-5 pt-5 gap-2">
+                <span class="material-symbols-outlined text-xl">delete</span>
+                <span>학습 버전 삭제</span>
+            </div>
+            <div class="popover-content -mt-2">
+                <p class="text-sm">
+                    선택한 학습 버전을 삭제하시겠습니까?<br>
+                    삭제 시, <b class="text-red-600">바로 이전의 학습 버전이 적용</b>됩니다.
+                </p>
+                
+                <div class="flex justify-end gap-2 mt-6">
+                    <button class="btn-cancel btn btn-sm btn-outline btn-gray" onclick="closePopover('version-delete')">
+                        <span class="material-symbols-outlined">close</span>
+                        취소
+                    </button>
+                    <button class="btn-confirm btn btn-sm btn-outline btn-orange">
+                        <span class="material-symbols-outlined">check</span>
+                        확인
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div> 
+
+    <!--적용불가 버전 삭제 팝오버-->
+    <div class="popover-overlay" id="version-delete2">
+        <div class="popover-container w-80">
+            <div class="flex items-center text-lg font-bold px-5 pt-5 gap-2">
+                <span class="material-symbols-outlined text-xl">delete</span>
+                <span>학습 버전 삭제</span>
+            </div>
+            <div class="popover-content -mt-2">
+                <p class="text-sm">
+                    선택한 학습 버전을 삭제하시겠습니까?<br>
+                </p>
+                
+                <div class="flex justify-end gap-2 mt-6">
+                    <button class="btn-cancel btn btn-sm btn-outline btn-gray" onclick="closePopover('version-delete2')">
+                        <span class="material-symbols-outlined">close</span>
+                        취소
+                    </button>
+                    <button class="btn-confirm btn btn-sm btn-outline btn-orange">
+                        <span class="material-symbols-outlined">check</span>
+                        확인
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div> 
+
+    <!--버전 적용 팝오버-->
+    <div class="popover-overlay" id="version-apply">
+        <div class="popover-container w-80">
+            <div class="flex items-center text-lg font-bold px-5 pt-5 gap-2">
+                <span class="material-symbols-outlined text-xl">published_with_changes</span>
+                <span>학습 버전 적용</span>
+            </div>
+            <div class="popover-content -mt-2">
+                <p class="text-sm">
+                    선택한 학습 버전을 적용하시겠습니까?
+                </p>
+                
+                <div class="flex justify-end gap-2 mt-6">
+                    <button class="btn-cancel btn btn-sm btn-outline btn-gray" onclick="closePopover('version-apply')">
+                        <span class="material-symbols-outlined">close</span>
+                        취소
+                    </button>
+                    <button class="btn-confirm btn btn-sm btn-outline btn-orange">
+                        <span class="material-symbols-outlined">check</span>
+                        확인
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div> 
+
+    <!-- 라벨링 조회 모달 -->
+    <div class="modal" id="labellingDataModal" hidden>
+        <div class="modal-overlay"></div>
+
+        <div class="modal-dialog modal-dialog-lg">
+            <div class="modal-header">
+                <h2 class="modal-title">라벨링 조회 <span class="badge badge-gray ml-2">통장사본.jpg</span></h2>
+                <button class="btn btn-ghost icon-only modal-close" aria-label="닫기">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <div  class="modal-body">
+                <div class="flex gap-2 mb-2">
+                    <div class="form-search-group">
+                        <div class="form-select">
+                            <div class="selected selected-sm" tabindex="0">
+                                <div class="selected-value">전체</div>
+                                <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                            </div>
+                            <ul class="options">
+                                <li class="option" data-value="opt1">전체</li>
+                                <li class="option" data-value="opt2">텍스트 정보</li>
+                            </ul>
+                        </div>
+                        <div class="form-search form-search-sm">
+                            <input type="text" class="form-input w-full" placeholder="검색어를 입력하세요.">
+                            <button type="button" class="search-btn" aria-label="검색">
+                                <span class="material-symbols-outlined text-lg">search</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>텍스트 정보</th>
+                                <th>좌표</th>
+                                <th>라벨링 작업 일시</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-ellipsis">버블곰</td>
+                                <td>(100,100,100,100)</td>
+                                <td>2025-10-10 00:00:00</td>
+                            </tr>
+                            <tr>
+                                <td class="text-ellipsis">버블곰</td>
+                                <td>(100,100,100,100)</td>
+                                <td>2025-10-10 00:00:00</td>
+                            </tr>
+                            <tr>
+                                <td class="text-ellipsis">텍스트가 길어진다면 이렇게 쩜쩜쩜 되서 나와야하는걸로 해요</td>
+                                <td>(100,100,100,100)</td>
+                                <td>2025-10-10 00:00:00</td>
+                            </tr>
+                            <tr>
+                                <td class="text-ellipsis">버블곰</td>
+                                <td>(100,100,100,100)</td>
+                                <td>2025-10-10 00:00:00</td>
+                            </tr>
+                            <tr>
+                                <td class="text-ellipsis">버블곰</td>
+                                <td>(100,100,100,100)</td>
+                                <td>2025-10-10 00:00:00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="flex items-center gap-2 mt-2">
+                    <div class="form-select">
+                        <div class="selected selected-sm" tabindex="0">
+                            <div class="selected-value">15</div>
+                            <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                        </div>
+                        <ul class="options">
+                            <li class="option" data-value="opt1">15</li>
+                            <li class="option" data-value="opt2">50</li>
+                            <li class="option" data-value="opt3">100</li>
+                        </ul>
+                    </div>
+                    <nav class="pagination">
+                        <button class="btn btn-sm btn-ghost" aria-label="이전 페이지"><span class="material-symbols-outlined">chevron_left</span>이전</button>
+                            <ul class="page-list">
+                                <li><button class="btn btn-sm btn-ghost is-active">1</button></li>
+                                <li><button class="btn btn-sm btn-ghost">2</button></li>
+                                <li><button class="btn btn-sm btn-ghost">3</button></li>
+                            </ul>
+                        <button class="btn btn-sm btn-ghost" aria-label="다음 페이지">다음 <span class="material-symbols-outlined">chevron_right</span></button>
+                    </nav>
+                </div>
+            </div>
+            <div class="modal-footer gap-2">
+                <button class="btn btn-orange"><span class="material-symbols-outlined">check</span>확인</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 정보 변경 모달 -->
+    <div class="modal" id="editUserInfoModal" hidden>
+        <div class="modal-overlay"></div>
+
+        <div class="modal-dialog">
+            <div class="modal-header">
+            <h2 class="modal-title">정보 변경</h2>
+            <button class="btn btn-ghost icon-only modal-close" aria-label="닫기">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-wrapper">
+                    <div class="form-group">
+                        <label class="form-label">아이디 (ID) <span class="text-red-500">*</span></label>
+                        <input type="text" class="form-input" value="afmanager" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">권한 <span class="text-red-500">*</span></label>
+                        <input type="text" class="form-input" value="슈퍼관리자" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">이름 <span class="text-red-500">*</span></label>
+                        <input type="text" class="form-input error" value="길소연">
+                        <span class="error-msg">이름을 입력해주세요.</span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">비밀번호 <span class="text-red-500">*</span></label>
+                        <input type="password" class="form-input success" placeholder="9자~16자 입력 (한글, 영문, 숫자 특수문자 조합)">
+                        <span class="success-msg">비밀번호가 정상입니다.</span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">비밀번호 재입력 <span class="text-red-500">*</span></label>
+                        <input type="password" class="form-input" placeholder="9자~16자 입력 (한글, 영문, 숫자 특수문자 조합)">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">연락처</label>
+                        <input type="text" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">이메일 <span class="text-red-500">*</span></label>
+                        <input type="email" class="form-input" placeholder="9자~16자 입력 (한글, 영문, 숫자 특수문자 조합)">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer gap-2">
+                <button class="btn btn-gray"><span class="material-symbols-outlined">close</span>취소</button>
+                <button class="btn btn-orange"><span class="material-symbols-outlined">check</span>확인</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/toast.js"></script>
+
+    <script>
+    // 두줄 인풋 처리
+    document.addEventListener('formSelectChange', (e) => {
+    const root = e.target.closest('.form-select--multiline');
+    if (!root) return; // 멀티라인 아닌 경우 패스
+
+    const { value } = e.detail;
+    const selectedOption = root.querySelector(`.options .option[data-value="${value}"]`);
+    const valueEl = root.querySelector('.selected-value');
+
+    // 원래 option 구조 복사해서 다시 넣기
+    if (selectedOption && valueEl) {
+        valueEl.innerHTML = selectedOption.innerHTML;
+    }
+    });
+    
+
+    
+    ////////// index nav > contents
+    const links = document.querySelectorAll('.index-nav a');
+    const sections = document.querySelectorAll('.section-tab');
+
+    links.forEach(link => {
+        link.addEventListener('click', e => {
+            e.preventDefault();
+            const targetId = link.getAttribute('data-target');
+
+            // 모든 링크 / 섹션 상태 초기화
+            links.forEach(l => l.classList.remove('active'));
+            sections.forEach(sec => sec.classList.add('hidden'));
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            // 클릭한 링크 / 대상 섹션 활성화
+            link.classList.add('active');
+            document.getElementById(targetId).classList.remove('hidden');
+            document.getElementById(targetId).classList.add('active');
+        });
+    });
+    
+    </script>
+
+
+</body>
+
+</html>

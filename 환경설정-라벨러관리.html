@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <title>AIFILTER | AI 데이터 학습 지원 툴</title>
+
+    <meta name="description" content="AIFILTER AI 데이터 학습 지원 툴">
+    <meta name="author" content="AIFILTER">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!--material icon-->
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-outlined.woff2" as="font" type="font/woff2">
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-rounded.woff2" as="font" type="font/woff2">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/material-symbols.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-sy.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-jy.css" />
+
+
+    <!-- 파비콘 -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+</head>
+
+<body>
+    <!--header-->
+    <header class="flex-shrink-0">
+        <div class="flex items-center gap-5 pl-6">
+            <div class="dropdown">
+                <button class="dropdown-btn btn btn-ghost icon-only" title="연동 사이트">
+                    <span class="material-symbols-rounded text-2xl">dataset_linked</span>
+                </button>
+                <ul class="dropdown-menu w-72">
+                    <li><a href="#" class="flex items-center gap-3"><img src="assets/images/AI데이터학습지원툴-아이콘.svg" width="22px"/> <span>AI 데이터 학습 지원 툴</span></a></li>
+                    <li><a href="#" class="flex items-center gap-3"><img src="assets/images/학습모델테스트페이지-아이콘.svg" width="22px"/> <span>학습 모델 테스트 페이지</span></a></li>
+                </ul>
+            </div> 
+            <div class="flex items-center gap-3">
+                <img src="assets/images/AF-logo.svg" width="146px" height="28px" alt="AF logo"/>
+                <span class="text-xl mt-1 font-bold text-neutral-700">AI 데이터 학습 지원 툴</span>
+            </div>
+        </div>
+        <div class="unb px-4 ml-auto">
+            <div class="dropdown">
+                <button class="dropdown-btn btn-ghost">
+                    <span class="text-3xl material-symbols-rounded text-neutral-600">account_circle</span>
+                    <span>길소연</span>
+                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a href="#" class="btn-open-modal" data-modal="editUserInfoModal">정보 변경</a></li>
+                    <li><a href="#">로그아웃</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    
+    <div class="wrap">
+        <!--lnb-->
+        <nav class="lnb">
+            <ul class="lnb-menu">
+                <li class="lnb-item">
+                    <a href="프로젝트 관리.html">
+                        <span class="menu-icon icon1"></span>
+                        <span class="flex-1">프로젝트 관리</span>
+                    </a>
+                </li>
+                <li class="lnb-item expandable" data-toggle="expand">
+                    <a href="학습관리-학습엔진관리.html">
+                        <span class="menu-icon icon2"></span>
+                        <span class="flex-1">학습 관리</span>
+                    </a>
+                    <ul class="lnb-submenu">
+                        <li class="lnb-subitem"><a href="학습관리-학습엔진관리.html">학습 엔진 관리</a></li>
+                        <li class="lnb-subitem"><a href="학습관리-학습이력관리.html">학습 이력 관리</a></li>
+                        <li class="lnb-subitem"><a href="학습관리-학습템플릿관리.html">학습 템플릿 관리</a></li>
+                    </ul>
+                </li>
+                <li class="lnb-item expandable expanded" data-toggle="expand">
+                    <a href="환경설정-라벨러관리.html">
+                        <span class="menu-icon icon3"></span>
+                        <span class="flex-1">환경 설정</span>
+                    </a>
+                    <ul class="lnb-submenu">
+                        <li class="lnb-subitem active"><a href="환경설정-라벨러관리.html">라벨러 관리</a></li>
+                        <li class="lnb-subitem"><a href="환경설정-연동설정.html">SSO 연동 설정</a></li>
+                    </ul>
+                </li>
+                <li class="lnb-item">
+                    <a href="#">
+                        <span class="menu-icon icon4"></span>
+                        <span class="flex-1">감사 로그</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <!--contents-->
+        <div class="contents-area">
+            <div class="contents-title-area">
+                <h3 class="text-2xl font-bold">라벨러 관리</h3>
+                <p class="flex-1 text-neutral-600">AI 데이터 학습 지원 Tool을 사용할 라벨러를 관리합니다.</p>
+                <nav class="breadcrumbs">
+                    <ol class="breadcrumbs-list">
+                        <li class="breadcrumbs-item">
+                            <a href="#" class="breadcrumbs-link"><span class="material-symbols-rounded text-lg">home</span></a>
+                        </li>
+                        <li class="breadcrumbs-item">
+                            <span class="breadcrumbs-current">환경설정</span>
+                        </li>
+                        <li class="breadcrumbs-item active">
+                            <span class="breadcrumbs-current">라벨러 관리</span>
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="contents-body-area gap-2 p-5 flex-col">
+                <div class="flex items-center gap-2 w-full">
+                    <div class="form-search-group">
+                        <div class="form-select">
+                            <div class="selected" tabindex="0">
+                                <div class="selected-value">전체</div>
+                                <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                            </div>
+                            <ul class="options">
+                                <li class="option" data-value="opt1">전체</li>
+                                <li class="option" data-value="opt2">ID</li>
+                                <li class="option" data-value="opt3">라벨러 명</li>
+                                <li class="option" data-value="opt3">이메일</li>
+                                <li class="option" data-value="opt3">연락처</li>
+                            </ul>
+                        </div>
+                        <div class="form-search">
+                            <input type="text" class="form-input w-full" placeholder="검색어를 입력하세요.">
+                            <button type="button" class="search-btn" aria-label="검색">
+                                <span class="material-symbols-outlined text-lg">search</span>
+                            </button>
+                        </div>
+                        
+                    </div>
+                    <div class="btn-group ml-auto flex gap-2">
+                        <button type="button" class="btn btn-outline btn-gray" onclick="event.stopPropagation(); openPopover(event, 'labeler-delete')">
+                            <span class="material-symbols-outlined">delete</span>
+                            삭제
+                        </button>
+                        <button type="button" class="btn btn-orange btn-open-modal" data-modal="labeler-addModal">
+                            <span class="material-symbols-outlined">add</span>
+                            등록
+                        </button>
+                    </div>
+                </div>
+                <div class="table-wrap slim-scrollbar">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <label class="custom-checkbox">
+                                        <input type="checkbox">
+                                        <span class="checkbox-mark"></span>
+                                    </label>
+                                </th>
+                                <th>아이디 (ID)</th>
+                                <th>라벨러 명</th>
+                                <th>연락처</th>
+                                <th>이메일</th>
+                                <th>로그인 시간</th>
+                                <th>최근 수정 일시</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <label class="custom-checkbox">
+                                        <input type="checkbox">
+                                        <span class="checkbox-mark"></span>
+                                    </label>
+                                </td>
+                                <td>woker1</td>
+                                <td>아르바이트1</td>
+                                <td>010-5180-1962</td>
+                                <td class="text-ellipsis">vmfhqkdtm@naver.com</td>
+                                <td>2025-03-25 08:48:07</td>
+                                <td>2025-03-23 13:11:15</td>
+                            </tr>
+                            <tr class="is-selected btn-open-modal" data-modal="labeler-editModal">
+                                <td>
+                                    <label class="custom-checkbox">
+                                        <input type="checkbox" checked>
+                                        <span class="checkbox-mark"></span>
+                                    </label>
+                                </td>
+                                <td>woker1</td>
+                                <td>아르바이트1</td>
+                                <td>010-5180-1962</td>
+                                <td class="text-ellipsis">vmfhqkdtm@naver.com</td>
+                                <td>2025-03-25 08:48:07</td>
+                                <td>2025-03-23 13:11:15</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <label class="custom-checkbox">
+                                        <input type="checkbox">
+                                        <span class="checkbox-mark"></span>
+                                    </label>
+                                </td>
+                                <td>woker1</td>
+                                <td>아르바이트1</td>
+                                <td>010-5180-1962</td>
+                                <td class="text-ellipsis">vmfhqkdtm@naver.com</td>
+                                <td>2025-03-25 08:48:07</td>
+                                <td>2025-03-23 13:11:15</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="flex items-center gap-2">
+                    <div class="form-select">
+                        <div class="selected selected-sm" tabindex="0">
+                            <div class="selected-value">15</div>
+                            <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                        </div>
+                        <ul class="options">
+                            <li class="option" data-value="opt1">15</li>
+                            <li class="option" data-value="opt2">50</li>
+                            <li class="option" data-value="opt3">100</li>
+                        </ul>
+                    </div>
+                    <nav class="pagination">
+                        <button class="btn btn-sm btn-ghost" aria-label="이전 페이지"><span class="material-symbols-outlined">chevron_left</span>이전</button>
+                            <ul class="page-list">
+                                <li><button class="btn btn-sm btn-ghost is-active">1</button></li>
+                                <li><button class="btn btn-sm btn-ghost">2</button></li>
+                                <li><button class="btn btn-sm btn-ghost">3</button></li>
+                            </ul>
+                        <button class="btn btn-sm btn-ghost" aria-label="다음 페이지">다음 <span class="material-symbols-outlined">chevron_right</span></button>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!--라벨러 삭제 팝오버-->
+    <div class="popover-overlay" id="labeler-delete">
+        <div class="popover-container w-80">
+            <div class="flex items-center text-lg font-bold px-5 pt-5 gap-2">
+                <span class="material-symbols-outlined text-xl">delete</span>
+                <span>라벨러 삭제</span>
+            </div>
+            <div class="popover-content -mt-2">
+                <p class="text-sm">
+                    선택한 라벨러를 삭제하시겠습니까?<br>
+                    삭제 후에도 해당 라벨러가 <b class="text-red-600">작업한 정보와 로그는 유지</b>됩니다. 
+                </p>
+                
+                <div class="flex justify-end gap-2 mt-6">
+                    <button class="btn-cancel btn btn-sm btn-outline btn-gray" onclick="closePopover('labeler-delete')">
+                        <span class="material-symbols-outlined">close</span>
+                        취소
+                    </button>
+                    <button class="btn-confirm btn btn-sm btn-outline btn-orange">
+                        <span class="material-symbols-outlined">check</span>
+                        확인
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 라벨러 등록, 수정 모달 -->
+    <div class="modal" id="labeler-addModal" hidden>
+        <div class="modal-overlay"></div>
+
+        <div class="modal-dialog">
+            <div class="modal-header">
+            <h2 class="modal-title">라벨러 등록</h2>
+            <button class="btn btn-ghost icon-only modal-close" aria-label="닫기">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-wrapper">
+                    <div class="form-group">
+                        <label class="form-label">아이디(ID) <span class="text-red-500">*</span></label>
+                        <input type="text" class="form-input" placeholder="라벨러 ID를 입력하세요.">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">라벨러 명 <span class="text-red-500">*</span></label>
+                        <input type="text" class="form-input error" placeholder="라벨러 명을 입력하세요.">
+                        <span class="error-msg">라벨러 명을 입력해주세요.</span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">비밀번호 <span class="text-red-500">*</span></label>
+                    <input type="password" class="form-input success" placeholder="9자~16자 입력 (한글, 영문, 숫자 특수문자 조합)">
+                    <span class="success-msg">비밀번호가 정상입니다.</span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">비밀번호 재입력 <span class="text-red-500">*</span></label>
+                        <input type="password" class="form-input" placeholder="비밀번호를 한 번 더 입력해 주세요.">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">비밀번호 초기화</label>
+                        <button class="btn btn-outline btn-gray"><span class="material-symbols-outlined">replay</span>비밀번호 초기화</button>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">연락처</label>
+                        <input type="text" class="form-input"  placeholder="예:010-0000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">이메일 <span class="text-red-500">*</span></label>
+                        <input type="email" class="form-input" placeholder="라벨러 이메일을 입력하세요.">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">접근 IP</label>
+                        <input type="text" class="form-input" placeholder="접근 IP를 입력하세요.">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer gap-2">
+                <button class="btn btn-gray"><span class="material-symbols-outlined">close</span>취소</button>
+                <button class="btn btn-orange"><span class="material-symbols-outlined">check</span>등록</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 라벨러 수정 모달 -->
+    <div class="modal" id="labeler-editModal" hidden>
+        <div class="modal-overlay"></div>
+
+        <div class="modal-dialog">
+            <div class="modal-header">
+            <h2 class="modal-title">라벨러 수정</h2>
+            <button class="btn btn-ghost icon-only modal-close" aria-label="닫기">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-wrapper">
+                    <div class="form-group">
+                        <label class="form-label">아이디 (ID) <span class="text-red-500">*</span></label>
+                        <input type="text" class="form-input" value="kimjiran12" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">라벨러 명 <span class="text-red-500">*</span></label>
+                        <input type="text" class="form-input" value="김지란">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">비밀번호 <span class="text-red-500">*</span></label>
+                    <input type="password" class="form-input" placeholder="9자~16자 입력 (한글, 영문, 숫자 특수문자 조합)">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">비밀번호 재입력 <span class="text-red-500">*</span></label>
+                        <input type="password" class="form-input" placeholder="비밀번호를 한 번 더 입력해 주세요.">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">비밀번호 초기화</label>
+                        <button class="btn btn-outline btn-gray"><span class="material-symbols-outlined">replay</span>비밀번호 초기화</button>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">연락처</label>
+                        <input type="text" class="form-input"  value="010-0000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">이메일 <span class="text-red-500">*</span></label>
+                        <input type="email" class="form-input" value="kimjiran12@jiran.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">접근 IP</label>
+                        <input type="text" class="form-input" value="1.1.1.1">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer gap-2">
+                <button class="btn btn-gray"><span class="material-symbols-outlined">close</span>취소</button>
+                <button class="btn btn-orange"><span class="material-symbols-outlined">check</span>수정</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- 정보 변경 모달 -->
+    <div class="modal" id="editUserInfoModal" hidden>
+        <div class="modal-overlay"></div>
+
+        <div class="modal-dialog">
+            <div class="modal-header">
+            <h2 class="modal-title">정보 변경</h2>
+            <button class="btn btn-ghost icon-only modal-close" aria-label="닫기">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-wrapper">
+                    <div class="form-group">
+                        <label class="form-label">아이디 (ID) <span class="text-red-500">*</span></label>
+                        <input type="text" class="form-input" value="afmanager" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">권한 <span class="text-red-500">*</span></label>
+                        <input type="text" class="form-input" value="슈퍼관리자" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">이름 <span class="text-red-500">*</span></label>
+                        <input type="text" class="form-input error" value="길소연">
+                        <span class="error-msg">이름을 입력해주세요.</span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">비밀번호 <span class="text-red-500">*</span></label>
+                        <input type="password" class="form-input success" placeholder="9자~16자 입력 (한글, 영문, 숫자 특수문자 조합)">
+                        <span class="success-msg">비밀번호가 정상입니다.</span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">비밀번호 재입력 <span class="text-red-500">*</span></label>
+                        <input type="password" class="form-input" placeholder="9자~16자 입력 (한글, 영문, 숫자 특수문자 조합)">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">연락처</label>
+                        <input type="text" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">이메일 <span class="text-red-500">*</span></label>
+                        <input type="email" class="form-input" placeholder="9자~16자 입력 (한글, 영문, 숫자 특수문자 조합)">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer gap-2">
+                <button class="btn btn-gray"><span class="material-symbols-outlined">close</span>취소</button>
+                <button class="btn btn-orange"><span class="material-symbols-outlined">check</span>확인</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/toast.js"></script>
+    
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const checkboxAreas = document.querySelectorAll(
+            '.custom-checkbox, .custom-checkbox input, .custom-checkbox span'
+        );
+
+        checkboxAreas.forEach(el => {
+            el.addEventListener('mousedown', e => e.stopPropagation());
+            el.addEventListener('mouseup', e => e.stopPropagation());
+            el.addEventListener('click', e => e.stopPropagation());
+        });
+    });
+    </script>
+
+
+</body>
+
+
+</html>

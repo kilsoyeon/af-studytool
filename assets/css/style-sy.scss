@@ -1,0 +1,594 @@
+@use 'tailwind' as *;
+@use 'components' as *;
+@use "sass:color";
+
+* {
+    box-sizing: border-box;
+}
+html,
+body {
+    height: 100%;
+    font-family: 'Pretendard';
+    font-size: 14px; //1rem
+    line-height: 1.5rem;
+    color: $neutral-800;
+    margin: 0;
+    padding: 0;
+    background-color: #EFEEEE;
+}
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+h1, h2, h3, h4, h5, h6, p, ol, ul {
+    margin: 0;
+} 
+a:active,
+button:active {  
+        transform: scale(0.97);
+}  
+a:has(button:active),
+a:has(label:active) {
+    transform: scale(1);
+}
+a {
+    text-decoration: none;
+    color: inherit; 
+}  
+ 
+/////////////////////////////////////////////////////변수
+$header-h : 54px; 
+      
+/********************************************************header*/
+header {
+    @include flex-center(flex, center, start);
+    height: $header-h;
+    min-width: 1440px;
+    width: 100%;
+    border-bottom: solid 1px $neutral-300;
+    &>div {
+        height: $header-h;
+    }
+}
+
+.unb {
+    @include flex-center(flex, center, end);
+    gap: 6px;
+    .btn.btn-ghost,
+    .dropdown-btn {
+        height: 44px;
+    }
+}
+
+.lnb {
+    width: 190px;
+    height: calc(100vh - $header-h);
+    overflow-y: auto;
+    border-right: solid 1px $neutral-300;
+}
+.lnb-menu {
+    list-style: none;
+    padding: 10px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    .lnb-item {
+        position: relative;
+        > a {
+            @include flex-center(flex, center, start);
+            gap: 10px;
+            width: 100%;
+            padding: 13px 10px;
+            color: $neutral-700;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+             &:hover {
+                color: $neutral-900;
+                background-color: $neutral-200;
+            } 
+        }
+        &.active > a {
+            color: $neutral-10;
+            background-color: $neutral-800;
+        }
+        &.expandable > a {
+            position: relative;
+        }
+        &.expanded > a {
+            background-color: $neutral-200 !important;
+            color: $neutral-900 !important;
+            border-radius: 6px 6px 0px 0px;
+        } 
+        .menu-icon {
+            width: 24px;
+            height: 24px;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 20px;
+            transition: all 0.2s ease;
+            &.icon1 { background-image: url('../images/tool-menu1-icon.svg'); }
+            &.icon2 { background-image: url('../images/tool-menu2-icon.svg'); }
+            &.icon3 { background-image: url('../images/tool-menu3-icon.svg'); }
+            &.icon4 { background-image: url('../images/tool-menu4-icon.svg'); }
+        }
+        &.active { 
+            .menu-icon {
+                &.icon1 { background-image: url('../images/tool-menu1-icon-white.svg'); }
+                &.icon2 { background-image: url('../images/tool-menu2-icon.svg'); }
+                &.icon3 { background-image: url('../images/tool-menu3-icon.svg'); }
+                &.icon4 { background-image: url('../images/tool-menu4-icon-white.svg'); }
+            } 
+        } 
+    }
+}
+
+.lnb-item.expandable > a::after {
+    content: '';
+    display: block;
+    width: 16px;
+    height: 16px;
+    background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%23999' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    transition: transform 0.3s ease;
+}
+.lnb-item.expandable.expanded > a::after {
+    transform: rotate(180deg);
+}
+.lnb-item.expandable.expanded .lnb-submenu {
+    display: block;
+}
+.lnb-submenu {
+    display: none;
+    list-style: none;
+    padding: 10px;
+    margin: 0 ;
+    background-color: $neutral-200;
+    border-radius: 0px 0px 6px 6px;
+    animation: slideDown 0.3s ease;
+    a {
+        display: block;
+        padding: 10px 15px;
+        font-size: 14px;
+        font-weight: 700;
+        color: $neutral-600;
+        border-radius: 6px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        &:hover {
+            color: $neutral-900;
+            background-color: $neutral-300;
+        }
+    }
+}
+.lnb-subitem.active a {
+    color: $neutral-10 !important;
+    background-color: $neutral-800;
+}
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        max-height: 0;
+    }
+    to {
+        opacity: 1;
+        max-height: 200px;
+    }
+}
+
+.wrap {
+    min-width: 1440px;
+    min-height: 0;
+    @include flex-center(flex, start, start);
+    flex: 1;
+}
+
+.contents-area {
+    width: 100%;
+    min-height: 0;
+    height: calc(100vh - $header-h);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+    .contents-title-area {  
+        @include flex-center(flex, center, start);
+        gap: 10px;
+        padding: 13px 20px 10px;
+        flex-shrink: 0;
+        border-bottom: solid 1px $neutral-300;   
+    }   
+    .contents-body-area {
+        @include flex-center(flex, start, start);
+        flex: 1;
+        min-height: 0;
+        height: 100%; 
+    } 
+    section {
+        height: 100%;
+        display: flex; 
+        flex-direction: column;
+        overflow: hidden;  
+        border-radius: 6px;
+        background-color: $neutral-10;  
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        .section-top {
+            @include flex-center(flex, center, start);
+            flex-shrink: 0;
+            gap: 6px;
+            color: $neutral-600;
+            padding: 7px 15px 5px;
+            border-bottom: solid 1px $neutral-200;
+            h5 {
+                font-size: 16px;
+                font-weight: 700; 
+            }
+        }    
+        .section-body {
+            padding: 15px;
+            flex: 1;
+            overflow-y: auto;
+            min-height: 0;
+            /* Firefox */
+            scrollbar-width: thin;
+            scrollbar-color: $neutral-400 $neutral-200;
+        }
+    }   
+}  
+ 
+.card {
+    position: relative;
+    width: 300px;
+    padding: 20px;
+    border-radius: 8px;
+    border: solid 1px $neutral-200;
+    background-color: $neutral-50;
+    .card-header {
+        @include flex-center(flex, center, space-between);
+        margin-bottom: 10px;
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+    }
+    .card-body {
+        .card-info {
+            color: $neutral-500;
+            margin-top: 10px;
+        }
+    }
+    &:hover {
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        transform: translateY(-1px);
+        transition: all 0.2s ease;
+        background-color: $white;
+        cursor: pointer;
+    }
+    &:active {
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        transform: translateY(0);
+        transition: all 0.2s ease;
+    }
+    &:has(button:active) {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    }
+    &.active {
+        border-color: $orange-300;
+        background-color: $white;
+    } 
+}   
+.card-actions {
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    display: flex;
+    gap: 6px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+.card,
+.image-item,
+.labelling-item {
+    &:hover .card-actions {
+        opacity: 1;
+        pointer-events: all;
+    }
+}
+
+.image-list,
+.labelling-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    height: 100%;
+    overflow-y: auto;
+    .image-item,
+    .labelling-item {
+        position: relative;
+        padding: 6px 8px;
+        background-color: $neutral-100;
+        border: solid 1px $neutral-200;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        > .image-name {
+            display: inline-block;
+            max-width: 120px;
+            @include text-ellipsis(hidden, ellipsis, nowrap);
+        }
+        > span.label-text {
+            max-width: 180px;
+            font-weight: 700;
+        }
+        &:hover {
+            background-color: $neutral-10;
+        }
+        &.selected {
+            border-color: $orange-300;
+            background-color: $white;
+        }
+    } 
+    .image-item {
+        @include flex-center(flex, center, start);
+        gap: 4px;
+    }
+    .labelling-item {
+        @include flex-center(flex, start, space-between);
+    }
+}
+  
+.img-edit-area {
+    @include flex-center(flex, center, center);
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+  
+.thumbnail-carousel {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    background: $neutral-200;
+    width: 100%;
+    .carousel-btn {
+        background: color.scale($neutral-300, $lightness: -5%);
+        width: 20px;
+        height: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: all 0.2s;
+        &:hover {
+            background: color.scale($neutral-300, $lightness: -10%);
+        }
+        &:active {
+            background: color.scale($neutral-300, $lightness: -15%);
+        }
+        .material-symbols-outlined {
+            font-size: 20px;
+            color: $neutral-700;
+        }
+    } 
+    .thumbnail-container {
+        flex: 1; 
+        overflow: hidden;
+        position: relative;
+        padding: 10px 0;
+    }
+    .thumbnail-wrapper {
+        display: flex; 
+        gap: 6px; 
+        transition: transform 0.3s ease; 
+    } 
+    .thumbnail-item {
+        flex-shrink: 0;
+        width: 80px;
+        height: 80px;
+        border: 2px solid transparent;
+        border-radius: 4px;  
+        overflow: hidden;
+        cursor: pointer;
+        transition: all 0.2s;  
+        background: white;
+        > img {
+            opacity: 0.7;
+            transition: all 0.2s;  
+        }  
+        &:hover {  
+            & > img { 
+                opacity: 1;
+            }
+            border-color: $white;
+        }
+        &.active {
+            & > img {
+                opacity: 1;
+            } 
+            border-color: $orange-300;
+        }
+        img { 
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+} 
+ 
+.drop-zone {   
+    border: 2px dashed $neutral-200;
+    border-radius: 6px;
+    padding: 15px; 
+    text-align: center; 
+    background: $neutral-50; 
+    transition: all 0.3s; 
+    cursor: pointer; 
+    color: $neutral-500; 
+    &:hover { 
+        border-color: $orange-300;
+        background: $orange-50;
+        color: $orange-500;
+    }
+    &.drag-over,
+    &:active { 
+        border-color: $orange-300;
+        background: $orange-50;
+        transform: scale(0.98);
+        color: $orange-500;
+    } 
+} 
+ 
+.drop-zone-content {
+    pointer-events: none;
+}
+ 
+.file-list {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.file-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    background: $neutral-50;
+    border: 1px solid $neutral-200;
+    border-radius: 6px;
+    transition: all 0.2s;
+    &:hover {
+        border-color: $neutral-300;
+        background: $white;
+    }
+}
+
+.file-info {
+    flex: 1;
+    min-width: 0;
+    .file-name {
+    @include text-ellipsis (hidden, ellipsis, nowrap);
+        font-size: 12px;
+    }
+    .file-size {
+        font-size: 11px;
+        color: $neutral-400;
+        line-height: 1;
+    }
+}
+.file-actions {
+    flex-shrink: 0;
+}
+
+.edit-btn {
+    &.active {
+        background-color: $neutral-300 !important;
+        border: solid 1px $neutral-900 !important;
+    }
+}
+.btn .loading {
+  display: inline-block;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/*모달 위에 업로드 프로그레스 레이어*/
+.upload-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%; 
+  padding: 20px;
+  overflow-y: auto;
+  display: none;
+  z-index: 50;
+}
+
+/* 활성화 */
+.upload-layer.active {
+  display: block;
+}
+
+/* 모달바디 클릭 방지 */
+.modal-body.disabled {
+  pointer-events: none;
+  user-select: none;
+  position: relative;
+}
+
+/* 배경만 흐리게 하는 오버레이 */
+.modal-body.disabled::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.8); // 원하는 투명도
+  backdrop-filter: blur(3px);           // 옵션(흐림)
+  z-index: 10;
+  pointer-events: none;
+}
+
+/*이미지 업로드 이미지*/
+.imgloading-ani {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+.imgloading-ani .imgloading-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.imgloading-ani .imgloading-img.layer1 {
+  z-index: 1;
+  top: 0px !important;
+}
+.imgloading-ani .imgloading-img.layer2 {
+  width: 45px;
+  z-index: 2;
+  left: 50%;
+  top: -30px;
+  animation: floatUpandDown 2s ease-in-out infinite;
+}
+
+@keyframes floatUpandDown {
+  0% {
+    transform: translateX(-50%) translateY(0);
+    filter: blur(2px);
+    opacity: 0.05;
+  }
+  50% {
+    transform: translateX(-50%) translateY(-10px);
+    filter: blur(0px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) translateY(0);
+    filter: blur(2px);
+    opacity: 0.05;
+  }
+}

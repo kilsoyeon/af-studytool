@@ -1,0 +1,1357 @@
+@use 'tailwind' as *;
+@use "sass:color";
+
+@font-face {
+    font-family: 'Pretendard';
+    font-style: normal;
+    font-weight: 700;
+    src: local('Pretendard Bold'), local('Pretendard-Bold'), url(../fonts/Pretendard-Bold.woff) format('woff');
+  }
+@font-face {
+    font-family: 'Pretendard';
+    font-style: normal;
+    font-weight: 400;
+    src: local('Pretendard Regular'), local('Pretendard-Regular'), url(../fonts/Pretendard-Regular.woff) format('woff');
+}
+
+/**************************************************mixin*/
+@mixin btn-theme($color-light, $color-border, $color-text) {
+  color: $color-text;
+  background-color: $color-light;
+  border: 1px solid $color-border;
+}
+@mixin flex-center($flex, $items-center, $justify-center) {
+  display: $flex;
+  align-items: $items-center;
+  justify-content: $justify-center;
+}
+@mixin form-shape($hight , $padding, $border-r) {
+  height: $hight;
+  padding: $padding;
+  border-radius: $border-r;
+}
+@mixin bg-fontcolor($bg, $font-color) {
+    background-color: $bg;
+    color: $font-color;
+}
+@mixin text-ellipsis($hidden, $ellipsis, $nowrap) {
+    overflow: $hidden;
+    text-overflow: $ellipsis;
+    white-space: $nowrap
+}
+
+/*************************************************텍스트 말줄임*/
+.text-ellipsis {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    &-2line {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }   
+}
+
+/*************************************************프로그래스바*/
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: $neutral-300;
+  border-radius: 9999px;    
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, $orange-200, $orange-500);
+  transition: width 0.4s ease;
+}
+
+/***************************************************scrollbar*/
+.section-body, .modal-body, .slim-scrollbar {
+    /* Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: $neutral-400 $neutral-200;
+}
+.section-body::-webkit-scrollbar,
+.modal-body::-webkit-scrollbar,
+.slim-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+.section-body::-webkit-scrollbar-track,
+.modal-body::-webkit-scrollbar-track,
+.slim-scrollbar::-webkit-scrollbar-track {
+    background: $neutral-200;
+}
+.section-body::-webkit-scrollbar-thumb,
+.modal-body::-webkit-scrollbar-thumb,
+.slim-scrollbar::-webkit-scrollbar-thumb {
+    background-color: $neutral-400;
+    border-radius: 8px;
+    border: 2px solid $neutral-200;
+}
+.section-body::-webkit-scrollbar-thumb:hover,
+.modal-body::-webkit-scrollbar-thumb:hover,
+.slim-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: $neutral-800;
+}
+
+/***************************************************탭*/
+
+.tab-container {
+    width: 100%;
+  .tab-header {
+    display: flex;
+    position: relative;
+  }
+  .tab-btn {
+    position: relative;
+    background: none;
+    border-bottom: 3px solid $neutral-200;
+    font-size: 15px;
+    font-weight: 700;
+    color: $neutral-600;
+    padding: 7px 20px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+
+    &:hover, &.active {
+      color: $neutral-800;
+    }
+    &:hover {
+        border-bottom: 3px solid $orange-100;
+    }
+    &.active {
+        border-bottom: 3px solid $orange-500
+    }
+  }
+  .tab-content {
+    padding: 16px 4px;
+  }
+}
+
+/****************************************************툴팁*/
+.custom-tooltip {
+    position: absolute;
+    z-index: 9999;
+    max-width: 500px;
+    padding: 8px 10px;
+    background: rgba(33, 33, 33, 0.95);
+    color: $white;
+    font-size: 13px;
+    line-height: 1.4;
+    border-radius: 6px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    white-space: normal;
+    word-break: keep-all;
+    text-align: left;
+
+    &.show {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/***************************************************버튼*/
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+    user-select: none;
+    gap: 6px;
+
+    &.btn-sm {
+        height: 28px;
+        padding: 0 12px;
+        font-size: 13px;
+        border-radius: 4px;
+    }
+    &.btn-xs {
+        height: 20px;
+        padding: 0 4px;
+        font-size: 12px;
+        border-radius: 3px;
+    }
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+    &.btn-orange {
+        @include btn-theme($orange-500, $orange-500, $white);
+        &:hover { background-color: color.scale($orange-500, $lightness: -7%); }
+        &:active { background-color: color.scale($orange-500, $lightness: -10%); }
+    }
+    &.btn-gray {
+        @include btn-theme($neutral-150, $neutral-150, $neutral-600);
+        &:hover { background-color: color.scale($neutral-150, $lightness: -5%); }
+        &:active { background-color: color.scale($neutral-150, $lightness: -7%); }
+    }
+    &.btn-dark {
+        @include btn-theme($neutral-700, $neutral-700, $white);
+        &:hover { background-color: color.scale($neutral-700, $lightness: -5%); }
+        &:active { background-color: color.scale($neutral-700, $lightness: -7%); }
+    }
+    &.btn-green {
+        @include btn-theme($emerald-500, $emerald-500, $white);
+        &:hover { background-color: color.scale($emerald-600, $lightness: -5%); }
+        &:active { background-color: color.scale($emerald-600, $lightness: -7%); }
+    }
+    &.btn-outline {
+        background-color: transparent;
+        border-width: 1px;
+        &.btn-orange {
+            @include btn-theme($orange-50, $orange-300, $orange-600);
+            &:hover { background-color: $orange-100 }
+            &:active { background-color: $orange-200 }
+        }
+        &.btn-gray {
+            @include btn-theme($neutral-100, $neutral-400, $neutral-800);
+            &:hover { background-color: $neutral-200 }
+            &:active { background-color: $neutral-300 }
+        }
+        &.btn-green {
+            @include btn-theme($emerald-50, $emerald-200, $emerald-600);
+            &:hover { background-color: $emerald-100 }
+            &:active { background-color: $emerald-200 }
+        }
+    }
+
+  &.btn-ghost {
+    background-color: transparent;
+    border: none;
+    color: $neutral-600;
+    &:hover {
+      background-color: $neutral-100;
+      color: $neutral-900;
+    }
+  }
+
+  &.icon-only {
+    width: 36px;
+    font-size: 22px;
+    padding: 0 !important;
+    &.btn-sm {
+        width: 28px;
+        font-size: 20px;
+    }
+    &.btn-xs {
+        width: 20px;
+        font-size: 14px;
+    }
+  }
+}
+
+/***************************************************커스텀 체크박스, 라디오, 토글 버튼*/
+.toggle-switch {
+    display: inline-block;
+    position: relative;
+    input[type="checkbox"] {
+        opacity: 0;
+        width: 0;
+        height: 0;
+        position: absolute;
+        
+        /* Checked 상태 */
+        &:checked + .toggle-slider {
+            background-color: $orange-100;
+            border: solid 1px $orange-200;
+            &::before {
+                transform: translateX(22px);
+                background-color: $orange-300;
+                border: solid 1px $orange-500;
+            }
+        }
+        /* Disabled 상태 */
+        &:disabled + .toggle-slider {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+}
+.toggle-slider {
+    display: block;
+    width: 45px;
+    height: 22px;
+    background-color: $neutral-200;
+    border: solid 1px $neutral-300;
+    border-radius: 22px;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    
+    /* 토글 원형 버튼 */
+    &::before {
+        content: '';
+        position: absolute;
+        width: 16px;
+        height: 16px;
+        left: 3px;
+        top: 2px;
+        background-color: $neutral-400;
+        border: solid 1px $neutral-500;
+        border-radius: 50%;
+        transition: all 0.3s ease;
+    }
+}
+
+/* 토글작은 사이즈 */
+.toggle-switch.toggle-sm {
+    .toggle-slider {
+        width: 36px;
+        height: 18px;
+        
+        &::before {
+            width: 12px;
+            height: 12px;
+        }
+    }
+    input[type="checkbox"]:checked + .toggle-slider::before {
+        transform: translateX(17px);
+    }
+}
+
+
+.custom-radio {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    user-select: none;
+    
+    input[type="radio"] {
+        opacity: 0;
+        width: 0;
+        height: 0;
+        position: absolute;
+        
+        /* Checked 상태 */
+        &:checked + .radio-mark {
+            border: solid 1px $orange-500;
+            background-color: $orange-300;
+            &::before {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+        /* Disabled 상태 */
+        &:disabled + .radio-mark {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+    input[type='radio']:checked + .radio-mark + .radio-label {
+        color: $neutral-800;
+        font-weight: 700;
+    }
+}
+
+.radio-mark {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid $neutral-300;
+    border-radius: 50%;
+    position: relative;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    
+    /* 내부 원 */
+    &::before {
+        content: '';
+        position: absolute;
+        width: 7px;
+        height: 7px;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0);
+        background-color: $white;
+        border-radius: 50%;
+        opacity: 0;
+        transition: all 0.2s ease;
+    }
+}
+
+.custom-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+    
+    input[type="checkbox"] {
+        opacity: 0;
+        width: 0;
+        height: 0;
+        position: absolute;
+        
+        /* Checked 상태 */
+        &:checked + .checkbox-mark {
+            background-color: $orange-100;
+            border-color: $orange-300;
+            &::after {
+                opacity: 1;
+                transform: rotate(45deg) scale(1);
+            }
+        }
+        /* Disabled 상태 */
+        &:disabled + .checkbox-mark {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+}
+
+.checkbox-mark {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid $neutral-300;
+    border-radius: 4px;
+    position: relative;
+    transition: all 0.2s ease;
+    background-color: $white;
+    flex-shrink: 0;
+    
+    /* 체크 표시 */
+    &::after {
+        content: '';
+        position: absolute;
+        left: 4px;
+        top: 1px;
+        width: 5px;
+        height: 9px;
+        border: solid $orange-500;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg) scale(0);
+        opacity: 0;
+        transition: all 0.2s ease;
+    }
+}
+
+.radio-label, .checkbox-label {
+    font-size: 14px;
+    color: $neutral-600;
+}
+
+/*chip 체크박스 스타일*/
+
+.chip-checkbox {
+    display: inline-block;
+    input[type="checkbox"] {
+        opacity: 0;
+        width: 0;
+        height: 0;
+        position: absolute;
+        /* Checked 상태 */
+        &:checked + .chip-label {
+            background-color: $orange-50;
+            color: $orange-600;
+            border-color: $orange-300;
+            .check-icon {
+                display: inline-block;
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        /* Disabled 상태  */
+        &:disabled + .chip-label {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+}
+
+.chip-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 28px;
+    padding: 0 10px;
+    border-radius: 50px;
+    background-color: $neutral-100;
+    color: $neutral-600;
+    border: 1px solid $neutral-200;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    font-weight: 400;
+    user-select: none;
+    &:hover {
+        background-color: $neutral-200;
+        border-color: $neutral-300;
+    }
+}
+
+.check-icon {
+    opacity: 0;
+    transform: scale(0);
+    display: none;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    line-height: 1;
+    align-items: center;
+}
+
+/********************************************************breadcrumbs*/
+.breadcrumbs {
+   .breadcrumbs-list {
+        @include flex-center(flex, center, end);
+        list-style: none;
+        flex-wrap: wrap;
+        gap: 6px;
+        .breadcrumbs-item {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: $neutral-500;
+            .breadcrumbs-link {
+                color: $neutral-500;
+                text-decoration: none;
+                transition: color 0.2s ease;
+                &:hover {
+                    color: $neutral-900
+                }
+            }
+            .breadcrumbs-current {
+                color: $neutral-600;
+            }
+        }
+    }
+}
+
+.breadcrumbs-item:not(:last-child)::after {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    margin-left: 8px;
+    background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6 4l4 4-4 4' stroke='%23999' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+/********************************************************badge*/
+
+.badge {
+    font-size: 14px;
+    line-height: 1;
+    padding: 4px 6px;
+    border-radius: 3px;
+    display: inline-block;
+    font-weight: 700;
+    &-blue {
+       @include bg-fontcolor($cyan-100, $cyan-600);
+    }
+    &-indigo {
+       @include bg-fontcolor($indigo-100, $indigo-600);
+    }
+    &-yellow {
+       @include bg-fontcolor($yellow-100, $yellow-600);
+    }
+    &-green {
+       @include bg-fontcolor($emerald-100, $emerald-600);
+    }
+    &-gray {
+       @include bg-fontcolor($neutral-200, $neutral-700);
+    }
+    &-orange {
+       @include bg-fontcolor($orange-100, $orange-500);
+    }
+    &-red {
+       @include bg-fontcolor($red-200, $red-700);
+    }
+    &-sm {
+        padding: 3px 4px 1px;
+        font-size: 12px;
+    }
+    &-pill {
+        border-radius: 100px;
+    }
+}
+
+/********************************************************form*/
+.form-label {
+    font-size: 11px;
+    line-height: 11px;
+    color: $neutral-500;
+    margin-bottom: 4px;
+}
+.form-textarea {
+    height: auto !important;
+    resize: none;
+    line-height: 1.5rem !important;
+    padding: 8px 12px !important;
+    font-family: Pretendard, sans-serif !important;
+}
+
+.form-select {
+  position: relative;
+  display: inline-block;
+  color: #1f2937;
+  user-select: none;
+}
+
+.form-select {
+    position: relative;
+    .selected {
+        @include flex-center(flex, center, space-between);
+        min-width: 70px;
+        padding: 0 6px 0 12px !important;
+        .selected-value {
+            flex: 1 1 auto;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            margin-right: 10px;
+        }
+    }
+}
+.options {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: $white;
+    border: 1px solid $neutral-200;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    list-style: none;
+    padding: 4px;
+    margin: 0;
+    display: none;
+    z-index: 9999;
+    overflow-y: auto;
+    font-size: 13px;
+    width: max-content;
+    min-width: 100%; 
+    white-space: nowrap; 
+    overflow-x: visible; 
+    &[data-direction="up"] {
+        transform-origin: bottom;
+        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+    }
+    .option {
+        padding: 4px 8px;
+        border-radius: 4px; 
+        cursor: pointer;
+        &:hover,.active {
+            background-color: $neutral-100;
+        }
+        
+    }
+    .option-title {
+        font-size: 12px;
+        font-weight: 700;
+        color: $neutral-500;
+        padding: 4px 8px;
+        border-bottom: 1px solid $neutral-200;
+        pointer-events: none;
+        cursor: default;
+        position: sticky;
+        top: 0;
+        z-index: 1;
+    }
+}
+.form-select.open .options {
+      display: block;
+}
+
+
+.form-input,
+.form-select .selected,
+.form-textarea {
+    height: 36px;
+    padding: 0 12px;
+    border: solid 1px $neutral-300;
+    border-radius: 4px;
+    color: $neutral-800;
+    background-color: $white;
+    &::placeholder {
+       color: $neutral-400; 
+    }
+    &:disabled {
+        background-color: $neutral-100;
+        border: solid 1px $neutral-200;
+        color: $neutral-500;
+    }
+    &:not(:disabled):active,
+    &:not(:disabled):focus  {
+        border: solid 1px $neutral-700 !important;
+        color: $neutral-800;
+        box-shadow: 0 0 3px #6B7280;
+    }
+    &:focus-visible {
+        outline: none;
+    }
+    &-sm {
+        height: 28px;
+        padding: 0 10px;
+        font-size: 12px !important;
+    }
+    &.error {
+        border: solid 1px $red-500;
+        &:active,
+        &:focus {
+            box-shadow: 0 0 3px $red-500;
+            border: solid 1px $red-500 !important;
+        }
+    }
+    &.success {
+        border: solid 1px $emerald-500;
+        &:active,
+        &:focus {
+            box-shadow: 0 0 3px $emerald-500;
+            border: solid 1px $emerald-500 !important;
+        }
+    }
+}
+
+.form-search {
+    position: relative;
+    min-width: 200px;
+    .form-input {
+        width: 100%;
+    }
+    &-sm {
+        .form-input {
+            height: 28px !important;
+            padding: 0 10px;
+            font-size: 12px !important;
+            line-height: 12px !important;
+        }
+        .search-btn {
+            width: 27px !important;
+            height: 27px !important;
+        }
+    }
+    .search-btn {
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: none;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        color: $neutral-500;
+        transition: all 0.2s ease;
+        
+        &:hover {
+            color: $neutral-800;
+        }
+        &:active {
+            transform: translateY(-50%) scale(0.9);
+        }
+    }
+}
+.form-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    &.form-output {
+        gap: 4px;
+    }
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+    .error-msg {
+        color: $red-500;
+        font-size: 13px;
+        margin-top: 4px;
+    }
+    .success-msg {
+        color: $emerald-600;
+        font-size: 13px;
+        margin-top: 4px;
+    }
+}
+.form-search-group {
+    display: flex;
+    // @include flex-center(flex, center, start);
+    font-size: 0;
+    gap: 0;
+    .form-input {
+        font-size: 14px;
+        border-radius: 0 4px 4px 0;
+        border-left: solid 1px $white;
+    }
+    .form-select .selected {
+        font-size: 14px;
+        border-radius: 4px 0 0 4px;
+    }
+}
+
+.select-group {
+    display: flex;
+    background-color: $neutral-200;
+    border-radius: 4px;
+    color: $neutral-600;
+    gap: 6px;
+    a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 36px;
+        padding: 0;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        user-select: none;
+        border: solid 1px transparent;
+    }
+    a:hover {
+        background-color: $neutral-300;
+        color: $neutral-900;
+        border-color: $neutral-400;
+    }
+    a.active {
+        background-color: $white;
+        color: $neutral-900;
+        border-color: $neutral-400;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025);
+    }
+}
+
+/********************************************************dropdown*/
+.dropdown {
+    position: relative;
+    display: inline-block;
+    .dropdown-btn {
+        @include flex-center(flex, center, center);
+        gap: 10px;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+        color: $neutral-700;
+        background: none;
+        transition: all 0.2s ease;
+        @include form-shape(36px , 0 6px 0 10px, 4px);
+        .material-symbols-outlined {
+            transition: transform 0.2s;
+        }
+        &.active .material-symbols-outlined:last-child {
+            transform: rotate(180deg);
+        }
+        &:hover,
+        &.active {
+            background-color: $neutral-100;
+            color: $neutral-900;
+        }
+    }
+    .dropdown-menu {
+        display: none;
+        position: absolute;
+        top: calc(100% + 4px);
+        right: 0; 
+        min-width: 150px;
+        max-width: 350px;
+        background-color: white;
+        border: 1px solid $neutral-200;
+        border-radius: 6px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        z-index: 100;
+        padding: 6px;
+        &.active {
+            display: block;
+        }
+        li {
+            list-style: none;
+            a {
+                display: flex;
+                @include form-shape(auto , 5px 14px, 6px);
+                color: $neutral-700;
+                text-decoration: none;
+                transition: all 0.2s ease;
+                &:hover {
+                    background-color: $neutral-100;
+                    color: $neutral-900;
+                }
+            }
+        }
+        &.position-left {
+            right: auto;
+            left: 0;
+        }
+        &.position-right {
+            right: 0;
+            left: auto;
+        }
+        &.position-top {
+            top: auto;
+            bottom: calc(100% + 4px);
+        }
+    }
+}
+
+@keyframes dropdown-fade {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes dropdown-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/********************************************************table*/
+
+.table-wrap {
+  width: 100%;
+  overflow: auto;
+  border: 1px solid $neutral-200;
+  border-radius: 4px;
+  background: $white;
+  .table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    font-size: 14px;
+    color: $neutral-700;
+    th,
+    td {
+      padding: 6px 10px;
+      vertical-align: middle;
+      border-right: 1px solid $neutral-200;
+      border-bottom: 1px solid $neutral-200;
+      background-clip: padding-box;
+      white-space: nowrap;
+      font-weight: 400;
+      text-align: center;
+      &.text-ellipsis {
+        max-width: 200px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .custom-checkbox {
+        padding-top: 3px;
+      }
+    }
+    th:last-child,
+    td:last-child {
+      border-right: 0;
+    }
+
+    // 헤더
+    thead {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      th {
+        background-color: $neutral-300;
+        font-weight: 700;
+        color: $neutral-800;
+        text-align: center;
+        font-size: 13px;
+        padding: 4px 10px;
+        // border-bottom: solid 2px $neutral-200;
+      }
+        tr:first-child {
+        th:first-child { border-top-left-radius: 4px; }
+        th:last-child  { border-top-right-radius: 4px; }
+      }
+    }
+    tbody {
+      tr {  
+        border-bottom: 1px solid $neutral-200;
+        &:last-child td { border-bottom: 0; }
+        &:hover td {
+          background: $neutral-50;
+          color: $neutral-900;
+        }
+        // 선택/포커스 상태(예: 체크된 행에 .is-selected)
+        &.is-selected td {
+          background: $orange-20;
+          color: $neutral-950;
+        }
+      }
+    }
+    &.clickable {
+        tbody tr {
+            cursor: pointer;
+            td {
+                transition: all 0.3s ease;
+            }
+            &:hover td {
+                background-color: $orange-20;
+            }
+            &:active td {
+                background-color: $orange-50;
+            }
+        }
+    }
+  }
+}
+  
+/********************************************************pagination*/
+
+.pagination {
+  @include flex-center(flex, center, start);
+  gap: 6px;
+  color: $gray-600;
+  user-select: none;
+  .page-list {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    .is-active {
+        border: 1px solid $neutral-200;
+        color: $neutral-900;
+        background: $white;
+      }
+  }
+}
+
+/*****************************************************popover*/
+.popover-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    &.active {
+        display: flex;
+    }
+}
+.popover-container {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 0px 25px rgba(0, 0, 0, 0.15);
+    max-width: 500px;
+    animation: popoverSlideIn 0.3s ease;
+}
+@keyframes popoverSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.popover-content {
+    padding: 15px;
+}
+
+/*****************************************************modal*/
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  @include flex-center(flex, center, center);
+  &[hidden] {
+    display: none;
+  }
+  .modal-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba($neutral-900, 0.4);
+    backdrop-filter: blur(4px);
+  }
+  .modal-dialog {
+    position: relative;
+    background-color: $neutral-50;
+    border-radius: 10px;
+    border: solid 2px $white;
+    box-shadow: 0 4px 24px rgba($neutral-900, 0.15);
+    width: 420px;
+    max-height: 95vh;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+    animation: modalIn 0.25s ease;
+    &-lg {
+      width: 750px;
+    }
+  }
+  .modal-header {
+    @include flex-center(flex, center, space-between);
+    padding: 6px 5px 4px 15px;
+    border-bottom: 1px solid $neutral-200;
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: $neutral-700;
+    }
+  }
+  .modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 15px;
+    color: $neutral-700;
+  }
+  .modal-footer {
+    @include flex-center(flex, center, flex-end);
+    padding: 10px 15px;
+    border-top: 1px solid $neutral-200;
+  } 
+}
+
+// ==============================
+// Animation
+// ==============================
+@keyframes modalIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/*****************************************************토스트 알럿*/
+
+.toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 9999;
+    pointer-events: none;
+}
+.toast {
+    @include flex-center(flex, center, center);
+    gap: 10px;
+    border: solid 1px transparent;
+    border-radius: 8px;
+    max-width: 600px;
+    min-width: 300px;
+    padding: 10px;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    animation: slideIn 0.3s ease-out;
+    transition: all 0.3s ease;
+
+    &.toast-exit {
+        animation: slideOut 0.3s ease-out forwards;
+    }
+
+    &.success {
+        @include bg-fontcolor(rgba($emerald-500, 10%), $emerald-600);
+        border-color: $emerald-300;
+        > div {
+            background-color: $emerald-500;
+        }
+        
+    }
+    &.error {
+        @include bg-fontcolor(rgba($red-500, 10%), $red-600);
+        border-color: $red-300;
+        > div {
+            background-color: $red-500;
+        }
+    }
+    &.warning {
+        @include bg-fontcolor(rgba($amber-500, 5%), $amber-500);
+        border-color: $amber-300;
+        > div {
+            background-color: $amber-500;
+        }
+    }
+    &.info {
+        @include bg-fontcolor(rgba($cyan-500, 10%), $cyan-600);
+        border-color: $cyan-300;
+        > div {
+            background-color: $cyan-500;
+        }
+    }
+
+    > div {
+        flex-shrink: 0;
+        border-radius: 6px;
+        @include flex-center(flex, center, center);
+        padding: 5px;
+        > span {
+            font-size: 20px;
+            color: $white;
+        }
+    }
+    > p {
+        font-size: 15px;
+        font-weight: 700;
+        flex-grow: 1;
+    }
+    > .btn {
+        flex-shrink: 0;
+    }
+}
+
+// Animations
+@keyframes slideIn {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+}
+
+/*****************************************************date picker*/
+
+#singleDate .form-input {
+    background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6 4l4 4-4 4' stroke='%23999' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right;
+}
+
+.date-cell {
+    transition: all 0.2s ease;
+}
+.date-cell:hover:not(.disabled):not(.other-month) {
+    transform: scale(1.1);
+}
+.calendar-enter {
+    animation: slideDown 0.2s ease-out;
+    z-index: 999;
+}
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}  
+
+/*****************************************************멀티셀렉트*/
+.multiselect-box {
+    min-height: 36px;
+    height: auto !important;
+    max-height: 450px;
+    overflow-y: auto;
+    @include flex-center(flex, center, start);
+    gap: 3px;
+    flex-wrap: wrap;
+    padding: 4px !important;
+    .multi-search {
+        padding-left: 8px;
+        &::placeholder {
+            color: $neutral-400;
+        }
+        &:active,
+        &:focus {
+            outline: 0 !important;
+        }
+    } 
+}
+.multiselect-dropdown {
+    width: 320px !important;
+    // max-height: 350px;
+    overflow-y: auto;
+    z-index: 999;
+    background-color: $white;
+    border-radius: 6px;
+    border: solid 1px $neutral-200;
+    padding: 6px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    .option-item {
+        border-radius: 4px;
+        @include flex-center(flex, center, space-between);
+        cursor: pointer;
+        transition: all 0.25s ease;
+        padding: 4px 8px;
+        &:hover {
+                background-color: $neutral-50;
+            }
+    }
+}
+.selected-badge {
+    padding: 3px 6px;
+    @include flex-center(flex, center, space-between);
+    gap: 4px;
+    border: solid 1px $neutral-300;
+    background-color: $neutral-50;
+    border-radius: 4px;
+}
+.dropdown-enter {
+    animation: slideDown 0.2s ease-out;
+}
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.badge-enter {
+    animation: scaleIn 0.2s ease-out;
+}
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

@@ -1,0 +1,925 @@
+@use 'tailwind' as *;
+@use "sass:color";
+$af-gradient: linear-gradient(to bottom, #FDAA7C, #F95D48);
+
+
+/********************************************************login*/
+.logintool-gradient-bg{
+  background:
+    radial-gradient(
+      circle 650px at 67% 50%,
+      rgba(255, 132, 115, 0.6) 0%,
+      rgba(255, 148, 133, 0.3) 30%,
+      rgba(255, 165, 154, 0.1) 60%,
+      transparent 100%),
+            
+      radial-gradient(
+      ellipse 550px 400px at 40% 45%,
+      rgba(255, 204, 221, 0.4) 0%,
+      rgba(255, 217, 249, 0.4) 30%,
+      rgba(255, 226, 236, 0.1) 60%,
+    
+    transparent 100%),
+      radial-gradient(
+      ellipse 700px 550px at 55% 63%,
+      rgba(249, 204, 255, 0.4) 0%,
+      rgba(217, 226, 255, 0.4) 30%,
+      rgba(193, 235, 255, 0.1) 60%,
+      transparent 100%),
+
+    radial-gradient(
+      ellipse 900px 500px at 45% 70%,
+      rgba(141, 171, 255, 0.4) 0%,
+      rgba(181, 215, 255, 0.4) 30%,
+      rgba(205, 196, 255, 0.1) 60%,
+      transparent 100%),
+
+    linear-gradient(
+      135deg,
+      #fafafa 0%,
+      #f5f5f7 100%);
+}
+
+.login-container{
+  background-color: $neutral-50;
+  max-width: 400px;
+  min-width: 360px;
+  min-height: 380px;
+  padding: 50px 30px 30px 30px;
+  border-radius: 10px;
+  border: solid 1px $white;
+  box-shadow: 0 28px 37px -14px rgba(156, 74, 49, 0.3);
+  transition: box-shadow 300ms ease;
+  z-index: 1;
+  opacity: 1;
+  transform: translateX(0);
+      
+  &:hover{
+    box-shadow: 0 10px 20px -14px rgba(156, 74, 49, 0.6);
+  }
+ 
+  &.fade-out {
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.2s ease-out, transform 0.2s ease-out; 
+  }
+   
+  &.fade-in {
+    opacity: 0;
+    transform: translateX(20px);
+    animation: fadeInSlide 0.2s ease-out forwards; // 애니메이션 추가!
+  }
+   
+  &.hidden {
+    display: none;
+  }
+
+  .login-message{
+    letter-spacing: -0.05rem;
+  }
+}
+
+@keyframes fadeInSlide {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+.form-id,.form-pw{
+  display: block;
+  width: 100%;
+  height: 46px;             
+  line-height: 46px;        
+  padding: 0 16px;          
+  border: 1px solid $neutral-200;
+  border-radius: 6px;
+  background-color: $neutral-100;
+  transition: all 200ms ease;
+  color: $neutral-700;
+  font-size: 18px;
+
+  &::placeholder {
+    color: $neutral-400;
+    letter-spacing: -1px;
+    transform: translateY(1px);
+  }
+
+  &:hover {
+  border: 1px solid $orange-500;
+  }
+
+  &:focus {
+    outline: none;
+    background-color:#ffffff;
+    box-shadow: 0 0 6px 2px rgba($orange-400, 0.5);
+    border: 1px solid $orange-500;
+  }
+}
+
+.login-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  .login-marker {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    width: 20px;
+    height: 20px;
+    border: 2px solid $neutral-200;
+    border-radius: 4px;
+    background-color: #fff;
+    transition: all 0.2s ease;
+    margin: 0;
+    cursor: pointer;
+    
+    &::after{
+      content: "";
+      position: absolute;
+      display: none;
+      left: 6px;
+      top: 2px;
+      width: 5px;
+      height: 10px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+
+    &:hover {
+      border-color: $neutral-400;
+    }
+
+    &:checked {
+      background-color: #F95D48;
+      border-color: #F95D48;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 70%;
+      &::after {
+        display: block;
+      }
+    }
+  }
+}
+
+.login-btn{
+  width: 100%;
+  background-color: $orange-100;
+  color: $orange-500;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 10px;
+  border-radius: 6px;
+  transition: all 300ms ease;
+  cursor: pointer;
+    &:hover, &.active {
+      background-color: $orange-500;
+      color: $white;
+  }
+}
+
+.login-btn--AlertPage {
+  background-color: $orange-50;
+
+  &:nth-of-type(2) {
+
+    margin: 0 !important;
+    background-color: $neutral-200;
+    color: $neutral-400;
+      &:hover {
+      background-color: $neutral-400;
+      color: $neutral-100;
+    } 
+  }
+}
+
+.login-btn--next {
+  background-color: $neutral-200;
+  color: $neutral-400;
+    &:hover {
+    background-color: $neutral-400;
+    color: $neutral-100;
+  }
+    
+}
+
+.login-timeout,.login-override {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+  
+  &.fade-out {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  
+  &.fade-in {  // 추가!
+    opacity: 0;
+    transform: translateX(20px);
+    animation: fadeInSlide 0.2s ease-out forwards;
+  }
+  
+  &.hidden {
+    display: none;
+  }
+}
+
+#basicLoginScreen {
+  opacity: 1;
+  transform: translateX(0);
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out; // 추가!
+  
+  &.fade-out {  // 추가!
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  
+  &.fade-in {
+    opacity: 0;
+    transform: translateX(20px);
+    animation: fadeInSlide 0.2s ease-out forwards;
+  }
+}
+
+
+//===============학습 엔진 관리===============//
+.card-conatainer {
+  flex-shrink: 0;
+  overflow-y: auto;     
+  box-sizing: border-box;
+  .engine-list {
+    width: 100%;
+  }
+}
+
+// 공통 gradient 믹스인
+@mixin orange-gradient-text {
+  background: linear-gradient(90deg, $orange-300, $orange-600);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.data-card {
+  width: 260px;
+  background-color: $neutral-50;
+  border: solid 1px $neutral-200;
+  padding: 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  .card-header {
+    .card-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: $neutral-800;
+      line-height: 1.3;
+      text-overflow: ellipsis;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+      display: -webkit-box;
+    }
+    .version-info {
+      display: flex;
+      align-items: center;
+      line-height: 0;
+      height: 36px;
+      font-weight: 600;
+      color: $neutral-600;
+    }
+    .card-text {
+      font-size: 14px;
+      font-weight: bold;
+      color: $neutral-600;
+      margin: 8px 0;
+    }
+  }
+
+  .progress-container {
+    .progress-header {
+      font-size: 13px;
+      
+      // 기본 텍스트 색상
+      .material-symbols-outlined,
+      .gradient-icon,
+      span {
+        color: $neutral-500;
+        transition: all 0.3s ease;
+      }
+      .progress-bar-fill {
+        transition: all 0.3s ease;
+      }
+    }
+  }
+  
+  // 호버
+  &:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    transform: translateY(-1px);
+    background-color: $neutral-10;
+  }
+  
+  // active 상태
+  &:active,
+  &.active {
+    border-color: $orange-300;
+    background-color: $orange-20;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    transform: translateY(0);
+  }
+  
+  // 버튼 active 시 예외
+  &:has(button:active) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  }
+  
+  // 학습 중 상태 
+  &.learning,
+  &.applying,
+  &.active.learning {
+    border-color: $orange-100;
+    background-color: $orange-10;
+    
+    .progress-header {
+      .gradient-icon {
+        @include orange-gradient-text;
+      }
+      span {
+        color: $orange-600;
+      }
+    }
+  }
+
+  &.applying:hover, &.learning:hover{
+    background-color: $white;
+  }
+
+  &.applying:active, &.learning:active {
+      border-color: $orange-300;
+      background-color: $orange-20;
+    }
+}
+
+.data-card.active.learning {
+  border-color: $orange-300;
+  background-color: $orange-20;
+}
+
+.data-card.paused {
+  .progress-bar-fill {
+    background: linear-gradient(90deg, $neutral-200, $neutral-500) !important;
+  }
+}
+
+.n-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: $af-gradient;
+  color: white;
+  font-size: 10px;
+  font-weight: bold;
+  line-height: 1;
+  margin-left: 2px;
+}
+
+
+//스텝
+.step-contents{
+  width:auto;
+  padding: 15px 20px;
+  background-color: $neutral-200;
+  box-sizing: border-box;
+  width:calc(100% - 100%);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 100%;
+  min-width: 900px;
+  margin: 0;
+  padding: 0;
+  li:first-child.done {
+    padding-left: 6rem;    
+  }
+  li:last-child.future {
+    padding-right: 6rem;    
+  }
+
+  .step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 18px;
+    transition: all 0.4s ease;
+    color: $gray-500;
+    cursor: pointer;
+    &:hover .circle,
+    &:hover {
+        color: $gray-900;
+        border-color: $gray-900;
+    }
+    &.done,
+    &.current,
+    &.future {
+      transition: all 0.4s ease;
+    }
+
+    .circle,
+    .checkmark {
+      transition: all 0.4s ease; 
+    }
+
+    &.current {
+        cursor: default;
+        flex-grow: 1;
+        position: relative;
+        overflow: hidden;
+        background: $af-gradient;
+        color: white;
+        border-radius: 8px;
+        padding: 1rem;
+        transition: all 0.4s ease;
+        box-shadow: 0 0 0 transparent;
+        animation: shimmerPulse 2s ease-in-out infinite;
+        &::after {
+            content: "";
+            position: absolute;
+            top: 0; left: -75%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.4) 50%,
+            rgba(255, 255, 255, 0) 100%
+            );
+            animation: shineEffect 2s infinite;
+        }
+        .circle {
+            color: white;
+            border-color: white;
+        }
+    }
+    @keyframes shineEffect {
+        0% {
+            left: -75%;
+        }
+        100% {
+            left: 125%;
+        }
+    }
+
+    &.done {
+      color: $orange-500;
+
+      .circle {
+        background: $orange-500;
+        color: white;
+        border: none;
+      }
+
+      .checkmark {
+        opacity: 0;
+        animation: fadeInCheck 0.3s ease forwards;
+      }
+    }
+
+    .checkmark {
+      opacity: 0;
+    }
+  }
+
+  .line {
+    height: 1px;
+    border-top: 2px solid $gray-300;
+    transition: all 0.3s ease;
+    flex-grow: 1;
+    &.active {
+      border-color: $orange-500;
+    }
+    &.future {
+      border-top-style: dashed;
+    }
+  }
+  .circle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 50%;
+        color: $gray-500;
+        border: solid 2px $gray-500;
+        font-weight: bold;
+        font-size: 14px;
+        margin-right: 1rem;
+        transition: all 0.3s ease;
+    }
+}
+.checkmark-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 1rem;
+}
+
+// 체크 아이콘 등장 애니메이션
+@keyframes fadeInCheck {
+  to {
+    opacity: 1;
+  }
+}
+
+
+#contents {
+  height: 100vh;
+  max-width: 100%;
+  min-width: 900px;
+  position: relative;
+  overflow: hidden;
+  .content-slider {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+  }
+  .step-content {
+    flex: 0 0 100%;
+    // 🔽 페이드 전step환용
+    opacity: 0.5;
+    transition: opacity 0.6s ease-in-out;
+    height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+    &.visible {
+      opacity: 1;
+    }
+  }
+}
+
+.setting-box{
+  box-shadow: 0px 2px 10px 0px rgba(109, 109, 109, 0.1);
+  width: 500px;
+}
+
+.form-group.horizontal {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  .form-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    .form-label {
+      width: 80px;
+      color: $neutral-500;
+      font-size: 14px;
+      margin: 0;
+      flex-shrink: 0;  
+    }
+    .form-input,.form-textarea{
+      width: 400px;
+    }
+  }
+}
+
+.flex.flex-col {
+  .form-group--desc .form-row {
+    align-items: flex-start;
+
+    .form-label {
+      padding-top: 6px;
+    }
+  }
+}
+
+.info-text{
+  font-size: 13px;
+}
+
+.card-container{
+  padding-top:1px ;
+  .project-card{
+    padding: 15px;
+    width: 270px;
+    box-sizing: border-box;
+    background-color: $neutral-50;
+    border: solid 1px $neutral-200; 
+    border-radius: 8px; 
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    .card-title{
+      font-size: 18px;
+      max-width: 260px;
+    }
+    .card-info{
+      font-size: 13px;
+      max-width: 240px;
+      margin: 6px 0;
+    }
+    
+    &:hover{
+      background-color: $neutral-10;
+    }
+    
+    &:active,
+    &.active {
+      border-color: $orange-300;
+      background-color: $orange-20;
+    }
+    
+    &.active:hover {
+      border-color: $orange-300;
+      background-color: $orange-20;
+    }
+  }
+}
+
+
+
+.form-msg {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #333;
+  opacity: 0;
+  transform: translateY(-4px); 
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+  max-height: 0; 
+  overflow: hidden; 
+    span{
+    margin-top: 4px;
+  }
+}
+
+.form-msg.show {
+  opacity: 1;
+  transform: translateY(0);
+  max-height: 100px;
+}
+
+
+//학습 진행
+.learning-ani {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    .learning-img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      &.layer1 {
+        z-index: 1;
+        animation: blurFade 2.5s ease-in-out infinite;
+        top: -50px !important;
+      }
+      &.layer2 {
+        z-index: 2;
+        animation: floatUpDown 5s ease-in-out infinite;
+      }
+    }
+  }
+
+@keyframes floatUpDown {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-100px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes blurFade {
+  0%, 100% {
+    filter: blur(0px);
+    opacity: 1;
+  }
+  50% {
+    filter: blur(3px);
+    opacity: 0.8;
+  }
+}
+
+.progress-wrapper {
+  width: 400px;
+  .progress-bar {
+    width: 100%;
+    height: 12px;
+    border-radius: 9999px;
+    overflow: hidden;
+    margin-top: 1rem;
+    .progress-fill {
+      height: 100%;
+      background-color: $orange-500;
+      border-radius: 9999px 0 0 9999px;
+      transition: width 0.3s ease;
+    }
+  }
+  .progress-percent {
+    font-weight: 700;
+    font-size: 1.4rem;
+  }
+}
+
+.btn-wrap{
+  width: 400px;
+}
+
+
+//==========학습 이력 관리======//
+.form-select--multiline {
+  .selected {
+    min-height: 56px;
+    .selected-value {
+      white-space: normal;
+      overflow: visible;
+    }
+  }
+  .options {
+    white-space: normal;
+    .option span {
+      white-space: normal;
+    }
+  }
+}
+
+.data-card--version {
+  position: relative;
+
+  // 카드 버튼: 호버 시 노출
+  .card-btns {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    display: flex;
+    gap: 6px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  &:hover .card-btns {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  // progress-bar 기본 스타일
+  .progress-bar-fill {
+    background: linear-gradient(90deg, $neutral-200, $neutral-500);
+    transition: background 0.3s ease;
+  }
+  
+  // 통합: active + applying + active 상태
+  &:active, 
+  &.applying,
+  &.active {
+    .progress-header {
+      .gradient-icon {
+        @include orange-gradient-text;
+      }
+      span {
+        color: $orange-600;
+      }
+    }
+    .progress-bar-fill {
+      background: linear-gradient(90deg, $orange-200, $orange-500);
+    }
+  }
+}
+
+
+/*index-nav*/
+.index-tab {
+  gap: 10px;
+    section{
+    background-color: transparent;
+    box-shadow: none;
+    border-radius: 0;
+  }
+    .section-tab {
+        display: none;
+    }
+    .section-tab.active {
+        display: block;
+        animation: fadeIn 0.5s ease;
+    }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.index-nav {
+    width: 200px;
+    position: sticky;
+    top: 0px;
+    align-self: flex-start;
+    background: $neutral-10;
+    border: 1px solid $neutral-200;
+    border-radius: 6px;
+    nav ul {
+        padding: 10px;
+        list-style: none;
+        a {
+            padding: 8px 10px;
+            color: $neutral-600;
+            text-decoration: none;
+            display: flex;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            &::after {
+                content: '\e315';
+                font-family: 'Material Symbols Rounded';
+                font-size: 18px;
+                position: absolute;
+                right: 10px;
+                opacity: 0;
+                color: $neutral-200;
+                display: inline-block;
+                transform: translateX(-5px);
+                transition: all 0.3s ease;
+            }
+            &:hover {
+                color: $neutral-900;
+                &::after {
+                    opacity: 1;
+                    transform: translateX(0);
+                    color: $neutral-300;
+                }
+            }
+            &.active {
+                color: $neutral-900;
+                font-weight: 700;
+                &::after {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+            }
+        }
+    } 
+}
+
+
+//==========학습 템플릿 등록======//
+
+.form-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+
+  .form-group {
+    flex: 1;
+  }
+}
+
+
+//============환경 설정-라벨러 관리============//
+
+.pw-reset {
+  font-size: 13px;
+  line-height: 1;
+  margin-bottom: 4px;
+  color: $neutral-500;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $blue-500;
+  }
+}
+
+//============환경 설정-연동 설정============//
+
+
+.sso-body-area {
+  .server-wrap{
+    width: 50%;
+    .linked-wrap{
+      width: 100%;
+    }
+    .current-wrap{
+      width: 100%;
+    }
+  }
+}
+

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <title>AIFILTER 관리자페이지</title>
+
+    <meta name="description" content="AIFILTER 관리자 페이지">
+    <meta name="author" content="AIFILTER">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!--material icon-->
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-outlined.woff2" as="font" type="font/woff2">
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-rounded.woff2" as="font" type="font/woff2">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/material-symbols.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-sy.css" />
+
+
+    <!-- 파비콘 -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+</head>
+
+<body >
+    <section class="flex flex-col gap-10 p-10 bg-neutral-50">
+
+        <div class="relative">
+            <div id="multiSelectBox" 
+                class="multiselect-box form-input slim-scrollbar">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="작업 관리자를 검색 또는 선택하세요."
+                    class="multi-search w-full"
+                    autocomplete="off"
+                >
+            </div>
+            
+            <div id="dropdownList" class="multiselect-dropdown hidden fixed slim-scrollbar">
+            </div>
+        </div>
+
+        <div class="form-group w-80">
+            <label class="form-label">만료일 설정</label>
+            <div class="relative">
+                <input 
+                    type="text" 
+                    id="singleDate" 
+                    readonly 
+                    placeholder="날짜를 선택하세요"
+                    class="form-input w-full cursor-pointer"
+                >
+                <div id="singleCalendar" class="hidden fixed z-[9999]"></div>
+            </div>
+        </div>
+        <div class="form-group w-80">
+            <label class="form-label">만료 기간 설정</label>
+            <div class="relative">
+                <input 
+                    type="text" 
+                    id="dateRange"
+                    readonly 
+                    placeholder="날짜 범위를 선택하세요"
+                    class="form-input w-full cursor-pointer"
+                >
+                <div id="rangeCalendar" class="hidden fixed z-[9999]"></div>
+            </div>
+        </div>
+
+
+            <div>
+                <button class="btn btn-xs btn-outline btn-gray"  onclick="event.stopPropagation(); openPopover(event, 'project-delete')">팝오버는 이렇게</button>
+            </div>
+
+            <div>
+                <button class="btn btn-gray" onclick="toast.show('success', '등록되었습니다.')">성공 토스트</button>
+                <button class="btn btn-gray" onclick="toast.show('error', '등록되지 않았습니다.')">실패 토스트</button>
+                <button class="btn btn-gray" onclick="toast.show('warning', '검토가 필요합니다.')">경고 토스트</button>
+                <button class="btn btn-gray" onclick="toast.show('info', '안내사항입니다.')">정보 토스트</button>
+            </div>
+            <div>
+                <button class="btn btn-orange btn-open-modal" data-modal="settingModal">모달 열기</button>
+            </div>
+            
+            <div class="tab-container">
+                <div class="tab-header">
+                    <button class="tab-btn active" data-tab="1">Tab 01</button>
+                    <button class="tab-btn" data-tab="2">Tab 02</button>
+                    <button class="tab-btn" data-tab="3">Tab 03 </button>
+                    <div class="tooltip-container">
+                        <span
+                            class="btn-xs btn-ghost icon-only"
+                            data-tooltip="OCR: 이미지 내 텍스트의 <b>[위치 영역]</b>과 <br> <b>[실제 문자 내용]</b>을 학습하는 유형입니다."
+                        >
+                            <span class="material-symbols-outlined mt-2">info</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="tab-content" data-tab="1">탭 1의 내용 </div>
+                <div class="tab-content" data-tab="2" hidden>탭 2의 내용</div>
+                <div class="tab-content" data-tab="3" hidden>탭 3의 내용</div>
+            </div>
+
+
+            <div class="table-wrap">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>
+                                <label class="custom-checkbox">
+                                    <input type="checkbox">
+                                    <span class="checkbox-mark"></span>
+                                </label>
+                            </th>
+                            <th>요청일시</th>
+                            <th>데이터 명</th>
+                            <th>유형 구분</th>
+                            <th>처리 현황</th>
+                            <th>버튼 들어간다면</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <label class="custom-checkbox">
+                                    <input type="checkbox">
+                                    <span class="checkbox-mark"></span>
+                                </label>
+                            </td>
+                            <td>요청일시</td>
+                            <td class="text-ellipsis">데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명</td>
+                            <td>유형 구분</td>
+                            <td>처리 현황</td>
+                            <td>
+                                <button class="btn btn-xs btn-gray icon-only"><span class="material-symbols-outlined">search</span></button>
+                            </td>
+                        </tr>
+                        <tr class="is-selected">
+                            <td>
+                                <label class="custom-checkbox">
+                                    <input type="checkbox">
+                                    <span class="checkbox-mark"></span>
+                                </label>
+                            </td>
+                            <td>요청일시</td>
+                            <td class="text-ellipsis">데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명</td>
+                            <td>유형 구분</td>
+                            <td>처리 현황</td>
+                            <td>
+                                <button class="btn btn-xs btn-gray icon-only"><span class="material-symbols-outlined">search</span></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <label class="custom-checkbox">
+                                    <input type="checkbox">
+                                    <span class="checkbox-mark"></span>
+                                </label>
+                            </td>
+                            <td>요청일시</td>
+                            <td class="text-ellipsis">데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명데이터 명</td>
+                            <td>유형 구분</td>
+                            <td>처리 현황</td>
+                            <td>
+                                <button class="btn btn-xs btn-gray icon-only"><span class="material-symbols-outlined">search</span></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <nav class="pagination">
+                <button class="btn btn-sm btn-ghost" aria-label="이전 페이지"><span class="material-symbols-outlined">chevron_left</span>이전</button>
+                    <ul class="page-list">
+                        <li><button class="btn btn-sm btn-ghost is-active">1</button></li>
+                        <li><button class="btn btn-sm btn-ghost">2</button></li>
+                        <li><button class="btn btn-sm btn-ghost">3</button></li>
+                    </ul>
+                <button class="btn btn-sm btn-ghost" aria-label="다음 페이지">다음 <span class="material-symbols-outlined">chevron_right</span></button>
+            </nav>
+
+            <div class="my-4">
+                <span class="badge badge-blue">완료</span>
+                <span class="badge badge-indigo">완료</span>
+                <span class="badge badge-yellow">완료</span>
+                <span class="badge badge-green">완료</span>
+                <span class="badge badge-gray">완료</span>
+                <span class="badge badge-orange">완료</span>
+                <span class="badge badge-red">완료</span>
+                <span class="badge badge-sm badge-blue">완료</span>
+                <span class="badge badge-sm badge-indigo">완료</span>
+                <span class="badge badge-sm badge-yellow">완료</span>
+                <span class="badge badge-sm badge-green">완료</span>
+                <span class="badge badge-sm badge-gray">완료</span>
+                <span class="badge badge-sm badge-orange">완료</span>
+                <span class="badge badge-sm badge-red">완료</span>
+            </div>
+            <div class="my-4">
+                <span class="badge badge-pill badge-blue">완료</span>
+                <span class="badge badge-pill badge-indigo">완료</span>
+                <span class="badge badge-pill badge-yellow">완료</span>
+                <span class="badge badge-pill badge-green">완료</span>
+                <span class="badge badge-pill badge-gray">완료</span>
+                <span class="badge badge-pill badge-orange">완료</span>
+                <span class="badge badge-pill badge-red">완료</span>
+                <span class="badge badge-pill badge-sm badge-blue">완료</span>
+                <span class="badge badge-pill badge-sm badge-indigo">완료</span>
+                <span class="badge badge-pill badge-sm badge-yellow">완료</span>
+                <span class="badge badge-pill badge-sm badge-green">완료</span>
+                <span class="badge badge-pill badge-sm badge-gray">완료</span>
+                <span class="badge badge-pill badge-sm badge-orange">완료</span>
+                <span class="badge badge-pill badge-sm badge-red">완료</span>
+            </div>
+            <div class="my-4">
+                <label class="toggle-switch">
+                    <input type="checkbox">
+                    <span class="toggle-slider"></span>
+                </label>
+                <label class="toggle-switch toggle-sm">
+                    <input type="checkbox">
+                    <span class="toggle-slider"></span>
+                </label>
+
+                <label class="custom-radio">
+                    <input type="radio" name="options">
+                    <span class="radio-mark"></span>
+                    <span class="radio-label">Unchecked</span>
+                </label>
+                <label class="custom-radio">
+                    <input type="radio" name="options">
+                    <span class="radio-mark"></span>
+                    <span class="radio-label">checked</span>
+                </label>
+                <label class="custom-checkbox">
+                    <input type="checkbox">
+                    <span class="checkbox-mark"></span>
+                    <span class="checkbox-label">Unchecked</span>
+                </label>
+                <div class="flex items-center gap-4">
+                    <label class="chip-checkbox">
+                        <input type="checkbox">
+                        <span class="chip-label">
+                            <span class="check-icon"><span class="material-symbols-outlined">check</span></span>
+                            <span>option1</span>
+                        </span>
+                    </label>
+                    
+                    <label class="chip-checkbox">
+                        <input type="checkbox" checked>
+                        <span class="chip-label">
+                            <span class="check-icon"><span class="material-symbols-outlined">check</span></span>
+                            <span>option2</span>
+                        </span>
+                    </label>
+                    
+                    <label class="chip-checkbox">
+                        <input type="checkbox">
+                        <span class="chip-label">
+                            <span class="check-icon"><span class="material-symbols-outlined">check</span></span>
+                            <span>주민등록증</span>
+                        </span>
+                    </label>
+
+                </div>
+                    
+            </div>
+            <div class="my-4">
+                <div class="form-select">
+                    <div class="selected" tabindex="0">
+                        <div class="selected-value">유형 구분</div>
+                        <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                    </div>
+                    <ul class="options">
+                        <li class="option-title">유형 구분</li>
+                        <li class="option" data-value="opt1">전체</li>
+                        <li class="option" data-value="opt2">이미지</li>
+                        <li class="option" data-value="opt3">문서</li>
+                        <li class="option" data-value="opt3">텍스트</li>
+                    </ul>
+                </div>
+                <div class="form-select">
+                    <div class="selected selected-sm" tabindex="0">
+                        <div class="selected-value">유형 구분</div>
+                        <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                    </div>
+                    <ul class="options">
+                        <li class="option-title">유형 구분</li>
+                        <li class="option" data-value="opt1">전체</li>
+                        <li class="option" data-value="opt2">이미지</li>
+                        <li class="option" data-value="opt3">문서</li>
+                        <li class="option" data-value="opt3">텍스트</li>
+                    </ul>
+                </div>
+                <div class="form-select">
+                    <div class="selected" tabindex="0">
+                        <div class="selected-value">전체</div>
+                        <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                    </div>
+                    <ul class="options">
+                        <li class="option" data-value="opt1">전체</li>
+                        <li class="option" data-value="opt2">이미지</li>
+                        <li class="option" data-value="opt3">문서</li>
+                        <li class="option" data-value="opt3">텍스트</li>
+                    </ul>
+                </div>
+                
+            </div>
+            <div>
+                <span class="material-symbols-outlined">home</span>
+                <span class="material-symbols-rounded">check_circle</span>
+            </div>
+            <div>
+                <button class="btn btn-orange"><span class="material-symbols-outlined">check</span>btn-orange</button>
+                <button class="btn btn-gray"><span class="material-symbols-outlined">check</span>btn-gray</button>
+                <button class="btn btn-green"><span class="material-symbols-outlined">check</span>btn-green</button>
+                <button class="btn btn-outline btn-orange"><span class="material-symbols-outlined">check</span>btn-outline-orange</button>
+                <button class="btn btn-outline btn-gray"><span class="material-symbols-outlined">check</span>btn-outline-gray</button>
+                <button class="btn btn-outline btn-green"><span class="material-symbols-outlined">check</span>btn-outline-green</button>
+                <button class="btn btn-ghost"><span class="material-symbols-outlined">check</span>btn-ghost</button>
+                <button class="btn btn-outline btn-gray icon-only"><span class="material-symbols-outlined">check</span></button>
+                <button class="btn btn-outline btn-sm btn-gray icon-only"><span class="material-symbols-outlined">check</span></button>
+                <button class="btn btn-outline btn-xs btn-gray icon-only"><span class="material-symbols-outlined">check</span></button>
+            </div>
+            <div class="flex flex-col w-64 gap-2">
+                <input type="text" class="form-input" placeholder="검색어를 입력하세요." disabled>
+                <input type="text" class="form-input error" placeholder="검색어를 입력하세요.">
+                <input type="text" class="form-input success" placeholder="검색어를 입력하세요.">
+
+                <input type="text" class="form-input form-input-sm" placeholder="검색어를 입력하세요.">
+                <input type="text" class="form-input form-input-sm error" placeholder="검색어를 입력하세요.">
+                <input type="text" class="form-input form-input-sm success" placeholder="검색어를 입력하세요.">
+
+                <div class="form-search w-64">
+                    <input type="text" class="form-input w-full" placeholder="검색어를 입력하세요.">
+                    <button type="button" class="search-btn" aria-label="검색">
+                        <span class="material-symbols-outlined text-lg">search</span>
+                    </button>
+                </div>
+                <div class="form-search form-search-sm w-64">
+                    <input type="text" class="form-input w-full" placeholder="검색어를 입력하세요.">
+                    <button type="button" class="search-btn" aria-label="검색">
+                        <span class="material-symbols-outlined text-lg">search</span>
+                    </button>
+                </div>
+                <div class="form-search-group">
+                    <div class="form-select">
+                        <div class="selected" tabindex="0">
+                            <div class="selected-value">전체</div>
+                            <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                        </div>
+                        <ul class="options">
+                            <li class="option" data-value="opt1">전체</li>
+                            <li class="option" data-value="opt2">이미지</li>
+                            <li class="option" data-value="opt3">문서</li>
+                            <li class="option" data-value="opt3">텍스트</li>
+                        </ul>
+                    </div>
+                    <div class="form-search">
+                        <input type="text" class="form-input w-full" placeholder="검색어를 입력하세요.">
+                        <button type="button" class="search-btn" aria-label="검색">
+                            <span class="material-symbols-outlined text-lg">search</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="form-wrapper w-1-3">
+                <div class="form-group">
+                    <label class="form-label">아이디 (ID) <span class="text-red-500">*</span></label>
+                    <input type="text" class="form-input" value="afmanager" disabled>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">권한 <span class="text-red-500">*</span></label>
+                    <input type="text" class="form-input" value="슈퍼관리자" disabled>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">이름 <span class="text-red-500">*</span></label>
+                    <input type="text" class="form-input error" value="길소연">
+                    <span class="error-msg">이름을 입력해주세요.</span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">비밀번호 <span class="text-red-500">*</span></label>
+                    <input type="password" class="form-input success" placeholder="9자~16자 입력 (한글, 영문, 숫자 특수문자 조합)">
+                    <span class="success-msg">비밀번호가 정상입니다.</span>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">비밀번호 재입력 <span class="text-red-500">*</span></label>
+                    <input type="password" class="form-input" placeholder="9자~16자 입력 (한글, 영문, 숫자 특수문자 조합)">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">연락처</label>
+                    <input type="text" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">이메일 <span class="text-red-500">*</span></label>
+                    <input type="email" class="form-input" placeholder="9자~16자 입력 (한글, 영문, 숫자 특수문자 조합)">
+                </div>
+            </div>
+            
+    </section>
+
+    <!-- 오버레이 + 모달 -->
+<div class="modal" id="settingModal" hidden>
+  <div class="modal-overlay"></div>
+
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <h2 class="modal-title">모달 제목</h2>
+      <button class="btn btn-ghost icon-only modal-close" aria-label="닫기">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <h1>test</h1>
+      <h1>test</h1>
+      <h1>test</h1>
+      <h1>test</h1>
+      <h1>test</h1>
+      <h1>test</h1>
+      <h1>test</h1>
+      <h1>test</h1>
+      <h1>test</h1>
+      <h1>test</h1>
+      <h1>test</h1>
+      <h1>test</h1>
+      <h1>test</h1>
+      <h1>test</h1>
+      <h1>test</h1>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-orange"><span class="material-symbols-outlined">check</span>저장</button>
+    </div>
+  </div>
+</div>
+
+<!--프로젝트 삭제 팝오버-->
+    <div class="popover-overlay" id="project-delete">
+        <div class="popover-container w-80">
+            <div class="flex items-center text-lg font-bold px-5 pt-5 gap-2">
+                <span class="material-symbols-outlined text-xl">delete</span>
+                <span>프로젝트 삭제</span>
+            </div>
+            <div class="popover-content -mt-2">
+                <p class="text-sm">
+                    선택한 프로젝트를 삭제하시겠습니까?<br>
+                    삭제 시, <b class="text-red-600">프로젝트에 포함된 이미지와 라벨링 정보가 모두 함께 삭제</b>됩니다.
+                    이미 학습된 정보는 학습 모델 내 삭제됩니다.
+                </p>
+                
+                <div class="flex justify-end gap-2 mt-6">
+                    <button class="btn-cancel btn btn-sm btn-outline btn-gray" onclick="closePopover('project-delete')">
+                        <span class="material-symbols-outlined">close</span>
+                        취소
+                    </button>
+                    <button class="btn-confirm btn btn-sm btn-outline btn-orange">
+                        <span class="material-symbols-outlined">check</span>
+                        확인
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div> 
+    
+
+
+<script src="assets/js/common.js"></script>
+<script src="assets/js/toast.js"></script>
+
+</body>
+
+
+</html>
+
+
+

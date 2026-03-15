@@ -1,0 +1,1194 @@
+// ============================================
+// Tailwind CSS - SCSS Version
+// 로컬 개발용 완전판
+// ============================================
+
+@use 'sass:map';
+@use 'sass:math';
+@use 'sass:list';
+
+// ============================================
+// Individual Color Variables (for direct use)
+// ============================================
+
+// Gray
+$gray-50: #f9fafb;
+$gray-100: #f3f4f6;
+$gray-200: #e5e7eb;
+$gray-300: #d1d5db;
+$gray-400: #9ca3af;
+$gray-500: #6b7280;
+$gray-600: #4b5563;
+$gray-700: #374151;
+$gray-800: #1f2937;
+$gray-900: #111827;
+$gray-950: #030712;
+
+// Slate
+$slate-50: #f8fafc;
+$slate-100: #f1f5f9;
+$slate-200: #e2e8f0;
+$slate-300: #cbd5e1;
+$slate-400: #94a3b8;
+$slate-500: #64748b;
+$slate-600: #475569;
+$slate-700: #334155;
+$slate-800: #1e293b;
+$slate-900: #0f172a;
+$slate-950: #020617;
+
+// Neutral
+$neutral-10: #FCFCFC;
+$neutral-50: #fafafa;
+$neutral-100: #f5f5f5;
+$neutral-150: #EEEEEE;
+$neutral-200: #e5e5e5;
+$neutral-300: #d4d4d4;
+$neutral-400: #a3a3a3;
+$neutral-500: #737373;
+$neutral-600: #525252;
+$neutral-700: #404040;
+$neutral-800: #262626;
+$neutral-900: #171717;
+$neutral-950: #0a0a0a;
+
+// Zinc
+$zinc-50: #fafafa;
+$zinc-100: #f4f4f5;
+$zinc-200: #e4e4e7;
+$zinc-300: #d4d4d8;
+$zinc-400: #a1a1aa;
+$zinc-500: #71717a;
+$zinc-600: #52525b;
+$zinc-700: #3f3f46;
+$zinc-800: #27272a;
+$zinc-900: #18181b;
+$zinc-950: #09090b;
+
+// Stone
+$stone-50: #fafaf9;
+$stone-100: #f5f5f4;
+$stone-200: #e7e5e4;
+$stone-300: #d6d3d1;
+$stone-400: #a8a29e;
+$stone-500: #78716c;
+$stone-600: #57534e;
+$stone-700: #44403c;
+$stone-800: #292524;
+$stone-900: #1c1917;
+$stone-950: #0c0a09;
+
+// Red
+$red-50: #fef2f2;
+$red-100: #fee2e2;
+$red-200: #fecaca;
+$red-300: #fca5a5;
+$red-400: #f87171;
+$red-500: #ef4444;
+$red-600: #dc2626;
+$red-700: #b91c1c;
+$red-800: #991b1b;
+$red-900: #7f1d1d;
+$red-950: #450a0a;
+
+// Orange
+$orange-10: #FFFCFB;
+$orange-20: #fdf8f7;
+$orange-30: #fffbfa;
+$orange-50: #FFF1EF;
+$orange-100: #FFE3DF;
+$orange-200: #FFC7BF;
+$orange-300: #FFA296;
+$orange-400: #FF8473;
+$orange-500: #F95D48;
+$orange-600: #E03B25;
+$orange-700: #9E0F02;
+$orange-800: #7C1D05;
+$orange-900: #621400;
+$orange-950: #420D00;
+
+// Yellow
+$yellow-50:  #fefce8;
+$yellow-100: #fef9c3;
+$yellow-200: #fef08a;
+$yellow-300: #fde047;
+$yellow-400: #facc15;
+$yellow-500: #eab308;
+$yellow-600: #ca8a04;
+$yellow-700: #a16207;
+$yellow-800: #854d0e;
+$yellow-900: #713f12;
+$yellow-950: #422006;
+
+// Amber
+$amber-50: #fffbeb;
+$amber-100: #fef3c7;
+$amber-200: #fde68a;
+$amber-300: #fcd34d;
+$amber-400: #fbbf24;
+$amber-500: #f59e0b;
+$amber-600: #d97706;
+$amber-700: #b45309;
+$amber-800: #92400e;
+$amber-900: #78350f;
+$amber-950: #451a03;
+
+// Cyan
+$cyan-50:  #ecfeff;
+$cyan-100: #cffafe;
+$cyan-200: #a5f3fc;
+$cyan-300: #67e8f9;
+$cyan-400: #22d3ee;
+$cyan-500: #06b6d4;
+$cyan-600: #0891b2;
+$cyan-700: #0e7490;
+$cyan-800: #155e75;
+$cyan-900: #164e63;
+$cyan-950: #083344;
+
+// Blue
+$blue-50: #eff6ff;
+$blue-100: #dbeafe;
+$blue-200: #bfdbfe;
+$blue-300: #93c5fd;
+$blue-400: #60a5fa;
+$blue-500: #3b82f6;
+$blue-600: #2563eb;
+$blue-700: #1d4ed8;
+$blue-800: #1e40af;
+$blue-900: #1e3a8a;
+$blue-950: #172554;
+
+//Indigo
+$indigo-50:  #eef2ff;
+$indigo-100: #e0e7ff;
+$indigo-200: #c7d2fe;
+$indigo-300: #a5b4fc;
+$indigo-400: #818cf8;
+$indigo-500: #6366f1;
+$indigo-600: #4f46e5;
+$indigo-700: #4338ca;
+$indigo-800: #3730a3;
+$indigo-900: #312e81;
+$indigo-950: #1e1b4b;
+
+// Green
+$green-50: #f0fdf4;
+$green-100: #dcfce7;
+$green-200: #bbf7d0;
+$green-300: #86efac;
+$green-400: #4ade80;
+$green-500: #22c55e;
+$green-600: #16a34a;
+$green-700: #15803d;
+$green-800: #166534;
+$green-900: #14532d;
+$green-950: #052e16;
+
+// emerald
+$emerald-50: #ecfdf5;
+$emerald-100: #d1fae5;
+$emerald-200: #a7f3d0;
+$emerald-300: #6ee7b7;
+$emerald-400: #34d399;
+$emerald-500: #10b981;
+$emerald-600: #059669;
+$emerald-700: #047857;
+$emerald-800: #065f46;
+$emerald-900: #064e3b;
+$emerald-950: #022c22;
+
+// Special colors
+$white: #ffffff;
+$black-color: #000000;
+$transparent: transparent;
+$current: currentColor;
+
+// ============================================
+// Colors - SCSS Variables & Maps
+// ============================================
+
+// Color Palettes
+$colors: (
+  'slate': (
+    50: #f8fafc,
+    100: #f1f5f9,
+    200: #e2e8f0,
+    300: #cbd5e1,
+    400: #94a3b8,
+    500: #64748b,
+    600: #475569,
+    700: #334155,
+    800: #1e293b,
+    900: #0f172a,
+    950: #020617
+  ),
+  'gray': (
+    50: #f9fafb,
+    100: #f3f4f6,
+    200: #e5e7eb,
+    300: #d1d5db,
+    400: #9ca3af,
+    500: #6b7280,
+    600: #4b5563,
+    700: #374151,
+    800: #1f2937,
+    900: #111827,
+    950: #030712
+  ),
+  'zinc': (
+    50: #fafafa,
+    100: #f4f4f5,
+    200: #e4e4e7,
+    300: #d4d4d8,
+    400: #a1a1aa,
+    500: #71717a,
+    600: #52525b,
+    700: #3f3f46,
+    800: #27272a,
+    900: #18181b,
+    950: #09090b
+  ),
+  'neutral': (
+    50: #fafafa,
+    100: #f5f5f5,
+    200: #e5e5e5,
+    300: #d4d4d4,
+    400: #a3a3a3,
+    500: #737373,
+    600: #525252,
+    700: #404040,
+    800: #262626,
+    900: #171717,
+    950: #0a0a0a
+  ),
+  'stone': (
+    50: #fafaf9,
+    100: #f5f5f4,
+    200: #e7e5e4,
+    300: #d6d3d1,
+    400: #a8a29e,
+    500: #78716c,
+    600: #57534e,
+    700: #44403c,
+    800: #292524,
+    900: #1c1917,
+    950: #0c0a09
+  ),
+  'red': (
+    50: #fef2f2,
+    100: #fee2e2,
+    200: #fecaca,
+    300: #fca5a5,
+    400: #f87171,
+    500: #ef4444,
+    600: #dc2626,
+    700: #b91c1c,
+    800: #991b1b,
+    900: #7f1d1d,
+    950: #450a0a
+  ),
+  'orange': (
+    10: #FFFCFB,
+    50: #FFF1EF,
+    100: #FFE3DF,
+    200: #FFC7BF,
+    300: #FFA296,
+    400: #FF8473,
+    500: #F95D48,
+    600: #E03B25,
+    700: #9E0F02,
+    800: #7C1D05,
+    900: #621400,
+    950: #420D00
+  ),
+  'amber': (
+    50: #fffbeb,
+    100: #fef3c7,
+    200: #fde68a,
+    300: #fcd34d,
+    400: #fbbf24,
+    500: #f59e0b,
+    600: #d97706,
+    700: #b45309,
+    800: #92400e,
+    900: #78350f,
+    950: #451a03
+  ),
+  'yellow': (
+    50: #fefce8,
+    100: #fef9c3,
+    200: #fef08a,
+    300: #fde047,
+    400: #facc15,
+    500: #eab308,
+    600: #ca8a04,
+    700: #a16207,
+    800: #854d0e,
+    900: #713f12,
+    950: #422006
+  ),
+  'lime': (
+    50: #f7fee7,
+    100: #ecfccb,
+    200: #d9f99d,
+    300: #bef264,
+    400: #a3e635,
+    500: #84cc16,
+    600: #65a30d,
+    700: #4d7c0f,
+    800: #3f6212,
+    900: #365314,
+    950: #1a2e05
+  ),
+  'green': (
+    50: #f0fdf4,
+    100: #dcfce7,
+    200: #bbf7d0,
+    300: #86efac,
+    400: #4ade80,
+    500: #22c55e,
+    600: #16a34a,
+    700: #15803d,
+    800: #166534,
+    900: #14532d,
+    950: #052e16
+  ),
+  'emerald': (
+    50: #ecfdf5,
+    100: #d1fae5,
+    200: #a7f3d0,
+    300: #6ee7b7,
+    400: #34d399,
+    500: #10b981,
+    600: #059669,
+    700: #047857,
+    800: #065f46,
+    900: #064e3b,
+    950: #022c22
+  ),
+  'teal': (
+    50: #f0fdfa,
+    100: #ccfbf1,
+    200: #99f6e4,
+    300: #5eead4,
+    400: #2dd4bf,
+    500: #14b8a6,
+    600: #0d9488,
+    700: #0f766e,
+    800: #115e59,
+    900: #134e4a,
+    950: #042f2e
+  ),
+  'cyan': (
+    50: #ecfeff,
+    100: #cffafe,
+    200: #a5f3fc,
+    300: #67e8f9,
+    400: #22d3ee,
+    500: #06b6d4,
+    600: #0891b2,
+    700: #0e7490,
+    800: #155e75,
+    900: #164e63,
+    950: #083344
+  ),
+  'sky': (
+    50: #f0f9ff,
+    100: #e0f2fe,
+    200: #bae6fd,
+    300: #7dd3fc,
+    400: #38bdf8,
+    500: #0ea5e9,
+    600: #0284c7,
+    700: #0369a1,
+    800: #075985,
+    900: #0c4a6e,
+    950: #082f49
+  ),
+  'blue': (
+    50: #eff6ff,
+    100: #dbeafe,
+    200: #bfdbfe,
+    300: #93c5fd,
+    400: #60a5fa,
+    500: #3b82f6,
+    600: #2563eb,
+    700: #1d4ed8,
+    800: #1e40af,
+    900: #1e3a8a,
+    950: #172554
+  ),
+  'indigo': (
+    50: #eef2ff,
+    100: #e0e7ff,
+    200: #c7d2fe,
+    300: #a5b4fc,
+    400: #818cf8,
+    500: #6366f1,
+    600: #4f46e5,
+    700: #4338ca,
+    800: #3730a3,
+    900: #312e81,
+    950: #1e1b4b
+  ),
+  'violet': (
+    50: #f5f3ff,
+    100: #ede9fe,
+    200: #ddd6fe,
+    300: #c4b5fd,
+    400: #a78bfa,
+    500: #8b5cf6,
+    600: #7c3aed,
+    700: #6d28d9,
+    800: #5b21b6,
+    900: #4c1d95,
+    950: #2e1065
+  ),
+  'purple': (
+    50: #faf5ff,
+    100: #f3e8ff,
+    200: #e9d5ff,
+    300: #d8b4fe,
+    400: #c084fc,
+    500: #a855f7,
+    600: #9333ea,
+    700: #7e22ce,
+    800: #6b21a8,
+    900: #581c87,
+    950: #3b0764
+  ),
+  'fuchsia': (
+    50: #fdf4ff,
+    100: #fae8ff,
+    200: #f5d0fe,
+    300: #f0abfc,
+    400: #e879f9,
+    500: #d946ef,
+    600: #c026d3,
+    700: #a21caf,
+    800: #86198f,
+    900: #701a75,
+    950: #4a044e
+  ),
+  'pink': (
+    50: #fdf2f8,
+    100: #fce7f3,
+    200: #fbcfe8,
+    300: #f9a8d4,
+    400: #f472b6,
+    500: #ec4899,
+    600: #db2777,
+    700: #be185d,
+    800: #9d174d,
+    900: #831843,
+    950: #500724
+  ),
+  'rose': (
+    50: #fff1f2,
+    100: #ffe4e6,
+    200: #fecdd3,
+    300: #fda4af,
+    400: #fb7185,
+    500: #f43f5e,
+    600: #e11d48,
+    700: #be123c,
+    800: #9f1239,
+    900: #881337,
+    950: #4c0519
+  )
+);
+
+// Special Colors
+$white: #ffffff;
+$black-color: #000000;
+$transparent: transparent;
+$current: currentColor;
+
+// ============================================
+// Spacing Scale
+// ============================================
+$spacing: (
+  0: 0,
+  px: 1px,
+  0-5: 0.125rem,
+  1: 0.25rem,
+  1-5: 0.375rem,
+  2: 0.5rem,
+  2-5: 0.625rem,
+  3: 0.75rem,
+  3-5: 0.875rem,
+  4: 1rem,
+  5: 1.25rem,
+  6: 1.5rem,
+  7: 1.75rem,
+  8: 2rem,
+  9: 2.25rem,
+  10: 2.5rem,
+  11: 2.75rem,
+  12: 3rem,
+  14: 3.5rem,
+  16: 4rem,
+  20: 5rem,
+  24: 6rem,
+  28: 7rem,
+  32: 8rem,
+  36: 9rem,
+  40: 10rem,
+  44: 11rem,
+  48: 12rem,
+  52: 13rem,
+  56: 14rem,
+  60: 15rem,
+  64: 16rem,
+  72: 18rem,
+  80: 20rem,
+  96: 24rem
+);
+
+// ============================================
+// Typography
+// ============================================
+$font-sizes: (
+  xs: (0.75rem, 1rem),
+  sm: (0.875rem, 1.25rem),
+  base: (1rem, 1.5rem),
+  lg: (1.125rem, 1.75rem),
+  xl: (1.25rem, 1.75rem),
+  2xl: (1.5rem, 2rem),
+  3xl: (1.875rem, 2.25rem),
+  4xl: (2.25rem, 2.5rem),
+  5xl: (3rem, 1),
+  6xl: (3.75rem, 1),
+  7xl: (4.5rem, 1),
+  8xl: (6rem, 1),
+  9xl: (8rem, 1)
+);
+
+$font-weights: (
+  'thin': 100,
+  'extralight': 200,
+  'light': 300,
+  'normal': 400,
+  'medium': 500,
+  'semibold': 600,
+  'bold': 700,
+  'extrabold': 800,
+  'black': 900
+);
+
+// ============================================
+// Border Radius
+// ============================================
+$border-radius: (
+  none: 0,
+  sm: 0.125rem,
+  default: 0.25rem,
+  md: 0.375rem,
+  lg: 0.5rem,
+  xl: 0.75rem,
+  2xl: 1rem,
+  3xl: 1.5rem,
+  full: 9999px
+);
+
+// ============================================
+// Shadows
+// ============================================
+$shadows: (
+  sm: (0 1px 2px 0 rgb(0 0 0 / 0.05)),
+  default: (0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)),
+  md: (0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)),
+  lg: (0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)),
+  xl: (0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)),
+  2xl: (0 25px 50px -12px rgb(0 0 0 / 0.25)),
+  inner: (inset 0 2px 4px 0 rgb(0 0 0 / 0.05)),
+  none: none
+);
+
+// ============================================
+// Breakpoints
+// ============================================
+$breakpoints: (
+  sm: 640px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1280px,
+  xxl: 1536px
+);
+
+// ============================================
+// Base Styles
+// ============================================
+*, ::before, ::after {
+  box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
+  border-color: currentColor;
+}
+
+// ============================================
+// Container
+// ============================================
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+
+  @media (min-width: map.get($breakpoints, sm)) { max-width: 640px; }
+  @media (min-width: map.get($breakpoints, md)) { max-width: 768px; }
+  @media (min-width: map.get($breakpoints, lg)) { max-width: 1024px; }
+  @media (min-width: map.get($breakpoints, xl)) { max-width: 1280px; }
+  @media (min-width: map.get($breakpoints, xxl)) { max-width: 1536px; }
+}
+
+// ============================================
+// Display Utilities
+// ============================================
+.block { display: block; }
+.inline-block { display: inline-block; }
+.inline { display: inline; }
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.table { display: table; }
+.inline-table { display: inline-table; }
+.table-caption { display: table-caption; }
+.table-cell { display: table-cell; }
+.table-column { display: table-column; }
+.table-column-group { display: table-column-group; }
+.table-footer-group { display: table-footer-group; }
+.table-header-group { display: table-header-group; }
+.table-row-group { display: table-row-group; }
+.table-row { display: table-row; }
+.flow-root { display: flow-root; }
+.grid { display: grid; }
+.inline-grid { display: inline-grid; }
+.contents { display: contents; }
+.list-item { display: list-item; }
+.hidden { display: none; }
+
+// ============================================
+// Position Utilities
+// ============================================
+.static { position: static; }
+.fixed { position: fixed; }
+.absolute { position: absolute; }
+.relative { position: relative; }
+.sticky { position: sticky; }
+
+// Inset
+.inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+.inset-auto { top: auto; right: auto; bottom: auto; left: auto; }
+.inset-x-0 { left: 0; right: 0; }
+.inset-x-auto { left: auto; right: auto; }
+.inset-y-0 { top: 0; bottom: 0; }
+.inset-y-auto { top: auto; bottom: auto; }
+
+// Position values - Using loops
+$positions: (top, right, bottom, left);
+@each $position in $positions {
+  .#{$position}-0 { #{$position}: 0; }
+  .#{$position}-px { #{$position}: 1px; }
+  .#{$position}-auto { #{$position}: auto; }
+  .#{$position}-1-2 { #{$position}: 50%; }
+  .#{$position}-full { #{$position}: 100%; }
+  
+  @each $key, $value in $spacing {
+    @if $key != 0 and $key != px {
+      .#{$position}-#{$key} { #{$position}: $value; }
+    }
+  }
+}
+
+// ============================================
+// Z-Index
+// ============================================
+$z-indexes: (0, 10, 20, 30, 40, 50);
+@each $z in $z-indexes {
+  .z-#{$z} { z-index: $z; }
+}
+.z-auto { z-index: auto; }
+
+// ============================================
+// Visibility
+// ============================================
+.visible { visibility: visible; }
+.invisible { visibility: hidden; }
+.collapse { visibility: collapse; }
+
+// ============================================
+// Flexbox Utilities
+// ============================================
+.flex-row { flex-direction: row; }
+.flex-row-reverse { flex-direction: row-reverse; }
+.flex-col { flex-direction: column; }
+.flex-col-reverse { flex-direction: column-reverse; }
+
+.flex-wrap { flex-wrap: wrap; }
+.flex-wrap-reverse { flex-wrap: wrap-reverse; }
+.flex-nowrap { flex-wrap: nowrap; }
+
+.flex-1 { flex: 1 1 0%; }
+.flex-auto { flex: 1 1 auto; }
+.flex-initial { flex: 0 1 auto; }
+.flex-none { flex: none; }
+
+.grow { flex-grow: 1; }
+.grow-0 { flex-grow: 0; }
+
+.shrink { flex-shrink: 1; }
+.shrink-0 { flex-shrink: 0; }
+
+// Justify Content
+.justify-start { justify-content: flex-start; }
+.justify-end { justify-content: flex-end; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-around { justify-content: space-around; }
+.justify-evenly { justify-content: space-evenly; }
+.justify-stretch { justify-content: stretch; }
+
+// Align Items
+.items-start { align-items: flex-start; }
+.items-end { align-items: flex-end; }
+.items-center { align-items: center; }
+.items-baseline { align-items: baseline; }
+.items-stretch { align-items: stretch; }
+
+// Align Self
+.self-auto { align-self: auto; }
+.self-start { align-self: flex-start; }
+.self-end { align-self: flex-end; }
+.self-center { align-self: center; }
+.self-stretch { align-self: stretch; }
+.self-baseline { align-self: baseline; }
+
+// ============================================
+// Grid Utilities
+// ============================================
+@for $i from 1 through 12 {
+  .grid-cols-#{$i} { grid-template-columns: repeat($i, minmax(0, 1fr)); }
+  .col-span-#{$i} { grid-column: span $i / span $i; }
+  .col-start-#{$i} { grid-column-start: $i; }
+  .col-end-#{$i} { grid-column-end: $i; }
+}
+
+.grid-cols-none { grid-template-columns: none; }
+.col-auto { grid-column: auto; }
+.col-span-full { grid-column: 1 / -1; }
+
+@for $i from 1 through 6 {
+  .grid-rows-#{$i} { grid-template-rows: repeat($i, minmax(0, 1fr)); }
+  .row-span-#{$i} { grid-row: span $i / span $i; }
+}
+
+.grid-rows-none { grid-template-rows: none; }
+.row-auto { grid-row: auto; }
+.row-span-full { grid-row: 1 / -1; }
+
+// ============================================
+// Gap Utilities
+// ============================================
+@each $key, $value in $spacing {
+  .gap-#{$key} { gap: $value; }
+  .gap-x-#{$key} { column-gap: $value; }
+  .gap-y-#{$key} { row-gap: $value; }
+}
+
+// ============================================
+// Padding Utilities
+// ============================================
+@each $key, $value in $spacing {
+  .p-#{$key} { padding: $value; }
+  .px-#{$key} { padding-left: $value; padding-right: $value; }
+  .py-#{$key} { padding-top: $value; padding-bottom: $value; }
+  .pt-#{$key} { padding-top: $value; }
+  .pr-#{$key} { padding-right: $value; }
+  .pb-#{$key} { padding-bottom: $value; }
+  .pl-#{$key} { padding-left: $value; }
+}
+
+// ============================================
+// Margin Utilities
+// ============================================
+@each $key, $value in $spacing {
+  .m-#{$key} { margin: $value; }
+  .mx-#{$key} { margin-left: $value; margin-right: $value; }
+  .my-#{$key} { margin-top: $value; margin-bottom: $value; }
+  .mt-#{$key} { margin-top: $value; }
+  .mr-#{$key} { margin-right: $value; }
+  .mb-#{$key} { margin-bottom: $value; }
+  .ml-#{$key} { margin-left: $value; }
+  
+  // Negative margins
+  @if $key != 0 and $key != px {
+    .-m-#{$key} { margin: -$value; }
+    .-mx-#{$key} { margin-left: -$value; margin-right: -$value; }
+    .-my-#{$key} { margin-top: -$value; margin-bottom: -$value; }
+    .-mt-#{$key} { margin-top: -$value; }
+    .-mr-#{$key} { margin-right: -$value; }
+    .-mb-#{$key} { margin-bottom: -$value; }
+    .-ml-#{$key} { margin-left: -$value; }
+  }
+}
+
+.m-auto { margin: auto; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.my-auto { margin-top: auto; margin-bottom: auto; }
+.mt-auto { margin-top: auto; }
+.mr-auto { margin-right: auto; }
+.mb-auto { margin-bottom: auto; }
+.ml-auto { margin-left: auto; }
+
+// ============================================
+// Width Utilities
+// ============================================
+@each $key, $value in $spacing {
+  .w-#{$key} { width: $value; }
+  .min-w-#{$key} { min-width: $value; }
+  .max-w-#{$key} { max-width: $value; }
+}
+
+.w-auto { width: auto; }
+.w-full { width: 100%; }
+.w-screen { width: 100vw; }
+.w-min { width: min-content; }
+.w-max { width: max-content; }
+.w-fit { width: fit-content; }
+
+// Fractional widths
+$fractions: (
+  '1-2': 50%,
+  '1-3': 33.333333%,
+  '2-3': 66.666667%,
+  '1-4': 25%,
+  '2-4': 50%,
+  '3-4': 75%,
+  '1-5': 20%,
+  '2-5': 40%,
+  '3-5': 60%,
+  '4-5': 80%
+);
+
+@each $name, $value in $fractions {
+  .w-#{$name} { width: $value; }
+  .min-w-#{$name} { min-width: $value; }
+  .max-w-#{$name} { max-width: $value; }
+  .h-#{$name} { height: $value; }
+  .min-h-#{$name} { min-height: $value; }
+  .max-h-#{$name} { max-height: $value; }
+}
+
+// ============================================
+// Height Utilities
+// ============================================
+@each $key, $value in $spacing {
+  .h-#{$key} { height: $value; }
+  .min-h-#{$key} { min-height: $value; }
+  .max-h-#{$key} { max-height: $value; }
+}
+
+.h-auto { height: auto; }
+.h-full { height: 100%; }
+.h-screen { height: 100vh; }
+.h-min { height: min-content; }
+.h-max { height: max-content; }
+.h-fit { height: fit-content; }
+
+// Min/Max Width & Height
+.min-w-0 { min-width: 0; }
+.min-w-full { min-width: 100%; }
+.min-h-0 { min-height: 0; }
+.min-h-full { min-height: 100%; }
+.min-h-screen { min-height: 100vh; }
+
+.max-w-none { max-width: none; }
+.max-w-full { max-width: 100%; }
+.max-h-full { max-height: 100%; }
+.max-h-screen { max-height: 100vh; }
+
+// ============================================
+// Typography Utilities
+// ============================================
+.font-sans {
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.font-serif {
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+.font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+// Font Sizes
+@each $name, $values in $font-sizes {
+  .text-#{$name} {
+    font-size: list.nth($values, 1);
+    line-height: list.nth($values, 2);
+  }
+}
+
+// Font Weights
+@each $name, $value in $font-weights {
+  .font-#{$name} { font-weight: $value; }
+}
+
+// Text Alignment
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-justify { text-align: justify; }
+
+// Text Transform
+.uppercase { text-transform: uppercase; }
+.lowercase { text-transform: lowercase; }
+.capitalize { text-transform: capitalize; }
+.normal-case { text-transform: none; }
+
+// Text Decoration
+.underline { text-decoration-line: underline; }
+.line-through { text-decoration-line: line-through; }
+.no-underline { text-decoration-line: none; }
+
+// Text Overflow
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Whitespace
+.whitespace-normal { white-space: normal; }
+.whitespace-nowrap { white-space: nowrap; }
+.whitespace-pre { white-space: pre; }
+
+// ============================================
+// Color Utilities (Text & Background)
+// ============================================
+
+// Special colors
+.text-white { color: $white; }
+.text-black { color: $black-color; }
+.text-transparent { color: $transparent; }
+.text-current { color: $current; }
+
+.bg-white { background-color: $white; }
+.bg-black { background-color: $black-color; }
+.bg-transparent { background-color: $transparent; }
+.bg-current { background-color: $current; }
+
+// Generate color classes
+@each $color-name, $shades in $colors {
+  @each $shade, $value in $shades {
+    .text-#{$color-name}-#{$shade} { color: $value; }
+    .bg-#{$color-name}-#{$shade} { background-color: $value; }
+    .border-#{$color-name}-#{$shade} { border-color: $value; }
+  }
+}
+
+// ============================================
+// Border Utilities
+// ============================================
+
+// Border Width
+.border-0 { border-width: 0; }
+.border { border-width: 1px; }
+.border-2 { border-width: 2px; }
+.border-4 { border-width: 4px; }
+.border-8 { border-width: 8px; }
+
+.border-t { border-top-width: 1px; }
+.border-r { border-right-width: 1px; }
+.border-b { border-bottom-width: 1px; }
+.border-l { border-left-width: 1px; }
+
+// Border Style
+.border-solid { border-style: solid; }
+.border-dashed { border-style: dashed; }
+.border-dotted { border-style: dotted; }
+.border-none { border-style: none; }
+
+// Border Radius
+@each $name, $value in $border-radius {
+  @if $name == 'default' {
+    .rounded { border-radius: $value; }
+  } @else {
+    .rounded-#{$name} { border-radius: $value; }
+  }
+}
+
+// ============================================
+// Shadow Utilities
+// ============================================
+@each $name, $value in $shadows {
+  @if $name == 'default' {
+    .shadow { box-shadow: $value; }
+  } @else {
+    .shadow-#{$name} { box-shadow: $value; }
+  }
+}
+
+// ============================================
+// Opacity Utilities
+// ============================================
+$opacities: (0, 5, 10, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90, 95, 100);
+@each $opacity in $opacities {
+  .opacity-#{$opacity} { opacity: math.div($opacity, 100); }
+}
+
+// ============================================
+// Transition Utilities
+// ============================================
+.transition-none { transition-property: none; }
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition {
+  transition-property: background-color, border-color, color, fill, stroke, opacity, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+// Duration
+$durations: (75, 100, 150, 200, 300, 500, 700, 1000);
+@each $duration in $durations {
+  .duration-#{$duration} { transition-duration: #{$duration}ms; }
+}
+
+// ============================================
+// Overflow Utilities
+// ============================================
+.overflow-auto { overflow: auto; }
+.overflow-hidden { overflow: hidden; }
+.overflow-visible { overflow: visible; }
+.overflow-scroll { overflow: scroll; }
+
+.overflow-x-auto { overflow-x: auto; }
+.overflow-x-hidden { overflow-x: hidden; }
+.overflow-y-auto { overflow-y: auto; }
+.overflow-y-hidden { overflow-y: hidden; }
+
+// ============================================
+// Cursor Utilities
+// ============================================
+.cursor-auto { cursor: auto; }
+.cursor-default { cursor: default; }
+.cursor-pointer { cursor: pointer; }
+.cursor-wait { cursor: wait; }
+.cursor-text { cursor: text; }
+.cursor-move { cursor: move; }
+.cursor-not-allowed { cursor: not-allowed; }
+
+// ============================================
+// Pointer Events
+// ============================================
+.pointer-events-none { pointer-events: none; }
+.pointer-events-auto { pointer-events: auto; }
+
+// ============================================
+// User Select
+// ============================================
+.select-none { user-select: none; }
+.select-text { user-select: text; }
+.select-all { user-select: all; }
+.select-auto { user-select: auto; }
+
+// ============================================
+// Hover, Focus, Active States
+// ============================================
+.hover\:bg-gray-100:hover { background-color: map.get(map.get($colors, 'gray'), 100); }
+.hover\:bg-gray-200:hover { background-color: map.get(map.get($colors, 'gray'), 200); }
+.hover\:bg-blue-600:hover { background-color: map.get(map.get($colors, 'blue'), 600); }
+.hover\:bg-blue-700:hover { background-color: map.get(map.get($colors, 'blue'), 700); }
+
+.hover\:text-blue-600:hover { color: map.get(map.get($colors, 'blue'), 600); }
+.hover\:text-gray-900:hover { color: map.get(map.get($colors, 'gray'), 900); }
+
+.hover\:shadow-lg:hover { box-shadow: map.get($shadows, lg); }
+.hover\:opacity-80:hover { opacity: 0.8; }
+
+.focus\:outline-none:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.focus\:ring-2:focus {
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+}
+
+// ============================================
+// Responsive Utilities
+// ============================================
+@media (min-width: map.get($breakpoints, sm)) {
+  .sm\:block { display: block; }
+  .sm\:flex { display: flex; }
+  .sm\:grid { display: grid; }
+  .sm\:hidden { display: none; }
+  
+  .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+  .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+  
+  @for $i from 1 through 4 {
+    .sm\:grid-cols-#{$i} { grid-template-columns: repeat($i, minmax(0, 1fr)); }
+  }
+}
+
+@media (min-width: map.get($breakpoints, md)) {
+  .md\:block { display: block; }
+  .md\:flex { display: flex; }
+  .md\:grid { display: grid; }
+  .md\:hidden { display: none; }
+  
+  .md\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+  .md\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+  
+  @for $i from 2 through 6 {
+    .md\:grid-cols-#{$i} { grid-template-columns: repeat($i, minmax(0, 1fr)); }
+  }
+  
+  .md\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+}
+
+@media (min-width: map.get($breakpoints, lg)) {
+  .lg\:block { display: block; }
+  .lg\:flex { display: flex; }
+  .lg\:grid { display: grid; }
+  .lg\:hidden { display: none; }
+  
+  .lg\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+  .lg\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+  
+  @for $i from 3 through 6 {
+    .lg\:grid-cols-#{$i} { grid-template-columns: repeat($i, minmax(0, 1fr)); }
+  }
+  
+  .lg\:px-16 { padding-left: 4rem; padding-right: 4rem; }
+}
+
+@media (min-width: map.get($breakpoints, xl)) {
+  .xl\:block { display: block; }
+  .xl\:flex { display: flex; }
+  .xl\:grid { display: grid; }
+  .xl\:hidden { display: none; }
+  
+  .xl\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+  .xl\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+}
+
+@media (min-width: map.get($breakpoints, xxl)) {
+  .xxl-block { display: block; }
+  .xxl-flex { display: flex; }
+  .xxl-grid { display: grid; }
+  .xxl-hidden { display: none; }
+  
+  .xxl-text-5xl { font-size: 3rem; line-height: 1; }
+  .xxl-text-6xl { font-size: 3.75rem; line-height: 1; }
+  
+  @for $i from 5 through 6 {
+    .xxl-grid-cols-#{$i} { grid-template-columns: repeat($i, minmax(0, 1fr)); }
+  }
+}

@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    
+    <title>AIFILTER | AI 데이터 학습 지원 툴</title>
+
+    <meta name="description" content="AIFILTER AI 데이터 학습 지원 툴">
+    <meta name="author" content="AIFILTER">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!--material icon-->
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-outlined.woff2" as="font" type="font/woff2">
+    <link rel="preload" href="./assets/fonts/material-symbols/material-symbols-rounded.woff2" as="font" type="font/woff2">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/material-symbols.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-sy.css" />
+    <link rel="stylesheet" type="text/css" href="assets/css/style-jy.css" />
+
+
+    <!-- 파비콘 -->
+    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
+</head>
+
+<body>
+    <!--header-->
+    <header class="flex-shrink-0">
+        <div class="flex items-center gap-5 pl-6">
+            <div class="dropdown">
+                <button class="dropdown-btn btn btn-ghost icon-only" title="연동 사이트">
+                    <span class="material-symbols-rounded text-2xl">dataset_linked</span>
+                </button>
+                <ul class="dropdown-menu w-72">
+                    <li><a href="#" class="flex items-center gap-3"><img src="assets/images/AI데이터학습지원툴-아이콘.svg" width="22px"/> <span>AI 데이터 학습 지원 툴</span></a></li>
+                    <li><a href="#" class="flex items-center gap-3"><img src="assets/images/학습모델테스트페이지-아이콘.svg" width="22px"/> <span>학습 모델 테스트 페이지</span></a></li>
+                </ul>
+            </div> 
+            <div class="flex items-center gap-3">
+                <img src="assets/images/AF-logo.svg" width="146px" height="28px" alt="AF logo"/>
+                <span class="text-xl mt-1 font-bold text-neutral-700">AI 데이터 학습 지원 툴</span>
+            </div>
+        </div>
+        <div class="unb px-4 ml-auto">
+            <div class="dropdown">
+                <button class="dropdown-btn btn-ghost">
+                    <span class="text-3xl material-symbols-rounded text-neutral-600">account_circle</span>
+                    <span>길소연</span>
+                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                </button>
+                <ul class="dropdown-menu">
+                    <li><a href="#" class="btn-open-modal" data-modal="editUserInfoModal">정보 변경</a></li>
+                    <li><a href="#">로그아웃</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+    
+    <div class="wrap">
+        <!--lnb-->
+        <nav class="lnb">
+            <ul class="lnb-menu">
+                <li class="lnb-item">
+                    <a href="프로젝트 관리.html">
+                        <span class="menu-icon icon1"></span>
+                        <span class="flex-1">프로젝트 관리</span>
+                    </a>
+                </li>
+                <li class="lnb-item expandable expanded" data-toggle="expand">
+                    <a href="학습관리-학습엔진관리.html">
+                        <span class="menu-icon icon2"></span>
+                        <span class="flex-1">학습 관리</span>
+                    </a>
+                    <ul class="lnb-submenu">
+                        <li class="lnb-subitem active"><a href="학습관리-학습엔진관리.html">학습 엔진 관리</a></li>
+                        <li class="lnb-subitem"><a href="학습관리-학습이력관리.html">학습 이력 관리</a></li>
+                        <li class="lnb-subitem"><a href="학습관리-학습템플릿관리.html">학습 템플릿 관리</a></li>
+                    </ul>
+                </li>
+                <li class="lnb-item expandable" data-toggle="expand">
+                    <a href="환경설정-라벨러관리.html">
+                        <span class="menu-icon icon3"></span>
+                        <span class="flex-1">환경 설정</span>
+                    </a>
+                    <ul class="lnb-submenu">
+                        <li class="lnb-subitem"><a href="환경설정-라벨러관리.html">라벨러 관리</a></li>
+                        <li class="lnb-subitem"><a href="환경설정-연동설정.html">SSO 연동 설정</a></li>
+                    </ul>
+                </li>
+                <li class="lnb-item">
+                    <a href="#">
+                        <span class="menu-icon icon4"></span>
+                        <span class="flex-1">감사 로그</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <!--contents-->
+        <div class="contents-area">
+            <div class="contents-title-area">
+                <h3 class="text-2xl font-bold">학습 엔진 관리</h3>
+                <p class="flex-1 text-neutral-600">각 학습 모델의 엔진을 관리합니다.</p>
+                <nav class="breadcrumbs">
+                    <ol class="breadcrumbs-list">
+                        <li class="breadcrumbs-item">
+                            <a href="#" class="breadcrumbs-link"><span class="material-symbols-rounded text-lg">home</span></a>
+                        </li>
+                        <li class="breadcrumbs-item">
+                            <span class="breadcrumbs-current">학습 관리</span>
+                        </li>
+                        <li class="breadcrumbs-item active">
+                            <span class="breadcrumbs-current">학습 엔진 관리</span>
+                        </li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="contents-body-area gap-0 flex">
+                <!--엔진 목록-->
+                <div class="card-conatainer h-full flex flex-col border-r py-4 px-3 border-neutral-300 slim-scrollbar">
+                    <div class="card-list flex flex-col gap-2 w-full">
+                        <div class="data-card relative">
+                            <div class="card-header">
+                                <h5 class="card-title">OCR-DET</h5>
+                                <p class="card-text">OCR 탐지 학습 모델 - 텍스트 위치 탐지</p>
+                            </div>
+                            <div class="update-badge absolute top-2 right-2 pb-1">
+                                <span class="badge badge-sm badge-orange flex items-center pb-1">V0.1
+                                    <span class="n-icon">N</span>
+                                </span>
+                            </div>
+                            <div class="card-body">
+                                <div class="card-info text-neutral-500 text-base">
+                                    <div>
+                                        <p class="flex items-center">
+                                            <span class="material-symbols-outlined font-bold w-6">location_on</span>
+                                            192.10.8.12
+                                        </p>
+                                        <p class="flex items-center">
+                                            <span class="material-symbols-outlined font-bold w-6">update</span>
+                                            2025-00-00 00:00:00
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="progress-container mt-2">
+                                    <div class="progress-header flex items-center justify-between mb-1">
+                                        <div class="flex items-center gap-2">
+                                            <span class="material-symbols-outlined font-bold text-lg">auto_mode</span>
+                                            <span class="font-bold">학습 대기</span>
+                                        </div>
+                                        <span class="font-bold">0%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-bar-fill" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="data-card active">
+                            <div class="card-header">
+                                <h5 class="card-title">OCR-REC</h5>
+                                <p class="card-text">OCR 인식 학습 모델 - 실제 텍스트 해석</p>
+                            </div>
+                            <div class="card-body">
+                                <div class="card-info text-neutral-500 text-base">
+                                    <div>
+                                        <p class="flex items-center">
+                                            <span class="material-symbols-outlined font-bold w-6">location_on</span>
+                                            192.10.8.13
+                                        </p>
+                                        <p class="flex items-center">
+                                            <span class="material-symbols-outlined font-bold w-6">update</span>
+                                            2025-00-00 00:00:00
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="progress-container mt-2">
+                                    <div class="progress-header flex items-center justify-between mb-1">
+                                        <div class="flex items-center gap-2">
+                                            <span class="material-symbols-outlined font-bold text-lg">auto_mode</span>
+                                            <span class="font-bold">학습 대기</span>
+                                        </div>
+                                        <span class="font-bold">0%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-bar-fill" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="data-card learning">
+                            <div class="card-header">
+                                <h5 class="card-title">템플릿</h5>
+                                <p class="card-text">서식 템플릿 학습 모델</p>
+                            </div>
+                            <div class="card-body">
+                                <div class="card-info text-neutral-500 text-base">
+                                    <div>
+                                        <p class="flex items-center">
+                                            <span class="material-symbols-outlined font-bold w-6">location_on</span>
+                                            192.10.8.14
+                                        </p>
+                                        <p class="flex items-center">
+                                            <span class="material-symbols-outlined font-bold w-6">update</span>
+                                             2025-00-00 00:00:00
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="progress-container mt-2">
+                                    <div class="progress-header flex items-center justify-between mb-1">
+                                        <div class="flex items-center gap-2">
+                                            <span class="gradient-icon material-symbols-outlined font-bold text-lg">auto_mode</span>
+                                            <span class="font-bold">학습 중</span>
+                                        </div>
+                                        <span class="font-bold">50%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-bar-fill" style="width: 50%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="data-card paused">
+                            <div class="card-header">
+                                <h5 class="card-title">템플릿</h5>
+                                <p class="card-text">서식 템플릿 학습 모델</p>
+                            </div>
+                            <div class="card-body">
+                                <div class="card-info text-neutral-500 text-base">
+                                    <div>
+                                        <p class="flex items-center">
+                                            <span class="material-symbols-outlined font-bold w-6">location_on</span>
+                                            192.10.8.14
+                                        </p>
+                                        <p class="flex items-center">
+                                            <span class="material-symbols-outlined font-bold w-6">update</span>
+                                             2025-00-00 00:00:00
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="progress-container mt-2">
+                                    <div class="progress-header flex items-center justify-between mb-1">
+                                        <div class="flex items-center gap-2">
+                                            <span class="gradient-icon material-symbols-outlined font-bold text-lg">auto_mode</span>
+                                            <span class="font-bold">학습 일시 정지</span>
+                                        </div>
+                                        <span class="font-bold">30%</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-bar-fill " style="width: 30%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--선택된 엔진이 없을때-->
+                <!-- <div class="flex flex-col items-center justify-center flex-1 w-full h-full">
+                    <p class="text-center text-neutral-500 my-20 text-xl">
+                        <span class="material-symbols-outlined block text-3xl mb-4">
+                            fact_check
+                        </span>
+                        선택된 학습 엔진이 없습니다.
+                    </p>
+                </div> -->
+                <!--스텝 컨텐츠-->
+                <div class="step-contents flex flex-col h-full flex-1">
+                    <!--스텝 -->
+                    <ul class="stepper py-4 shrink-0" id="stepper"></ul>
+                    <!--스텝에 따른 컨텐츠 출력 영역 -->
+                    <div class="pt-5" id="contents">
+                        <div class="content-slider h-full" id="contentSlider">
+                            <!--1. 학습 정보 입력-->
+                            <div class="step-content w-full" data-step="0">
+                                <div class="flex items-center flex-col pt-12 h-full overflow-y-auto slim-scrollbar">
+                                    <div class="setting-box p-5 bg-neutral-50 rounded-xl">
+                                        <p class="info-text ml-auto text-neutral-500 flex items-center gap-1 mb-4">
+                                            <span class="material-symbols-outlined text-base">info</span>
+                                            등록할 학습 엔진의 정보를 해주세요.
+                                        </p>
+                                        <div class="form-group horizontal">
+                                            <div class="form-row mb-3">
+                                                <label class="form-label">학습 명</label>
+                                                <input type="text" class="form-input" placeholder="학습명을 입력하세요.">
+                                            </div>
+                                        </div>               
+                                        <div class="form-group horizontal form-group--desc">
+                                            <div class="form-row">
+                                                <label class="form-label">설명</label>
+                                                <textarea class="form-textarea slim-scrollbar" placeholder="학습에 대한 설명을 입력하세요."></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!--2. 학습 프로젝트 설정 -->                    
+                            <div class="step-content flex flex-col gap-4" data-step="1" id="step-hide-nav">
+                                <div class="flex items-center gap-2 w-full ">
+                                    <div class="form-select">
+                                        <div class="selected" tabindex="0">
+                                            <div class="selected-value">최신 순</div>
+                                            <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                        </div>
+                                        <ul class="options">
+                                            <li class="option" data-value="opt1">최신 순</li>
+                                            <li class="option" data-value="opt2">프로젝트명</li>
+                                        </ul>
+                                    </div>
+                                    <div class="form-search-group">
+                                        <div class="form-select">
+                                            <div class="selected" tabindex="0">
+                                                <div class="selected-value">전체</div>
+                                                <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                                            </div>
+                                            <ul class="options">
+                                                <li class="option" data-value="opt1">전체</li>
+                                                <li class="option" data-value="opt2">프로젝트 명</li>
+                                                <li class="option" data-value="opt3">프로젝트 설명</li>
+                                            </ul>
+                                        </div>
+                                        <div class="form-search">
+                                            <input type="text" class="form-input w-full" placeholder="검색어를 입력하세요.">
+                                            <button type="button" class="search-btn" aria-label="검색">
+                                                <span class="material-symbols-outlined text-lg">search</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <p class=" info-text ml-auto text-neutral-500 flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-base">info</span>
+                                        선택된 프로젝트가 학습 과정에 포함되어 반영됩니다. 제외하려면 프로젝트 선택을 해제하세요.
+                                    </p>
+                                </div>
+                                
+                                <div class="card-container flex gap-3 flex-wrap overflow-y-auto slim-scrollbar">
+                                    <div class="data-card project-card active rounded-md">
+                                        <h5 class="card-title text-ellipsis text-neutral-800 font-bold w-full">이전에 학습한 프로젝트는 이렇게</h5>
+                                        <p class="card-info text-ellipsis  text-neutral-600">프로젝트 설명을 얼마나 길게 하려고 하려고 하려고 </p>
+                                        <p class="text-neutral-700">
+                                            <span>이미지수 : <b>50</b></span>/
+                                            <span>총 라벨링 수 : <b>999</b></span>
+                                        </p>
+                                    </div>
+                                    <div class="data-card project-card active rounded-md">
+                                        <h5 class="card-title text-ellipsis text-neutral-800 font-bold w-full">이전에 학습한 프로젝트는 이렇게</h5>
+                                        <p class="card-info text-ellipsis  text-neutral-600">프로젝트 설명을 얼마나 길게 하려고 하려고 하려고 </p>
+                                        <p class="text-neutral-700">
+                                            <span>이미지수 : <b>50</b></span>/
+                                            <span>총 라벨링 수 : <b>999</b></span>
+                                        </p>
+                                    </div>
+                                    <div class="data-card project-card active rounded-md">
+                                        <h5 class="card-title text-ellipsis text-neutral-800 font-bold w-full">이전에 학습한 프로젝트는 이렇게</h5>
+                                        <p class="card-info text-ellipsis  text-neutral-600">프로젝트 설명을 얼마나 길게 하려고 하려고 하려고 </p>
+                                        <p class="text-neutral-700">
+                                            <span>이미지수 : <b>50</b></span>/
+                                            <span>총 라벨링 수 : <b>999</b></span>
+                                        </p>
+                                    </div>
+                                    <div class="data-card project-card rounded-md">
+                                        <h5 class="card-title text-ellipsis text-neutral-800 font-bold w-full">이전에 학습한 프로젝트는 이렇게</h5>
+                                        <p class="card-info text-ellipsis  text-neutral-600">프로젝트 설명을 얼마나 길게 하려고 하려고 하려고 </p>
+                                        <p class="text-neutral-700">
+                                            <span>이미지수 : <b>50</b></span>/
+                                            <span>총 라벨링 수 : <b>999</b></span>
+                                        </p>
+                                    </div>
+                                    <div class="data-card project-card rounded-md">
+                                        <h5 class="card-title text-ellipsis text-neutral-800 font-bold w-full">이전에 학습한 프로젝트는 이렇게</h5>
+                                        <p class="card-info text-ellipsis  text-neutral-600">프로젝트 설명을 얼마나 길게 하려고 하려고 하려고 </p>
+                                        <p class="text-neutral-700">
+                                            <span>이미지수 : <b>50</b></span>/
+                                            <span>총 라벨링 수 : <b>999</b></span>
+                                        </p>
+                                    </div>
+                                    <div class="data-card project-card rounded-md">
+                                        <h5 class="card-title text-ellipsis text-neutral-800 font-bold w-full">이전에 학습한 프로젝트는 이렇게</h5>
+                                        <p class="card-info text-ellipsis  text-neutral-600">프로젝트 설명을 얼마나 길게 하려고 하려고 하려고 </p>
+                                        <p class="text-neutral-700">
+                                            <span>이미지수 : <b>50</b></span>/
+                                            <span>총 라벨링 수 : <b>999</b></span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--3. 학습 파라미터 설정-->
+                            <div class="step-content flex flex-col gap-4 w-full" data-step="2" data-viewer-id="preview2">
+                                <div class="flex items-center flex-col pt-12 h-full overflow-y-auto slim-scrollbar">
+                                    <div class="setting-box p-5 bg-neutral-50 rounded-xl">
+                                        <div class="flex flex-col gap-3 p-5 border border-neutral-200 bg-neutral-100 rounded-md">
+                                            <div class="form-group horizontal">
+                                                <div class="form-row">
+                                                    <label class="form-label">학습 명</label>
+                                                    <b>흐린 이미지 개선 학습</b>
+                                                </div>
+                                            </div>               
+                                            <div class="form-group horizontal">
+                                                <div class="form-row">
+                                                    <label class="form-label">설명</label>
+                                                    <p>흐린 이미지 내 텍스트 추출을 위해 1000건의 이미지 학습 흐린 이미지 내 텍스트 추출을 위해 1000건의 이미지 학습</p>
+                                                </div>
+                                            </div>
+                                            <div class="form-group horizontal">
+                                                <div class="form-row">
+                                                    <label class="form-label">학습 프로젝트</label>
+                                                    <div class="max-h-40 overflow-y-auto slim-scrollbar">
+                                                        <div class="project-badge flex flex-wrap gap-2">
+                                                            <span class="badge badge-gray">프로젝트이름이 길수도</span>
+                                                            <span class="badge badge-gray">프로젝트이름이 길수도</span>
+                                                            <span class="badge badge-gray">프로젝트이름이 길수도</span>
+                                                            <span class="badge badge-gray">프로젝트이름이 길수도</span>
+                                                            <span class="badge badge-gray">프로젝트이름이 길수도</span>
+                                                            <span class="badge badge-gray">프로젝트이름이 길수도</span>
+                                                            <span class="badge badge-gray">프로젝트이름이 길수도</span>
+                                                            <span class="badge badge-gray">프로젝트이름이 길수도</span>
+                                                            <span class="badge badge-gray">프로젝트2</span>
+                                                            <span class="badge badge-gray">프로젝트2</span>
+                                                            <span class="badge badge-gray">프로젝트2</span>
+                                                            <span class="badge badge-gray">프로젝트2</span>
+                                                            <span class="badge badge-gray">프로젝트2</span>
+                                                            <span class="badge badge-gray">프로젝트2</span>
+                                                            <span class="badge badge-gray">프로젝트2</span>
+                                                            <span class="badge badge-gray">프로젝트2</span>
+                                                            <span class="badge badge-gray">프로젝트2</span>
+                                                            <span class="badge badge-gray">프로젝트2</span>
+                                                            <span class="badge badge-gray">프로젝트2</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>            
+                                        </div>
+                                        <div class="flex flex-col gap-3 p-5">
+                                            <div class="form-group horizontal">
+                                                <div>
+                                                    <div class="form-row">
+                                                        <label class="form-label">학습 횟수</label>
+                                                        <input type="text" class="form-input" id="learningRate" value="500" placeholder="학습 횟수를 입력하세요.">
+                                                    </div>
+                                                    <p class="form-msg text-neutral-800 flex items-start gap-1">
+                                                        <span class="material-symbols-outlined text-red-600">error</span>
+                                                        학습 횟수(기본 값:500)설정 값을 변경할 경우, 학습결과가 달라지거나 정상적으로 진행되지 않을 수 있습니다.
+                                                    </p>
+                                                </div>
+                                                <div>
+                                                    <div class="form-row">
+                                                        <label class="form-label">배치 크기</label>
+                                                        <input type="text" class="form-input" id="learningRate" value="8" placeholder="학습 횟수를 입력하세요.">
+                                                    </div>
+                                                    <p class="form-msg text-neutral-800 flex items-start gap-1">
+                                                        <span class="material-symbols-outlined text-red-600">error</span>
+                                                        배치 크기(기본 값:8)설정 값을 변경할 경우, 학습결과가 달라지거나 정상적으로 진행되지 않을 수 있습니다.
+                                                    </p>
+                                                </div>
+                                                <div>
+                                                    <div class="form-row">
+                                                        <label class="form-label">학습률</label>
+                                                        <input type="text" class="form-input" id="learningRate" value="0.0001" placeholder="학습 횟수를 입력하세요.">
+                                                    </div>
+                                                    <p class="form-msg text-neutral-800 flex items-start gap-1">
+                                                        <span class="material-symbols-outlined text-red-600">error</span>
+                                                        학습률(기본 값:0.0001)설정 값을 변경할 경우, 학습결과가 달라지거나 정상적으로 진행되지 않을 수 있습니다.
+                                                    </p>
+                                                </div>
+                                            </div>  
+                                        </div>      
+                                    </div>
+                                </div>
+                            </div>
+                            <!--4. 학습진행 -->                    
+                            <div class="step-content flex flex-col items-center justify-center w-full" data-step="4" id="learningAni">
+                                <div class="learning-ani">
+                                    <img src="assets/images/learning-line.svg" alt="학습 진행 스캐닝" class="learning-img layer2" />
+                                    <img src="assets/images/learning.svg" alt="학습 진헹 중 " class="learning-img layer1" />
+                                </div>
+                                <p class="text-2xl mb-2">학습 엔진에 학습이 진행중입니다.</p>
+                                <p class="text-2xl">학습 중 일시 엔진 작동이 제한됩니다.</p>
+                                <div class="progress-wrapper my-8">
+                                    <div class="progress-bar">
+                                        <div class="progress-bar-fill" style="width: 20%"></div>
+                                    </div>
+                                    <div class="progress-info flex items-center justify-between mt-2">
+                                        <span class="text-gray-400">남은 예상 시간 : 00시 00분 00초</span>
+                                        <span class="progress-percent">20%</span>
+                                    </div>
+                                </div>
+                                <div class="btn-wrap flex items-center justify-between">
+                                    <button id="learning-pause" class="btn btn-outline btn-gray" onclick="event.stopPropagation(); openPopover(event, 'learning-pause-pop')">
+                                        <span class="material-symbols-outlined">pause_circle</span>일시 정지
+                                    <!-- </button>
+                                    <button id="learning-pause" class="btn btn-outline btn-gray" onclick="event.stopPropagation(); openPopover(event, 'learning-pause-pop')">
+                                        <span class="material-symbols-outlined">play_circle</span>재시작
+                                    </button> -->
+                                    <button id="learning-stop" class="btn btn-outline btn-gray" onclick="event.stopPropagation(); openPopover(event, 'learning-stop-pop')">
+                                        <span class="material-symbols-outlined">stop_circle</span>학습 중단
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--스텝 네비게이션 -->
+                    <div class="nav-buttons flex items-center justify-between mt-3">
+                        <!-- 좌측: 이전 + 초기화 버튼 -->
+                        <div class="flex gap-2">
+                            <button id="prevBtn" class="btn btn-outline btn-gray font-bold w-32 flex justify-between">
+                                <span class="material-symbols-outlined font-bold">arrow_left_alt</span>이전
+                            </button>
+                            
+                            <button id="resetBtn" class="btn btn-outline btn-gray font-bold flex items-center gap-1" style="display: none;">
+                                <span class="material-symbols-outlined">replay</span>초기화
+                            </button>
+                        </div>
+                        
+                        <!-- 우측: 다음/학습시작 버튼 -->
+                        <button id="nextBtn" class="btn btn-outline btn-orange font-bold w-32 flex justify-between">
+                            다음<span class="material-symbols-outlined font-bold">arrow_right_alt</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--일시 정지 팝오버-->
+    <div class="popover-overlay" id="learning-pause-pop">
+        <div class="popover-container w-80">
+            <div class="flex items-center text-lg font-bold px-5 pt-5 gap-2">
+                <span class="material-symbols-outlined text-xl">pause_circle</span>
+                <span>학습 일시 정지</span>
+            </div>
+            <div class="popover-content -mt-2">
+                <p class="text-sm">
+                    학습을 일시 정지하시겠습니까?<br>
+                    일시 정지 시, <b class="text-red-600">재시작 가능</b>합니다.
+                </p>
+                
+                <div class="flex justify-end gap-2 mt-6">
+                    <button class="btn-cancel btn btn-sm btn-outline btn-gray" onclick="closePopover('learning-pause-pop')">
+                        <span class="material-symbols-outlined">close</span>
+                        취소
+                    </button>
+                    <button class="btn-confirm btn btn-sm btn-outline btn-orange">
+                        <span class="material-symbols-outlined">check</span>
+                        확인
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div> 
+
+    <!--학습 중단 팝오버-->
+    <div class="popover-overlay" id="learning-stop-pop">
+        <div class="popover-container w-80">
+            <div class="flex items-center text-lg font-bold px-5 pt-5 gap-2">
+                <span class="material-symbols-outlined text-xl">stop_circle</span>
+                <span>학습 중단</span>
+            </div>
+            <div class="popover-content -mt-2">
+                <p class="text-sm">
+                    학습을 중단하시겠습니까?<br>
+                    중단 시, <b class="text-red-600">이전 학습 버전이 유지</b>됩니다.
+                </p>
+                
+                <div class="flex justify-end gap-2 mt-6">
+                    <button class="btn-cancel btn btn-sm btn-outline btn-gray" onclick="closePopover('learning-stop-pop')">
+                        <span class="material-symbols-outlined">close</span>
+                        취소
+                    </button>
+                    <button class="btn-confirm btn btn-sm btn-outline btn-orange">
+                        <span class="material-symbols-outlined">check</span>
+                        확인
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div> 
+
+    <!--재시작 팝오버-->
+    <div class="popover-overlay" id="learning-replay-pop">
+        <div class="popover-container w-80">
+            <div class="flex items-center text-lg font-bold px-5 pt-5 gap-2">
+                <span class="material-symbols-outlined text-xl">replay</span>
+                <span>학습 재시작</span>
+            </div>
+            <div class="popover-content -mt-2">
+                <p class="text-sm">
+                    학습을 재시작하시겠습니까?
+                </p>
+                
+                <div class="flex justify-end gap-2 mt-6">
+                    <button class="btn-cancel btn btn-sm btn-outline btn-gray" onclick="closePopover('learning-replay-pop')">
+                        <span class="material-symbols-outlined">close</span>
+                        취소
+                    </button>
+                    <button class="btn-confirm btn btn-sm btn-outline btn-orange">
+                        <span class="material-symbols-outlined">check</span>
+                        확인
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div> 
+
+    <!-- 정보 변경 모달 -->
+    <div class="modal" id="editUserInfoModal" hidden>
+        <div class="modal-overlay"></div>
+
+        <div class="modal-dialog">
+            <div class="modal-header">
+            <h2 class="modal-title">정보 변경</h2>
+            <button class="btn btn-ghost icon-only modal-close" aria-label="닫기">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-wrapper">
+                    <div class="form-group">
+                        <label class="form-label">아이디 (ID) <span class="text-red-500">*</span></label>
+                        <input type="text" class="form-input" value="afmanager" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">권한 <span class="text-red-500">*</span></label>
+                        <input type="text" class="form-input" value="슈퍼관리자" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">이름 <span class="text-red-500">*</span></label>
+                        <input type="text" class="form-input error" value="길소연">
+                        <span class="error-msg">이름을 입력해주세요.</span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">비밀번호 <span class="text-red-500">*</span></label>
+                        <input type="password" class="form-input success" placeholder="9자~16자 입력 (한글, 영문, 숫자 특수문자 조합)">
+                        <span class="success-msg">비밀번호가 정상입니다.</span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">비밀번호 재입력 <span class="text-red-500">*</span></label>
+                        <input type="password" class="form-input" placeholder="9자~16자 입력 (한글, 영문, 숫자 특수문자 조합)">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">연락처</label>
+                        <input type="text" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">이메일 <span class="text-red-500">*</span></label>
+                        <input type="email" class="form-input" placeholder="9자~16자 입력 (한글, 영문, 숫자 특수문자 조합)">
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer gap-2">
+                <button class="btn btn-gray"><span class="material-symbols-outlined">close</span>취소</button>
+                <button class="btn btn-orange"><span class="material-symbols-outlined">check</span>확인</button>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="assets/js/common.js"></script>
+    <script>
+    // 카드 클릭 시 업데이트 배지 제거
+    document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll('.data-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const updateBadge = this.querySelector('.update-badge');
+                if (updateBadge) {
+                    updateBadge.style.opacity = '0';
+                    updateBadge.style.transition = 'opacity 0.2s ease';
+                    setTimeout(() => {
+                        updateBadge.remove();
+                    }, 300);
+                }
+            });
+        });
+    });
+    //---------------------스텝 네비게이션 
+    function initStepper(config) {
+    const {
+        stepLabels,
+        stepperId,
+        contentWrapperId,
+        contentSelector,
+        prevBtnId,
+        nextBtnId,
+        resetBtnId
+    } = config;
+
+    let currentStep = 0;
+
+    const stepperEl = document.getElementById(stepperId);
+    const contentWrapper = document.getElementById(contentWrapperId);
+    const contents = document.querySelectorAll(contentSelector);
+    const prevBtn = document.getElementById(prevBtnId);
+    const nextBtn = document.getElementById(nextBtnId);
+    const resetBtn = document.getElementById(resetBtnId);
+
+    // 예외 처리
+    if (!stepperEl || !contentWrapper || contents.length === 0) {
+        console.warn("🚨 initStepper: 필수 요소가 존재하지 않습니다.");
+        return;
+    }
+
+    function renderStepper() {
+        stepperEl.innerHTML = "";
+
+        stepLabels.forEach((label, index) => {
+            const li = document.createElement("li");
+            li.className = "step";
+            li.setAttribute("data-index", index);
+
+            if (index < currentStep) {
+                li.classList.add("done");
+                li.innerHTML = `<img src="assets/images/step-check-icon.svg" alt="완료" class="checkmark-icon" />${label}`;
+            } else if (index === currentStep) {
+                li.classList.add("current");
+                li.innerHTML = `<span class="circle">${index + 1}</span> ${label}`;
+            } else {
+                li.classList.add("future");
+                li.innerHTML = `<span class="circle">${index + 1}</span> ${label}`;
+            }
+
+            // 현재 단계는 클릭 불가
+            if (index !== currentStep) {
+                li.addEventListener("click", () => {
+                    currentStep = index;
+                    renderStepper();
+                });
+            }
+
+            stepperEl.appendChild(li);
+
+            // 구분선
+            if (index < stepLabels.length - 1) {
+                const line = document.createElement("div");
+                line.classList.add("line");
+                if (index < currentStep) line.classList.add("active");
+                else line.classList.add("future");
+                stepperEl.appendChild(line);
+            }
+        });
+
+        // 슬라이드 전환
+        contentWrapper.style.transform = `translateX(-${currentStep * 100}%)`;
+
+        contents.forEach((c, i) => {
+            if (i === currentStep) {
+                c.classList.add("visible");
+            } else {
+                c.classList.remove("visible");
+            }
+        });
+
+        // 버튼 상태 처리
+        updateButtons();
+    }
+
+    function updateButtons() {
+        // 1단계: 다음 버튼만
+        if (currentStep === 0) {
+            prevBtn.style.visibility = 'hidden';
+            resetBtn.style.display = 'none';
+            nextBtn.style.display = '';
+            nextBtn.className = 'btn btn-outline btn-orange font-bold w-32 flex justify-between';
+            nextBtn.innerHTML = `
+                다음<span class="material-symbols-outlined font-bold">arrow_right_alt</span>
+            `;
+        }
+        // 2단계: 이전 + 다음
+        else if (currentStep === 1) {
+            prevBtn.style.visibility = 'visible';
+            resetBtn.style.display = 'none';
+            nextBtn.style.display = '';
+            nextBtn.className = 'btn btn-outline btn-orange font-bold w-32 flex justify-between';
+            nextBtn.innerHTML = `
+                다음<span class="material-symbols-outlined font-bold">arrow_right_alt</span>
+            `;
+        }
+        // 3단계: 이전 + 초기화 + 학습 시작
+        else if (currentStep === 2) {
+            prevBtn.style.visibility = 'visible';
+            resetBtn.style.display = 'flex';  // '' 대신 'flex' 사용
+            nextBtn.style.display = '';
+            nextBtn.className = 'btn btn-orange font-bold w-32 flex justify-between';
+            nextBtn.innerHTML = `
+                <span class="material-symbols-outlined font-bold">auto_mode</span>학습 시작
+            `;
+        }
+        // 4단계(학습 진행): 모든 버튼 숨김
+        else {
+            prevBtn.style.display = 'none';
+            resetBtn.style.display = 'none';
+            nextBtn.style.display = 'none';
+        }
+    }
+
+    // 초기화 버튼 이벤트
+    if (resetBtn) {
+        resetBtn.addEventListener("click", () => {
+            // 3단계(data-step="2")의 모든 input 찾기
+            const step3 = document.querySelector('[data-step="2"]');
+            const inputs = step3.querySelectorAll('input');
+            
+            // 각 input을 초기값으로 리셋
+            inputs.forEach(input => {
+                const defaultValue = input.getAttribute('data-default') || input.defaultValue;
+                input.value = defaultValue;
+            });
+        });
+    }
+
+
+    function startLearning() {
+        // 스텝 헤더 숨기기
+        stepperEl.style.display = 'none';
+        currentStep = 3;
+        contentWrapper.style.transform = `translateX(-${currentStep * 100}%)`;
+        
+        contents.forEach((c, i) => {
+            c.classList.toggle("visible", i === currentStep);
+        });
+        
+        // 🔥 active 카드에 learning 추가 + 텍스트 변경
+        const activeCard = document.querySelector('.data-card.active');
+        if (activeCard) {
+            activeCard.classList.add('learning');
+            
+            // 아이콘에 gradient-icon 추가
+            const icon = activeCard.querySelector('.progress-header .material-symbols-outlined');
+            icon.classList.add('gradient-icon');
+            
+            // ✅ "학습 대기" → "학습 중" 변경
+            const statusText = activeCard.querySelector('.progress-header .flex.items-center.gap-2 span:last-child');
+            statusText.textContent = '학습 중';
+            
+            // ✅ "0%" → "20%" 변경
+            const percentText = activeCard.querySelector('.progress-header > span:last-child');
+            percentText.textContent = '20%';
+            
+            // 프로그레스 바 채우기
+            activeCard.querySelector('.progress-bar-fill').style.width = '20%';
+        }
+
+        updateButtons();
+    }
+
+    // 버튼 이벤트
+    if (prevBtn) {
+        prevBtn.addEventListener("click", () => {
+            if (currentStep > 0) {
+                currentStep--;
+                renderStepper();
+            }
+        });
+    }
+
+    if (nextBtn) {
+        nextBtn.addEventListener("click", () => {
+            // 3단계에서 "학습 시작" 클릭 시
+            if (currentStep === 2) {
+                startLearning();
+            } 
+            // 그 외에는 다음 단계로
+            else if (currentStep < stepLabels.length - 1) {
+                currentStep++;
+                renderStepper();
+            }
+        });
+    }
+
+    renderStepper();
+    }
+
+    // 초기화
+    document.addEventListener("DOMContentLoaded", () => {
+    // Stepper
+    initStepper({
+        stepLabels: ["학습 정보 입력", "학습 프로젝트 설정", "학습 파라미터 설정"],
+        stepperId: "stepper",
+        contentWrapperId: "contentSlider",
+        contentSelector: ".step-content",
+        prevBtnId: "prevBtn",
+        nextBtnId: "nextBtn",
+        resetBtnId: "resetBtn"
+    });
+    });
+
+    // 인풋 학습 메세지=======
+    document.querySelectorAll('.form-input').forEach(input => {
+    const msg = input.closest('.form-row')?.nextElementSibling;
+    if (!msg || !msg.classList.contains('form-msg')) return;
+
+    input.addEventListener('focus', () => msg.classList.add('show'));
+    input.addEventListener('blur', () => msg.classList.remove('show'));
+    });
+
+    // 학습 일시 정지/재시작 토글
+    document.addEventListener("DOMContentLoaded", () => {
+        const pauseBtn = document.getElementById('learning-pause');
+        let isPaused = false;
+
+        // 일시 정지 팝오버의 확인 버튼
+        document.querySelector('#learning-pause-pop .btn-confirm').addEventListener('click', () => {
+            isPaused = true;
+            
+            // 버튼을 재시작 버튼으로 변경
+            pauseBtn.className = 'btn btn-outline btn-orange';
+            pauseBtn.innerHTML = `
+                <span class="material-symbols-outlined">replay</span>재시작
+            `;
+            pauseBtn.onclick = function(event) {
+                event.stopPropagation();
+                openPopover(event, 'learning-replay-pop');
+            };
+            
+            closePopover('learning-pause-pop');
+        });
+
+        // 재시작 팝오버의 확인 버튼
+        document.querySelector('#learning-replay-pop .btn-confirm').addEventListener('click', () => {
+            isPaused = false;
+            
+            // 버튼을 일시 정지 버튼으로 변경
+            pauseBtn.className = 'btn btn-outline btn-gray';
+            pauseBtn.innerHTML = `
+                <span class="material-symbols-outlined">pause_circle</span>일시 정지
+            `;
+            pauseBtn.onclick = function(event) {
+                event.stopPropagation();
+                openPopover(event, 'learning-pause-pop');
+            };
+            
+            closePopover('learning-replay-pop');
+        });
+    });
+    </script>
+</body>
+
+
+</html>
